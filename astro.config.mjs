@@ -26,6 +26,7 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Home', link: '/' },
 				{ label: 'Procedures', items: ['procedures/set-up-your-laptop', 'procedures/new-motor-controller'] },
+				{ label: 'Lessons', items: ['lessons/set-up-base-robot-code'] },
 				'learn-java',
 				{ slug: 'cameras-and-photonvision', badge: 'Not written yet' },
 			],

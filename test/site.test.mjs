@@ -29,6 +29,12 @@ const sentencesOf = async (file) => {
 	return blocks.flatMap((block) => text(page(block)).split(/(?<=[.!?:]) /));
 };
 
+/** Each position was found (not -1), and they go up. */
+const assertInOrder = (positions, missing) => {
+	assert.ok(!positions.includes(-1), missing);
+	assert.deepEqual(positions, positions.toSorted((a, b) => a - b));
+};
+
 test('the home page says what the site covers', () => {
 	const main = text(home('main'));
 	for (const kind of ['Procedures', 'Bench exercises', 'Lessons']) assert.ok(main.includes(kind), kind);
@@ -49,8 +55,7 @@ test('Learn Java links to all three courses, with Java Koans first', async () =>
 	const courses = ['github.com/jletroui/FrcJavaKoans', 'www.codecademy.com/learn/learn-java', 'codingbat.com/java'];
 	const links = page('main a[href]').get().map((link) => page(link).attr('href'));
 	const positions = courses.map((course) => links.findIndex((href) => href.startsWith(`https://${course}`)));
-	assert.ok(!positions.includes(-1), `missing a course: ${links}`);
-	assert.deepEqual(positions, positions.toSorted((a, b) => a - b));
+	assertInOrder(positions, `missing a course: ${links}`);
 });
 
 test('Learn Java says who each course suits and what is free', async () => {
@@ -83,8 +88,7 @@ const assertMenuOrder = async (file, expected) => {
 	const page = await readPage(file);
 	const addresses = page('nav.sidebar a[href]').get().map((link) => page(link).attr('href'));
 	const positions = expected.map((address) => addresses.indexOf(address));
-	assert.ok(!positions.includes(-1), `missing from the menu: ${addresses}`);
-	assert.deepEqual(positions, positions.toSorted((a, b) => a - b));
+	assertInOrder(positions, `missing from the menu: ${addresses}`);
 };
 
 test('the laptop page is in the menu, after Home and before the new motor controller page', async () => {
@@ -162,6 +166,35 @@ test('the new motor controller page gives 20 A for a NEO 550 and 50 A for the dr
 	for (const [motor, limit] of [[/NEO 550/, /\b20 ?A\b/], [/\bdrive\b/i, /\b50 ?A\b/]]) {
 		assert.ok(entries.some((entry) => motor.test(entry) && limit.test(entry)), `${motor} with ${limit}`);
 	}
+});
+
+const baseCode = 'lessons/set-up-base-robot-code/index.html';
+
+test('the base code lesson is in the menu, after the procedures and before Learn Java', async () => {
+	await assertMenuOrder(baseCode, ['/procedures/new-motor-controller/', '/lessons/set-up-base-robot-code/', '/learn-java/']);
+});
+
+test("the base code lesson links to AdvantageKit's template and to the laptop page for WPILib 2026", async () => {
+	const page = await readPage(baseCode);
+	assert.ok(page('main a[href$="/AdvantageKit_SparkSwerveTemplate.zip"]').length > 0, 'template');
+	assert.ok(page(`main a[href="${laptopAddress}#install-wpilib-2026"]`).length > 0, 'WPILib 2026');
+});
+
+test('the base code lesson says not to deploy the template before it opens the project', async () => {
+	const sentences = await sentencesOf(baseCode);
+	const warning = sentences.findIndex((sentence) => /\b(don't|do not|never)\b/i.test(sentence) && /\bdeploy\b/i.test(sentence));
+	const open = sentences.findIndex((sentence) => /Open Folder/i.test(sentence));
+	assert.ok(warning !== -1, 'no warning about deploying');
+	assert.ok(open !== -1, 'no step that opens the project');
+	assert.ok(warning < open, 'the warning comes after the project is open');
+});
+
+test('the base code lesson follows the joystick through each file in order', async () => {
+	const page = await readPage(baseCode);
+	const steps = text(page('#follow-a-joystick-movement').parent().nextAll('ol, .sl-steps').first());
+	const files = ['Robot', 'RobotContainer', 'DriveCommands', 'Drive', 'Module', 'ModuleIO', 'ModuleIOSim'];
+	const positions = files.map((file) => steps.search(new RegExp(`\\b${file}\\.java`)));
+	assertInOrder(positions, `missing a file: ${positions}`);
 });
 
 test('every page ends with the team footer, with no mention of Autodesk', async () => {

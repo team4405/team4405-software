@@ -1,0 +1,436 @@
+---
+title: "Lesson 2: Set up base robot code"
+description: Turn AdvantageKit's swerve template into a robot program that drives in simulation on your laptop.
+learn: how a robot program is put together, and how pushing a joystick ends up turning a wheel
+status:
+  owner: Software mentor
+  sections:
+    - name: Get the template
+      state: not yet tested
+    - name: Open the project
+      state: not yet tested
+    - name: Start the simulation
+      state: not yet tested
+    - name: Show the robot in AdvantageScope
+      state: not yet tested
+    - name: Drive the robot
+      state: not yet tested
+    - name: Find the settings a team changes
+      state: not yet tested
+    - name: Follow a joystick movement
+      state: not yet tested
+    - name: 2027 version
+      state: not yet tested
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+
+## When to use this
+
+Do this lesson once, after you set up your laptop. Do the sections in order. You end up with a swerve robot that you can drive on your screen. On a swerve robot, each wheel can point in any direction.
+
+This lesson uses WPILib 2026. [2027 version](#2027-version) says why.
+
+### Whose code this is
+
+We start from a template, which is a finished starter project. It comes from [AdvantageKit](https://docs.advantagekit.org/getting-started/template-projects/spark-swerve-template), a free library by Littleton Robotics and FRC Team 6328, Mechanical Advantage. AdvantageKit records what the robot sees and does, so you can look at it later.
+
+[Its license](https://github.com/Mechanical-Advantage/AdvantageKit/blob/v26.0.2/LICENSE) lets anyone copy and change the code. Keep the two license files in the project, and the notes at the top of each code file.
+
+## What you need
+
+- [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026)
+- [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- [Git](/procedures/set-up-your-laptop/#install-git). The project's build uses it.
+- Internet. The first build downloads a few hundred MB.
+- Some basic Java. If words like "class" and "method" are new, start with [Learn Java](/learn-java/).
+- A game controller, if you have one. The keyboard works too.
+
+**On Linux,** use AdvantageKit's [setup steps for the template](https://docs.advantagekit.org/getting-started/template-projects/spark-swerve-template#setup), then WPILib's [guide to simulation](https://docs.wpilib.org/en/2026/docs/software/wpilib-tools/robot-simulation/introduction.html).
+
+## Safety
+
+- **Stay disconnected from robots.** This lesson runs only on your laptop, so nothing real should move.
+- **Never click Deploy Robot Code in this lesson.** That would put the template on a real robot. Its settings are examples and don't match any of our robots.
+
+## Steps
+
+<SectionHeading name="Get the template" />
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Download [AdvantageKit_SparkSwerveTemplate.zip](https://github.com/Mechanical-Advantage/AdvantageKit/releases/download/v26.0.2/AdvantageKit_SparkSwerveTemplate.zip). It is from [AdvantageKit's 26.0.2 release](https://github.com/Mechanical-Advantage/AdvantageKit/releases/tag/v26.0.2).
+
+		2. In your **Downloads** folder, right-click the file and click **Extract All**.
+
+		3. Click **Extract**. Don't change the suggested folder.
+
+		4. In File Explorer, click **This PC**, then open **Local Disk (C:)**, **Users**, and the folder with your username. Don't use a OneDrive folder. WPILib projects don't work there.
+
+		5. Make a new folder there named `robot-lessons`.
+
+		6. Drag the `AdvantageKit_SparkSwerveTemplate` folder from **Downloads** into `robot-lessons`. Drag the folder, not the zip file.
+
+		7. Open the folder you moved.
+
+		   **You should see:** a file named `build.gradle` and a folder named `src`.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Download [AdvantageKit_SparkSwerveTemplate.zip](https://github.com/Mechanical-Advantage/AdvantageKit/releases/download/v26.0.2/AdvantageKit_SparkSwerveTemplate.zip). It is from [AdvantageKit's 26.0.2 release](https://github.com/Mechanical-Advantage/AdvantageKit/releases/tag/v26.0.2).
+
+		2. In your **Downloads** folder, double-click the file to unzip it. If there is already a folder with the same name, your browser did it for you.
+
+		3. In Finder, open the **Go** menu and click **Home**.
+
+		4. Make a new folder there named `robot-lessons`.
+
+		5. Drag the `AdvantageKit_SparkSwerveTemplate` folder from **Downloads** into `robot-lessons`. Drag the folder, not the zip file.
+
+		6. Open the folder you moved.
+
+		   **You should see:** a file named `build.gradle` and a folder named `src`.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+<SectionHeading name="Open the project" />
+
+Open the 2026 copy of VS Code:
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Double-click **2026 WPILib VS Code** on your desktop.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. In Finder, open the **Go** menu and click **Home**.
+
+		2. Open `wpilib`, then `2026`, then `vscode`.
+
+		3. Double-click Visual Studio Code.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+Then, on Windows or Mac:
+
+<Steps>
+
+1. Open the **File** menu and click **Open Folder**.
+
+2. Pick the `AdvantageKit_SparkSwerveTemplate` folder, not `robot-lessons`.
+
+3. If VS Code asks whether you trust the authors, say yes.
+
+4. If VS Code offers to install an extension, close that message.
+
+5. Wait for WPILib to build the project. To build is to turn the code into a program. The first time, it starts by itself.
+
+   **You should see:** `BUILD SUCCESSFUL` in the panel at the bottom.
+
+</Steps>
+
+Leave the project's team number at 6328, the team that made the template. With our number in it, a deploy by mistake could find our robot. Simulation doesn't need our number.
+
+<SectionHeading name="Start the simulation" />
+
+A simulation runs your real code on your laptop, with pretend motors.
+
+<Steps>
+
+1. Open the **View** menu and click **Command Palette**.
+
+2. Type `WPILib: Simulate Robot Code` and press Enter.
+
+3. Wait for a list that says "Pick extensions to run".
+
+4. Tick **Sim GUI**. This template leaves it off, and without it you get no window. Leave **Use Real DriverStation** off.
+
+5. Click **OK**.
+
+6. If your computer asks whether Java may use the network, allow it.
+
+   **You should see:** a window named "Robot Simulation". In VS Code, the panel at the bottom says `Robot program startup complete`. Warnings about a joystick or a "loop overrun" are normal here.
+
+</Steps>
+
+<Aside type="caution" title="Question for the owner">
+	We haven't done this in WPILib's VS Code. On a Mac, we built the template and ran its simulation from the command line, with no window. We sent it pretend joystick movements, and the robot drove. Do the steps in VS Code, the simulation window and AdvantageScope work as written, on Windows and on a Mac?
+</Aside>
+
+<SectionHeading name="Show the robot in AdvantageScope" />
+
+Leave the simulation running.
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Click **Start** and type `AdvantageScope`.
+
+		2. Click **AdvantageScope (WPILib) 2027**. It can read data from 2026 code too.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. In **Applications**, double-click **AdvantageScope**. The 2027 version can read data from 2026 code too.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+Then, on Windows or Mac:
+
+<Steps>
+
+1. Open the **File** menu, then **Connect to Simulator**, and click **NetworkTables (AdvantageKit)**.
+
+   **You should see:** a list on the left that includes `Drive` and `RealOutputs`.
+
+2. Click the **2D Field** tab. If there isn't one, click **+** at the top and pick **2D Field**.
+
+3. In the **Field** menu near the bottom, pick **Evergreen** under **FRC Fields**. This plain field puts the robot in the middle, so it has room to drive. It isn't where the robot would start on a real field.
+
+4. In the list on the left, click the arrow beside `RealOutputs`.
+
+5. Click the arrow beside `Odometry`. Odometry is the robot's guess of where it is, worked out from how its wheels moved.
+
+6. Drag `Robot` from the list to the box named **Poses**. A pose is a position and a direction.
+
+   **You should see:** a robot in the middle of the field.
+
+7. Click **+** and pick **Swerve**.
+
+8. In the list on the left, click the arrow beside `SwerveStates`.
+
+9. Drag `Measured` to the box named **Sources**.
+
+   **You should see:** a drawing of the robot with a wheel at each corner.
+
+</Steps>
+
+<SectionHeading name="Drive the robot" />
+
+The simulation window has several small boxes in it. You use four: **FMS**, **System Joysticks**, **Joysticks** and **Robot State**.
+
+First, set it up. In a match, the FMS (Field Management System) tells the robot its alliance, which is the red or blue team.
+
+<Steps>
+
+1. In the **Robot State** box, click **Disconnected**, even if it is already picked. You can't change the alliance in any other state.
+
+2. In the **FMS** box, set **Alliance Station** to **Blue 1**. It goes back to red each time you start the simulation, and on red the template turns the directions around.
+
+</Steps>
+
+Next, connect a keyboard or a game controller.
+
+<Tabs>
+	<TabItem label="Keyboard">
+		<Steps>
+
+		1. In **System Joysticks**, drag **Keyboard 0** onto **Joystick[0]** in the **Joysticks** box.
+
+		2. Open the **DS** menu and click **Keyboard 0 Settings**. An axis is a line a stick moves along, such as left and right. Counting starts at 0, so the fifth one is Axis 4. The template uses it to turn the robot, but the keyboard starts with only three.
+
+		3. Under **Axes**, click the **+** beside **Count** until it says 5.
+
+		4. Under **Axis 4**, click **(None)** beside **Increase**, then press E.
+
+		5. Click **(None)** beside **Decrease**, then press Q.
+
+		6. Close the **Keyboard 0 Settings** box with its X.
+
+		7. Hold W.
+
+		   **You should see:** `Axis[1]` in the **Joysticks** box goes to -1, then back to 0 when you let go.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Game controller">
+		<Steps>
+
+		1. Plug in the controller.
+
+		2. Press a button on it.
+
+		   **You should see:** its name turns yellow in **System Joysticks**.
+
+		3. Drag its name onto **Joystick[0]** in the **Joysticks** box.
+
+		4. If there is a **Map gamepad** box under its name, tick it. This puts the sticks where the template looks for them.
+
+		5. Push the left stick forward.
+
+		   **You should see:** `Axis[1]` in the **Joysticks** box goes to about -1.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+Now drive. This moves only the robot on your screen.
+
+<Steps>
+
+1. In AdvantageScope, click the **2D Field** tab.
+
+2. Put the simulation window and AdvantageScope side by side.
+
+3. In **Robot State**, click **Teleoperated**. This is the mode where a person drives.
+
+4. Click an empty part of the simulation window. The keyboard works only while this window is in front.
+
+5. Hold W, or push the left stick forward, for about half a second.
+
+   **You should see:** in AdvantageScope, the robot moves right. On a real field, forward goes away from your own alliance's wall.
+
+6. Try the other directions the same way. A quick tap is too short to see. If you hold a key for two seconds, the robot can leave the field.
+
+   - **Forward and back:** W and S, or the left stick
+   - **Left and right:** A and D, or the left stick
+   - **Turn left and right:** Q and E, or the right stick
+
+   Forward always means the same way on the field, even after the robot turns. This is called field-relative driving.
+
+7. In AdvantageScope, click the **Swerve** tab.
+
+8. Click the simulation window again.
+
+9. Hold A, or push the left stick to the left.
+
+   **You should see:** all four wheels turn to point the same way, with arrows for their speed.
+
+10. In **Robot State**, click **Disabled**.
+
+11. Hold W, or push the left stick forward.
+
+    **You should see:** the wheels don't move. A disabled robot ignores the joystick.
+
+12. Close the simulation window. That stops the program.
+
+</Steps>
+
+<SectionHeading name="Find the settings a team changes" />
+
+The template's numbers are AdvantageKit's examples. A team changes them to match its robot. For this lesson, look at them but don't change them.
+
+<Aside type="caution" title="Our robot values are private">
+	CAN IDs, wheel offsets and gains are robot values. Each robot has its own, and ours are only in our private robot code. Don't post them, or put them in this project.
+</Aside>
+
+<Steps>
+
+1. In VS Code, open the **Go** menu and click **Go to File**.
+
+2. Type `DriveConstants.java` and press Enter. The file is in `src/main/java/frc/robot/subsystems/drive`.
+
+3. Find each of these:
+
+   - **Which controller is which:** names that end in `DriveCanId` or `TurnCanId`, and `pigeonCanId` for the gyro, the sensor that knows which way the robot faces. A CAN ID is a device's number on the robot's network.
+   - **Wheel offsets:** names that end in `ZeroRotation`. They tell the code which way is straight ahead for each wheel.
+   - **Size:** `trackWidth` is the distance between the left and right wheels. `wheelBase` is front to back. `wheelRadiusMeters` is half the height of a wheel.
+   - **Gears:** `driveMotorReduction` and `turnMotorReduction` are how many times the motor spins for one turn of the wheel.
+   - **Motors:** `driveGearbox` and `turnGearbox` are the types of motor. `turnInverted` and `turnEncoderInverted` flip a direction that is backwards.
+   - **Speed:** `maxSpeedMetersPerSec` is the robot's top speed.
+   - **Current limits:** `driveMotorCurrentLimit` and `turnMotorCurrentLimit` protect the motors. Our usual limits are team rules, which are public. They are in [New motor controller](/procedures/new-motor-controller/#set-the-current-limit-in-code).
+   - **Gains:** `driveKp`, `driveKd`, `driveKs`, `driveKv`, `turnKp` and `turnKd` set how hard a motor works to reach its target. The ones with `Sim` in the name are only for simulation.
+   <Aside type="caution" title="Question for the owner">
+   Does our robot code use these same file and constant names?
+   </Aside>
+
+4. Open `RobotContainer.java` the same way.
+
+5. Find `new GyroIOPigeon2()`. This picks which gyro the code uses.
+
+6. In the list of files on the left, open the `.wpilib` folder.
+
+7. Click `wpilib_preferences.json`.
+
+   **You should see:** `"teamNumber": 6328`. In real robot code, this is the team's own number, so that a deploy finds the right robot.
+
+</Steps>
+
+For other motors and gyros, and how to measure each number on a real robot, see [AdvantageKit's guide](https://docs.advantagekit.org/getting-started/template-projects/spark-swerve-template).
+
+<SectionHeading name="Follow a joystick movement" />
+
+You pushed W, and four wheels turned. Now find out how. Open each file with **Go to File**, and find each method named here before you go on.
+
+<Steps>
+
+1. `Robot.java`, `robotPeriodic()`: this runs 50 times a second. Each time, it runs the command scheduler, the part of WPILib that updates the wheels, checks the buttons and runs each command. A command is one thing the robot does, such as driving.
+
+2. `RobotContainer.java`, `configureButtonBindings()`: this runs once, when the program starts. It makes driving the default command, the one the scheduler runs whenever nothing else needs the wheels. It also tells that command to read the stick with `controller.getLeftY()`. Pushing forward gives a negative number, so the minus sign in front turns it positive.
+
+3. `DriveCommands.java`, `joystickDrive()`: this turns the stick position into a speed.
+   - It uses `getLinearVelocityFromJoysticks()` to ignore tiny movements and make small pushes gentler.
+   - It multiplies by the robot's top speed.
+   - It changes "forward on the field" into a direction for the robot, using the way the robot faces and its alliance.
+
+4. `Drive.java`, `runVelocity()`: this splits the robot's movement into a speed and an angle for each of the four wheels. It slows them all down together if one is asked to go too fast.
+
+5. `Module.java`, `runSetpoint()`: a module is one wheel with its two motors, one to drive and one to turn. This picks the shortest way to turn the wheel, and slows it down while it points the wrong way. It also changes the speed from meters per second to how fast the wheel spins.
+
+6. `ModuleIO.java`, `setDriveVelocity()` and `setTurnPosition()`: this is only a list of what any module must be able to do. It has no motor code, so the files before it work the same on a robot and in simulation.
+
+7. `ModuleIOSim.java`, `setDriveVelocity()` and `setTurnPosition()`: these save the targets. The next time around, `updateInputs()` works out a voltage for each pretend motor and moves it.
+
+   **You should see:** `setDriveVelocity()` in both `ModuleIO.java` and `ModuleIOSim.java`, but only `ModuleIOSim.java` has code inside it.
+
+</Steps>
+
+On a real robot, the last stop is `ModuleIOSpark.java` instead. Its methods have the same names, but they send the targets to the SPARK motor controllers. The `switch` at the top of `RobotContainer.java` picks which one to use.
+
+The answer comes back the other way. `periodic()` in `Drive.java` reads how far each wheel moved and updates the robot's pose. AdvantageKit records what `getPose()` returns as `Odometry/Robot`, which is what you dragged onto the field.
+
+<SectionHeading name="2027 version" />
+
+There isn't one yet. Don't open this project in WPILib 2027, or let WPILib 2027 import it. On December 23, 2026, AdvantageKit had [only a skeleton template](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/AdvantageKit.md) for 2027, an almost empty project with no swerve code. It also had no version for the WPILib 2027.1 beta.
+
+To see if that has changed:
+
+<Steps>
+
+1. Open [AdvantageKit's releases](https://github.com/Mechanical-Advantage/AdvantageKit/releases).
+
+2. Under the newest release that starts with 27, open **Assets**.
+
+3. Look for `AdvantageKit_SparkSwerveTemplate.zip`. If it is there, tell the software mentor, because this lesson needs an update.
+
+</Steps>
+
+## Done when
+
+- The project builds with no errors.
+- You drove the robot in simulation and saw it move in AdvantageScope.
+- You can name, in order, the files that a push on the joystick goes through.
+- You can say which file has most of the settings a team changes.
+
+## If it doesn't work
+
+- **VS Code says the project "is not compatible".** You are in the 2027 copy. Click **No**, close it and open the 2026 copy.
+- **VS Code says "Incorrect folder opened for WPILib project".** You picked the folder around the project. Click **Yes** to open the right one.
+- **The build doesn't start by itself.** Open the **View** menu and click **Command Palette**. Type `WPILib: Build Robot Code` and press Enter.
+- **The build says it can't download or resolve something.** Check your internet, then run **WPILib: Build Robot Code** again. School Wi-Fi may block it, so try another network.
+- **No simulation window opens.** Click the red square at the top of VS Code to stop the program. Start the simulation again and tick **Sim GUI**.
+- **AdvantageScope says "Searching" at the top.** The simulation isn't running. Start it again.
+- **You can't find `RealOutputs` in the list.** Connect again and pick **NetworkTables (AdvantageKit)**, not **Default**.
+- **The robot doesn't move.** Check that **Teleoperated** is picked, that your keyboard or controller is on **Joystick[0]**, and that you clicked the simulation window last. Hold the key for half a second, because a quick tap barely moves the robot.
+- **W moves the robot left.** The alliance is red. Click **Disconnected**, set **Blue 1**, then click **Teleoperated**.
+- **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

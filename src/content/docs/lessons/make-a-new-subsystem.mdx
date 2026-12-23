@@ -1,0 +1,376 @@
+---
+title: "Lesson 3: Make a new subsystem"
+description: Use VS Code snippets to make the four files of a new subsystem, connect it to a button and run it in simulation.
+learn: how to add a new mechanism to the robot code, and why its code is split into four files
+status:
+  owner: Software mentor
+  sections:
+    - name: Add the snippet file
+      state: not yet tested
+    - name: Make the IO interface
+      state: not yet tested
+    - name: Make the simulation version
+      state: not yet tested
+    - name: Make the SPARK version
+      state: not yet tested
+    - name: Make the subsystem
+      state: not yet tested
+    - name: Connect it to a button
+      state: not yet tested
+    - name: Run it in simulation
+      state: not yet tested
+---
+
+import { Aside, Code, Steps } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import snippets from '../../../assets/make-a-new-subsystem/subsystem.code-snippets?raw';
+
+## When to use this
+
+Do this lesson once, after [Lesson 2](/lessons/set-up-base-robot-code/). It uses the same project.
+
+The snippets here are for 2026 robot code. They won't build in WPILib 2027, which [renamed its packages](https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html). Come back to this page when you add a mechanism to 2026 code.
+
+A subsystem is one part of the robot and the code that controls it, such as the drive. In this lesson, you make one for a conveyor with one motor.
+
+Each new subsystem has four files. You don't type them out. You make an empty file, and a snippet fills it in. A snippet is a piece of saved code that VS Code types for you. It takes the subsystem's name from the file's name.
+
+## What you need
+
+- The project from Lesson 2, working in simulation
+- [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- A keyboard or game controller
+
+**On Linux,** use VS Code's guide to [snippets](https://code.visualstudio.com/docs/editing/userdefinedsnippets), then WPILib's [guide to simulation](https://docs.wpilib.org/en/2026/docs/software/wpilib-tools/robot-simulation/introduction.html).
+
+## Safety
+
+- **Stay disconnected from robots.** This lesson runs only on your laptop, so nothing real should move.
+- **Never click Deploy Robot Code in this lesson.** It could make a real motor move, with settings that don't match any of our robots.
+
+## Steps
+
+<SectionHeading name="Add the snippet file" />
+
+You do this once for each project.
+
+<Steps>
+
+1. [Open the project](/lessons/set-up-base-robot-code/#open-the-project).
+
+2. Open the **View** menu and click **Command Palette**.
+
+3. Type `Snippets: Configure Snippets` and press Enter.
+
+4. Click **New Snippets file for 'AdvantageKit_SparkSwerveTemplate'...**. It is near the top of the list.
+
+5. Type `subsystem` and press Enter.
+
+   **You should see:** a new file named `subsystem.code-snippets`, with a few lines already in it.
+
+6. On this page, click **The snippet file** to open it. You don't need to read it.
+
+   <details>
+   <summary>The snippet file</summary>
+
+   <Code code={snippets} lang="json" title="subsystem.code-snippets" />
+
+   </details>
+
+7. Move the mouse over the code, and click the copy button at its top right.
+
+8. Click **The snippet file** again to close it.
+
+9. In VS Code, click in the new file.
+
+10. Open the **Selection** menu and click **Select All**.
+
+11. Open the **Edit** menu and click **Paste**. This replaces the lines that were there.
+
+12. Open the **File** menu and click **Save**.
+
+13. Open the **View** menu and click **Explorer**. That shows the project's files on the left.
+
+14. If the `.vscode` folder isn't open, click it.
+
+    **You should see:** `subsystem.code-snippets` in that folder.
+
+</Steps>
+
+<Aside type="caution" title="Question for the owner">
+	We haven't done the steps on this page in VS Code, the simulation window or AdvantageScope. On a Mac, a script filled in this snippet file with VS Code's own snippet code, for `Conveyor` and for `ConveyorBelt`. Both built. We ran the simulation from the command line, with no window and a pretend button, and the numbers on this page come from that. Do the steps work as written in the apps, on Windows and on a Mac?
+</Aside>
+
+<SectionHeading name="Make the IO interface" />
+
+**Why it exists:** IO means input and output, which here means the hardware. An interface is a list of what something can do, with no code for how. This one says that any conveyor can take a voltage and report its volts, speed and current. The other files depend only on this list, so you can swap the real motor for a pretend one.
+
+First, the name. Follow these rules for any subsystem:
+
+- Start each word with a capital letter, with no spaces: `Conveyor` or `ConveyorBelt`.
+- Use only letters, and don't end the name in `IO`.
+- Name the folder the same, but all lowercase: `conveyor` or `conveyorbelt`.
+
+Use `Conveyor` for this lesson.
+
+<Steps>
+
+1. In the list of files on the left, find the line that has both `src` and `main`. If it isn't open, click it.
+
+2. Under it, find the line that has `java`, `frc` and `robot`.
+
+3. Right-click the word `robot` and click **New File**.
+
+4. Type `subsystems/conveyor/ConveyorIO.java` and press Enter. This makes the `conveyor` folder too.
+
+   **You should see:** a new file open. After a few seconds, VS Code may add a few lines of its own.
+
+5. Click in the file.
+
+6. Open the **Selection** menu and click **Select All**.
+
+7. Type `newio`. This replaces anything VS Code added.
+
+   **You should see:** a small list with `newio` in it.
+
+8. Press Tab.
+
+   **You should see:** about 20 lines of code, with `public interface ConveyorIO` near the top.
+
+9. Open the **File** menu and click **Save**.
+
+10. Find `@AutoLog`. It tells AdvantageKit to log the three numbers below it. A log is a record of what the robot was told to do and what it did.
+
+</Steps>
+
+<SectionHeading name="Make the simulation version" />
+
+**Why it exists:** you can write and test your code before the mechanism is built. This version works out how fast a pretend motor would spin. It uses made-up numbers and has no current limit, so don't expect a real motor to match.
+
+<Steps>
+
+1. In the list of files, right-click the `conveyor` folder and click **New File**.
+
+2. Type `ConveyorIOSim.java` and press Enter.
+
+3. Click in the new file.
+
+4. Open the **Selection** menu and click **Select All**.
+
+5. Type `newsim`.
+
+6. Press Tab.
+
+7. Open the **File** menu and click **Save**.
+
+   **You should see:** `updateInputs()` and `setVoltage()`, the same two methods as in `ConveyorIO.java`. Here they have code inside.
+
+</Steps>
+
+<SectionHeading name="Make the SPARK version" />
+
+**Why it exists:** this is the only file that knows about the real motor and its controller. A SPARK MAX is a motor controller, the box that sends power to a motor. In simulation, this file isn't used.
+
+<Steps>
+
+1. Right-click the `conveyor` folder and click **New File**.
+
+2. Type `ConveyorIOSpark.java` and press Enter.
+
+3. Click in the new file.
+
+4. Open the **Selection** menu and click **Select All**.
+
+5. Type `newspark`.
+
+6. Press Tab.
+
+7. Open the **File** menu and click **Save**.
+
+   **You should see:** the same two methods again. This time, they use a `SparkMax`.
+
+8. Find `CAN_ID`. A CAN ID is a device's number on the robot's network. Leave this one at 0. It is only a stand-in for a missing ID. A motor shouldn't run with ID 0, but don't count on that. Not deploying is what keeps you safe.
+
+9. Find `CURRENT_LIMIT_AMPS`. It is 20, [our usual limit](/procedures/new-motor-controller/#set-the-current-limit-in-code) for a light load, or for a NEO 550, which is a small motor. A current limit keeps the motor from burning out.
+
+</Steps>
+
+<Aside type="note" title="In our real robot code">
+	This version is for one brushless motor on a SPARK MAX. A brushless motor, such as a NEO 550, has no brushes inside to wear out. Before it runs on a robot, the motor needs [its own CAN ID](/procedures/new-motor-controller/#pick-a-can-id) and the right current limit. Our real IDs are in `CANIds`, in `Constants.java` in our private robot code. They are robot values, so don't put one in this project.
+</Aside>
+
+<Aside type="caution" title="Question for the owner">
+	Does our robot code name its files and methods this way? Does it have the template's `SparkUtil.java`, which this file uses? How should this file use an ID from `CANIds`?
+</Aside>
+
+<SectionHeading name="Make the subsystem" />
+
+**Why it exists:** this is the part the rest of the robot code uses. It decides what the conveyor does, and has no motor code. It works the same with the real motor and the pretend one.
+
+<Steps>
+
+1. Right-click the `conveyor` folder and click **New File**.
+
+2. Type `Conveyor.java` and press Enter.
+
+3. Click in the new file.
+
+4. Open the **Selection** menu and click **Select All**.
+
+5. Type `newsubsystem`.
+
+6. Press Tab.
+
+7. Open the **File** menu and click **Save**.
+
+   **You should see:** red underlines, including one under `ConveyorIOInputsAutoLogged`. That is normal. The build writes that class, and you haven't built yet.
+
+8. Open the **View** menu and click **Command Palette**.
+
+9. Type `WPILib: Build Robot Code` and press Enter.
+
+   **You should see:** `BUILD SUCCESSFUL` in the panel at the bottom. The red underlines should go away soon after.
+
+10. Find `periodic()`. It runs 50 times a second. It reads the motor, then logs what it read under the name `Conveyor`.
+
+11. Find `runVolts()`. It makes a command that runs the motor. When the command ends, it calls `stop()`.
+
+</Steps>
+
+<SectionHeading name="Connect it to a button" />
+
+The conveyor exists, but nothing makes one yet. `RobotContainer.java` is where the robot's parts and buttons are set up.
+
+<Steps>
+
+1. Open the **Go** menu and click **Go to File**.
+
+2. Type `RobotContainer.java` and press Enter.
+
+3. Near the top, find `import frc.robot.commands.DriveCommands;`.
+
+4. Add these lines under it, so this file can use your four files:
+
+   ```java
+   import frc.robot.subsystems.conveyor.Conveyor;
+   import frc.robot.subsystems.conveyor.ConveyorIO;
+   import frc.robot.subsystems.conveyor.ConveyorIOSim;
+   import frc.robot.subsystems.conveyor.ConveyorIOSpark;
+   ```
+
+5. Find `private final Drive drive;`.
+
+6. Add this line under it:
+
+   ```java
+   private final Conveyor conveyor;
+   ```
+
+7. Find `case REAL:`. It is for a real robot.
+
+8. Add this line just above the next `break;`:
+
+   ```java
+   conveyor = new Conveyor(new ConveyorIOSpark());
+   ```
+
+9. Find `case SIM:`. It is for simulation.
+
+10. Add this line just above the next `break;`:
+
+    ```java
+    conveyor = new Conveyor(new ConveyorIOSim());
+    ```
+
+11. Find `default:`. It is for replaying a log, when there is no motor at all.
+
+12. Add this line just above the next `break;`:
+
+    ```java
+    conveyor = new Conveyor(new ConveyorIO() {});
+    ```
+
+13. Find `// Lock to 0° when A button is held`.
+
+14. Add these lines above it:
+
+    ```java
+    // Run the conveyor while Y is held
+    controller.y().whileTrue(conveyor.runVolts(6.0));
+    ```
+
+    The template already uses A, B and X, so this uses Y. 6 volts is about half power.
+
+15. Open the **File** menu and click **Save**.
+
+    **You should see:** no red underlines in the file.
+
+</Steps>
+
+<SectionHeading name="Run it in simulation" />
+
+<Steps>
+
+1. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation). Tick **Sim GUI** again.
+
+2. Open AdvantageScope, [as in Lesson 2](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope).
+
+3. Open the **File** menu, then **Connect to Simulator**, and click **NetworkTables (AdvantageKit)**.
+
+   **You should see:** `Conveyor` in the list on the left.
+
+4. Click the **Line Graph** tab. If there isn't one, click **+** at the top and pick **Line Graph**.
+
+5. In the list on the left, click the arrow beside `Conveyor`.
+
+6. Drag `AppliedVolts` to **Left Axis**, below the graph.
+
+7. Drag `VelocityRadPerSec` to **Right Axis**. It is how fast the motor turns, in radians per second. A full turn is about 6.3 radians.
+
+8. Put the simulation window and AdvantageScope side by side.
+
+9. In the simulation window, check that your keyboard or controller is on **Joystick[0]**. If it isn't, [connect it as in Lesson 2](/lessons/set-up-base-robot-code/#drive-the-robot).
+
+10. In the **Robot State** box, click **Teleoperated**.
+
+11. Click an empty part of the simulation window. The keyboard works only while this window is in front.
+
+12. Hold V on the keyboard for three seconds. On a game controller, hold Y, the top one of the four round buttons. The keyboard's V is button 4, which the code calls Y.
+
+    **You should see:** in AdvantageScope, the volts jump to 6. The speed climbs more slowly, to about 580.
+
+13. Let go.
+
+    **You should see:** the volts drop to 0 at once. The speed takes a second or two to fall to 0, because the motor coasts.
+
+14. In **Robot State**, click **Disabled**.
+
+15. Click an empty part of the simulation window again.
+
+16. Hold V or Y.
+
+    **You should see:** the volts stay at 0. A disabled robot doesn't run commands like this one.
+
+17. Close the simulation window. That stops the program.
+
+</Steps>
+
+## Done when
+
+- The `conveyor` folder has four files, and the project builds with no errors.
+- The conveyor's volts go to 6 while you hold the button, and back to 0 when you let go.
+- You can say why each of the four files exists.
+- You can say which one you would change if the motor had a different controller.
+
+## If it doesn't work
+
+- **There is no list when you type `newio`, or Tab only adds a space.** Check that `subsystem.code-snippets` is saved in the `.vscode` folder. Then open the **View** menu, click **Command Palette**, type `Snippets: Fill File with Snippet` and press Enter. Click `newio`, or the snippet you need. It replaces everything in the file.
+- **`subsystem.code-snippets` has red underlines.** Part of it is missing. Copy the snippet file and paste it again.
+- **The code has the wrong name in it.** The name comes from the file's name. Right-click the file, click **Delete**, and make it again with the right name.
+- **The first line, `package`, has a red underline.** The file is in the wrong folder. The folder's name must be the subsystem's name in lowercase, inside `subsystems`.
+- **The build says "cannot find symbol".** Read the name after `symbol:`. If it starts with `Conveyor`, check that all four files are saved in the same folder, and that you added all four `import` lines.
+- **The build says "variable conveyor might not have been initialized".** One of the three `conveyor = new Conveyor` lines is missing.
+- **The build works, but red underlines stay.** Open the **Command Palette** again, type `Java: Clean Java Language Server Workspace` and press Enter. Click **Reload and delete**. That deletes only VS Code's notes about the project, not your code.
+- **`Conveyor` isn't in AdvantageScope's list.** Check that you saved `RobotContainer.java`. Then close the simulation and start it again.
+- **The volts stay at 0.** Check that **Teleoperated** is picked and that you clicked the simulation window last. Hold V and look under **Joystick[0]**. The fourth light should turn yellow. If it doesn't, connect the keyboard again.
+- **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

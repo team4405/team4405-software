@@ -197,6 +197,64 @@ test('the base code lesson follows the joystick through each file in order', asy
 	assertInOrder(positions, `missing a file: ${positions}`);
 });
 
+const subsystemLesson = 'lessons/make-a-new-subsystem/index.html';
+
+test('the subsystem lesson is in the menu, between the base code lesson and the log lesson', async () => {
+	const lessons = ['set-up-base-robot-code', 'make-a-new-subsystem', 'find-a-problem-using-a-log'];
+	await assertMenuOrder(subsystemLesson, lessons.map((name) => `/lessons/${name}/`));
+});
+
+/** The snippet file, the way a student gets it from the copy button. */
+const readSnippets = async () => {
+	const page = await readPage(subsystemLesson);
+	const copied = page('main button[data-code*="TM_FILENAME_BASE"]').attr('data-code');
+	assert.ok(copied, 'no snippet file with a copy button');
+	// The copy button's data has a delete character in place of each new line.
+	return Object.values(JSON.parse(copied.replaceAll('\u007f', '\n')));
+};
+
+/** Fills in a snippet for one file name. It knows only the parts of VS Code's snippet language that ours use. */
+const fillIn = ({ body }, fileName) =>
+	body.join('\n').replace(/\$\{TM_FILENAME_BASE\/(.*?)\/(\$\{1:\/downcase\})?\/\}/g, (_, pattern, downcase) =>
+		fileName.replace(new RegExp(pattern), (match, first) => (downcase ? first.toLowerCase() : '')),
+	);
+
+test('one subsystem name fills in all four files of the subsystem lesson', async () => {
+	const snippets = await readSnippets();
+	assert.equal(snippets.length, 4);
+	const types = [
+		['ConveyorBeltIO', 'interface ConveyorBeltIO {'],
+		['ConveyorBeltIOSim', 'class ConveyorBeltIOSim implements ConveyorBeltIO {'],
+		['ConveyorBeltIOSpark', 'class ConveyorBeltIOSpark implements ConveyorBeltIO {'],
+		['ConveyorBelt', 'class ConveyorBelt extends SubsystemBase {'],
+	];
+	for (const [fileName, type] of types) {
+		const files = snippets.map((snippet) => fillIn(snippet, fileName));
+		const file = files.find((code) => code.includes(`public ${type}`));
+		assert.ok(file, `no snippet makes: ${type}`);
+		assert.match(file, /^package frc\.robot\.subsystems\.conveyorbelt;\n/);
+		assert.doesNotMatch(file, /\$|TM_/);
+	}
+});
+
+test('each file in the subsystem lesson is filled in by its own snippet', async () => {
+	const page = await readPage(subsystemLesson);
+	const steps = page('main ol > li').get().map((step) => text(page(step)));
+	const snippets = await readSnippets();
+	const anyPrefix = new RegExp(`\\b(${snippets.map((snippet) => snippet.prefix).join('|')})\\b`);
+	for (const fileName of ['ConveyorIO', 'ConveyorIOSim', 'ConveyorIOSpark', 'Conveyor']) {
+		const { prefix, scope } = snippets.find((snippet) => new RegExp(`^public \\w+ ${fileName} `, 'm').test(fillIn(snippet, fileName)));
+		assert.equal(scope, 'java');
+		const made = steps.findIndex((step) => new RegExp(`\\b${fileName}\\.java`).test(step));
+		assert.ok(made !== -1, `no step makes ${fileName}.java`);
+		assert.equal(steps.slice(made).find((step) => anyPrefix.test(step))?.match(anyPrefix)[1], prefix, fileName);
+	}
+});
+
+test('the subsystem lesson says never to deploy before it makes the SPARK version', async () => {
+	await assertWarnsBefore(subsystemLesson, [/\b(don't|do not|never)\b/i, /\bdeploy\b/i], /IOSpark\.java/);
+});
+
 const logLesson = 'lessons/find-a-problem-using-a-log/index.html';
 
 test('the log lesson is in the menu, after the base code lesson and before Learn Java', async () => {

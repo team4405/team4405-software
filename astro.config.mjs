@@ -23,7 +23,11 @@ export default defineConfig({
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
 			lastUpdated: false,
 			pagination: false,
-			sidebar: [{ label: 'Home', link: '/' }],
+			sidebar: [
+				{ label: 'Home', link: '/' },
+				'learn-java',
+				{ slug: 'cameras-and-photonvision', badge: 'Not written yet' },
+			],
 		}),
 	],
 });

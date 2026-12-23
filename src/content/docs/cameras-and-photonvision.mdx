@@ -1,0 +1,32 @@
+---
+title: Cameras and PhotonVision
+description: What our camera setup page will cover, and where to find the PhotonVision docs until then.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Not written yet">
+	We will write this page once cameras are mounted on our robot. Until then, use the PhotonVision docs below.
+</Aside>
+
+PhotonVision is free software that lets a robot use cameras to find targets, such as AprilTags. Those are the printed square codes around the field that help a robot work out where it is.
+
+## What this page will cover
+
+- Setting up PhotonVision
+- Connecting the cameras
+- Focusing each camera
+- Calibrating each camera, which means measuring how its lens shapes the picture so that distances come out right
+- Checking that the calibration is good
+
+<Aside type="caution" title="Question for the owner">
+	Is this list right? Should the page also cover using the camera results in robot code?
+</Aside>
+
+## PhotonVision's own docs
+
+- [PhotonVision docs](https://docs.photonvision.org/): the home page, with everything
+- [Quick Start](https://docs.photonvision.org/en/latest/docs/quick-start/index.html): hardware, installing, wiring and networking
+- [Camera Focusing](https://docs.photonvision.org/en/latest/docs/quick-start/camera-focusing.html): do this before you calibrate, because changing the focus makes the calibration wrong
+- [Calibrating Your Camera](https://docs.photonvision.org/en/latest/docs/calibration/calibration.html): how to take the pictures and check the result
+- [Troubleshooting](https://docs.photonvision.org/en/latest/docs/troubleshooting/index.html): common problems with cameras and networking

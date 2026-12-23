@@ -1,0 +1,67 @@
+---
+title: Learn Java
+description: Three places to learn and practice Java before you work on robot code.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Our robot code is written in Java. Start with FRC Java Koans. Use the other two if you want a slower introduction or more practice.
+
+## 1. FRC Java Koans
+
+[FRC Java Koans](https://github.com/jletroui/FrcJavaKoans) is a set of 64 short exercises made for FRC students. Each one explains an idea and asks you to write a little code. Then you run it to see if you got it right.
+
+- **Good for:** everyone on the software team. You don't need to have programmed before.
+- **What's free:** all of it.
+
+### Set it up
+
+You need WPILib, the software FRC teams use to write robot code. It comes with Java and its own copy of VS Code, the app you write code in. WPILib 2027 is a beta for now, and it needs Windows 11 or macOS 15 or newer. If your computer is older, ask a mentor first.
+
+1. Install WPILib 2027 with the [WPILib installation guide](https://docs.wpilib.org/en/stable/docs/zero-to-motion/wpilib-setup.html).
+2. Download [FrcJavaKoans.zip](https://github.com/jletroui/FrcJavaKoans/releases/download/v2.0/FrcJavaKoans.zip).
+3. Unzip it. On Windows, right-click the file and choose **Extract All**. On a Mac, double-click the file.
+4. Open the VS Code that came with WPILib, not another copy.
+5. Open the folder you unzipped.
+6. If VS Code asks whether you trust the code in this folder, say yes.
+
+The Koans instructions have [pictures of these steps](https://github.com/jletroui/FrcJavaKoans#getting-started-with-vs-code) for Windows.
+
+### Run the exercises
+
+1. In VS Code, open the `src` folder, then `main`, then `java`.
+2. Right-click `EnglishPathToEnlightment.java` and choose **Run Java**. The file name really is spelled that way.
+3. If Windows Defender asks whether VS Code can use the network, allow it.
+
+   **You should see:** a message at the bottom of the window that names the first exercise and the file it is in.
+
+4. Open that file, write your answer and save it.
+5. Run `EnglishPathToEnlightment.java` again. If your answer is right, the message moves on to the next exercise.
+
+The Koans instructions [walk you through the first exercise](https://github.com/jletroui/FrcJavaKoans#ask-the-master-for-koans).
+
+We ran the first 8 exercises on Java 17, which comes with WPILib 2026, and on Java 25, which WPILib 2027 uses. They worked on both.
+
+<Aside type="caution" title="Question for the owner">
+	We haven't run them inside WPILib's VS Code. Do they open and run there in the 2027 version?
+</Aside>
+
+If you can't install apps on your computer, the Koans instructions also show how to use [GitHub Codespaces](https://github.com/jletroui/FrcJavaKoans#getting-started-with-github-codespaces) in a web browser. You need a GitHub account, and the free plan has a monthly limit. We haven't tried it.
+
+## 2. Codecademy
+
+[Learn Java](https://www.codecademy.com/learn/learn-java) is a guided course that you do in your web browser. Codecademy says it takes about 17 hours.
+
+- **Good for:** students who want each idea explained step by step. You don't need to have programmed before.
+- **What's free:** the main part of the course, where you read about each topic and write code. The quizzes, practice projects and certificate need a paid plan. You can skip them.
+
+<Aside type="note" title="Check your age first">
+	[Codecademy's terms](https://www.codecademy.com/terms) say you must be 16 or older. If you are under 18, ask a parent or guardian to read and agree to the terms before you sign up. If you are under 16, use the other two.
+</Aside>
+
+## 3. CodingBat
+
+[CodingBat](https://codingbat.com/java) has lots of small Java problems. You type your code in the web browser and see right away if it works. There is nothing to install.
+
+- **Good for:** extra practice once you know the basics, such as `if` statements and loops. Start with Warmup-1, where you can look at the solutions.
+- **What's free:** all of it. You don't need an account, but without one your work is lost after 2 hours without activity.

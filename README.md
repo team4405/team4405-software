@@ -32,7 +32,7 @@ There is one build. Everyone sees the same pages.
 
 ```sh
 pnpm check     # build the site, then check every finished page
-pnpm test      # prove the check can fail, and check the home page, footer and page template
+pnpm test      # prove the check can fail, and check the page template, home page, Learn Java, cameras page, menu and footer
 ```
 
 Run `pnpm check` before you open a pull request. It fails on:

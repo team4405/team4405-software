@@ -13,12 +13,14 @@ How to write a procedure, a bench exercise or a lesson. [CONTEXT.md](../CONTEXT.
    | Lesson | `src/content/docs/lessons/` |
 
 2. Replace everything in `[square brackets]`. Delete the notes and examples you don't need.
-3. Add the page to `sidebar` in `astro.config.mjs`, in the group for its kind: `Procedures`, `Bench exercises` or `Lessons`. If the group isn't there yet, add it. Keep the groups in that order, after Home.
+3. Add the page to `sidebar` in `astro.config.mjs`, in the group for its kind: `Procedures`, `Bench exercises` or `Lessons`. If the group isn't there yet, add it. Keep the groups in that order, between Home and Learn Java.
 
    ```js
    sidebar: [
    	{ label: 'Home', link: '/' },
    	{ label: 'Procedures', items: ['procedures/new-motor-controller'] },
+   	'learn-java',
+   	{ slug: 'cameras-and-photonvision', badge: 'Not written yet' },
    ],
    ```
 

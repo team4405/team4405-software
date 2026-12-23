@@ -1,0 +1,747 @@
+---
+title: Set up your laptop
+description: Take a Windows or Mac laptop from nothing to ready for robot code, with the apps we use and a GitHub account.
+status:
+  owner: Software mentor
+  sections:
+    - name: Check your computer
+      state: not yet tested
+    - name: Install Git
+      state: not yet tested
+    - name: Install WPILib 2027
+      state: not yet tested
+    - name: Install WPILib 2026
+      state: not yet tested
+    - name: Set up AdvantageScope
+      state: not yet tested
+    - name: Install the Driver Station
+      state: not yet tested
+    - name: Install REV Hardware Client 2
+      state: not yet tested
+    - name: Install PathPlanner
+      state: not yet tested
+    - name: Create a GitHub account
+      state: not yet tested
+    - name: Turn on two-factor login
+      state: not yet tested
+    - name: Hide your email address
+      state: not yet tested
+    - name: Get into our code
+      state: not yet tested
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+
+## When to use this
+
+Use this page when you join the software team or get a different laptop. Do the sections in order. If another page sent you here for one app, read [Safety](#safety), then do just that section.
+
+### What you are installing
+
+| App | What it's for |
+| --- | --- |
+| Git | Keeps track of changes to our code |
+| WPILib | The software FRC teams use to write robot code. It comes with Java and its own copy of VS Code, the app you write code in |
+| AdvantageScope | Shows graphs and logs from the robot |
+| *FIRST* Driver Station | Connects to a robot and runs it |
+| REV Hardware Client 2 | Sets up our motor controllers |
+| PathPlanner | Draws paths for the robot to drive by itself. Not on Macs yet |
+
+### Which WPILib to open
+
+You need two versions for now. Each year installs in its own folder, so they don't get in each other's way.
+
+| What you are doing | Version to open |
+| --- | --- |
+| Our lessons on robot code | WPILib 2026. Some code they use isn't ready for 2027 yet |
+| Code for our 2026 robot | WPILib 2026 |
+| Everything else | WPILib 2027 |
+
+If VS Code says a project "is not compatible" and offers to import it, click **No**. You probably opened a 2026 project in WPILib 2027.
+
+## What you need
+
+- A laptop with Windows 11, or a Mac with macOS 15 or newer. The first section shows how to check. WPILib doesn't support Chromebooks or tablets.
+- A password that lets you install apps on it. If your school owns the laptop, it may block new apps. Ask the software mentor before you start.
+- 25 GB of free space. This is our own estimate, not an official number.
+- Fast internet. The downloads add up to about 6 GB. At 25 Mbps, that takes over half an hour, plus time to install.
+- An email address you can open now and will still have after you leave school
+- A phone, for two-factor login codes
+
+**On Linux,** follow the official guides, then do the GitHub sections here: [Git](https://git-scm.com/install/linux), [WPILib 2027](https://docs.wpilib.org/en/latest/docs/zero-to-motion/wpilib-setup.html), [WPILib 2026](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/wpilib-setup.html), [Driver Station](https://github.com/wpilibsuite/FirstDriverStation-Public#linux), [REV Hardware Client 2](https://docs.revrobotics.com/rev-hardware-client-2/rhc2/overview) and [PathPlanner](https://pathplanner.dev/gui-getting-started.html).
+
+## Safety
+
+- **Stay disconnected from robots.** The Driver Station can make a real robot move. You don't need a robot for this page.
+- **Download only from the links here.** Two prompts are normal for those files:
+  - Windows asks if you want to let the app make changes to your device. Click **Yes**.
+  - A Mac says the app was downloaded from the internet and asks if you're sure you want to open it. Click **Open**.
+- **Stop at any other warning** that this page doesn't mention, and ask the software mentor.
+- **Never share a password, a login code or a recovery code,** not even with a mentor.
+
+## Steps
+
+<SectionHeading name="Check your computer" />
+
+Do this before you download anything.
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Click **Start**, then **Settings**.
+
+		2. Click **System**.
+
+		3. Click **About**.
+
+		4. Under **Windows specifications**, read **Edition**.
+
+		   **You should see:** Windows 11, without the words "S mode". S mode blocks apps that aren't from the Microsoft Store.
+
+		5. Under **Device specifications**, read **System type**.
+
+		   **You should see:** a 64-bit system with an x64 processor, not an Arm one.
+
+		6. Go back to **System**.
+
+		7. Click **Storage**.
+
+		   **You should see:** at least 25 GB free.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Open the Apple menu and click **About This Mac**.
+
+		   **You should see:** macOS 15 or a higher number.
+
+		2. Look for the word Apple or Intel beside the chip or processor. Write it down. You need it to pick the right downloads.
+
+		3. Open the Apple menu and click **System Settings**.
+
+		4. Click **General**.
+
+		5. Click **Storage**.
+
+		   **You should see:** at least 25 GB free.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+If something doesn't match, stop here and ask the software mentor. Don't update the system or leave S mode by yourself. Leaving S mode can't be undone, and the laptop's owner should decide.
+
+<SectionHeading name="Install Git" />
+
+Do this before WPILib. On a Mac, WPILib needs the tools you install here.
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Open the [Git download page](https://git-scm.com/install/windows).
+
+		2. Click **Git for Windows/x64 Setup**.
+
+		3. Run the file you downloaded.
+
+		4. Click **Next** on each screen. Keep what is already picked.
+
+		5. Click **Install**.
+
+		6. Click **Finish**.
+
+		7. Click **Start**, type `Command Prompt` and open it. This is a window where you type commands.
+
+		8. Type `git --version` and press Enter.
+
+		   **You should see:** `git version` and a number.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Open **Terminal**. It is in **Applications**, in the **Utilities** folder. This is a window where you type commands.
+
+		2. Type `xcode-select --install` and press Return. If it says the tools are already installed, skip to the `git --version` step.
+
+		3. In the box that opens, click **Install**.
+
+		4. Agree to the license.
+
+		5. Wait for it to finish, then click **Done**.
+
+		6. In Terminal, type `git --version` and press Return.
+
+		   **You should see:** `git version` and a number.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+<SectionHeading name="Install WPILib 2027" />
+
+Use version 2027.1-1.0-beta, even if there is a newer one. A beta is an early version, so expect some problems. WPILib, the Driver Station and the Systemcore (the 2027 robot's main computer) have to match.
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Open the [WPILib 2027.1-1.0-beta page](https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta).
+
+		2. Under **Downloads**, click **Windows (x64)**. It is 2.3 GB.
+
+		3. In your **Downloads** folder, right-click the file and click **Mount**. If you don't see **Mount**, use [WPILib's other way to open it](https://docs.wpilib.org/en/latest/docs/zero-to-motion/wpilib-setup.html#extracting-the-installer).
+
+		4. Double-click **WPILibInstaller**.
+
+		   <Aside type="note" title={'If you see "Windows protected your PC"'}>
+		   This is Microsoft Defender SmartScreen, which warns about apps it doesn't know. WPILib's guide says to expect it. If you got the file from the link above, click **More info**, then **Run anyway**. That lets this one app run. SmartScreen stays on.
+		   </Aside>
+
+		5. Click **Start**.
+
+		6. Pick **Everything**.
+
+		7. Click **Install for this User**.
+
+		8. Click **Download for this computer only**. This gets VS Code, about 300 MB.
+
+		9. When it says "Done Downloading", click **Next**.
+
+		10. Wait for the install to finish, then click **Finish**.
+
+		    **You should see:** a **2027 WPILib VS Code** icon on your desktop.
+
+		11. In File Explorer, right-click the WPILib disk under **This PC** and click **Eject**.
+
+		12. Double-click **2027 WPILib VS Code**.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Open the [WPILib 2027.1-1.0-beta page](https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta).
+
+		2. Under **Downloads**, click **Mac (Arm)** if you wrote down Apple, or **Mac (Intel)** if you wrote down Intel. It is about 2.5 GB.
+
+		3. Double-click the file you downloaded.
+
+		4. Double-click **WPILibInstaller**.
+
+		5. Click **Start**.
+
+		6. Pick **Everything**.
+
+		7. Click **Install for this User**.
+
+		8. Click **Download for this computer only**. This gets VS Code, about 300 MB.
+
+		9. When it says "Done Downloading", click **Next**.
+
+		10. Wait for the install to finish, then click **Finish**.
+
+		    **You should see:** a folder with Visual Studio Code in it.
+
+		11. Drag Visual Studio Code to the Dock. Do this only for 2027. The 2026 copy looks the same, so keep that one out of the Dock.
+
+		12. On the desktop or in the Finder sidebar, right-click the **WPILibInstaller** disk and click **Eject**. The 2026 installer won't work while it is there.
+
+		13. Click Visual Studio Code in the Dock.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+Now check that it works. The steps are the same on Windows and Mac.
+
+<Steps>
+
+1. In VS Code, open the **Terminal** menu and click **New Terminal**. A place to type commands opens at the bottom.
+
+2. Type `java -version` and press Enter.
+
+   **You should see:** a version that starts with 25.
+
+3. Open the **View** menu and click **Command Palette**. This is a search box for everything VS Code can do.
+
+4. Type `WPILib`.
+
+   **You should see:** a list of commands that start with "WPILib".
+
+5. Press Esc to close the list.
+
+</Steps>
+
+<SectionHeading name="Install WPILib 2026" />
+
+Use version 2026.2.1. It works on Windows 11 and macOS 15, and it leaves WPILib 2027 alone.
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Close VS Code.
+
+		2. Open the [WPILib 2026.2.1 page](https://github.com/wpilibsuite/allwpilib/releases/tag/v2026.2.1).
+
+		3. Under **Downloads**, click **Windows**. It is 2.4 GB.
+
+		4. Right-click the file you downloaded and click **Mount**.
+
+		5. Double-click **WPILibInstaller**. If SmartScreen warns you again, click **More info**, then **Run anyway**.
+
+		6. Click **Start**.
+
+		7. Pick **Everything**.
+
+		8. Click **Install for this User**.
+
+		9. Click **Download for this computer only**.
+
+		10. When it says "Done Downloading", click **Next**.
+
+		11. Wait for the install to finish, then click **Finish**.
+
+		    **You should see:** a **2026 WPILib VS Code** icon on your desktop, beside the 2027 one.
+
+		12. In File Explorer, right-click the WPILib disk under **This PC** and click **Eject**.
+
+		13. Double-click **2026 WPILib VS Code**.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Quit VS Code.
+
+		2. Open the [WPILib 2026.2.1 page](https://github.com/wpilibsuite/allwpilib/releases/tag/v2026.2.1).
+
+		3. Under **Downloads**, click **Mac (Arm)** for Apple, or **Mac (Intel)** for Intel. It is about 2.3 GB.
+
+		4. Double-click the file you downloaded.
+
+		5. Double-click **WPILibInstaller**.
+
+		6. Click **Start**.
+
+		7. Pick **Everything**.
+
+		8. Click **Install for this User**.
+
+		9. Click **Download for this computer only**.
+
+		10. When it says "Done Downloading", click **Next**.
+
+		11. Wait for the install to finish, then click **Finish**.
+
+		    **You should see:** a folder with Visual Studio Code in it. To find it again, open Finder, click **Go**, then **Home**, and open `wpilib`, `2026`, then `vscode`.
+
+		12. On the desktop or in the Finder sidebar, right-click the **WPILibInstaller** disk and click **Eject**.
+
+		13. Double-click the Visual Studio Code in that folder.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+Then, on Windows or Mac:
+
+<Steps>
+
+1. In VS Code, open the **Terminal** menu and click **New Terminal**.
+
+2. Type `java -version` and press Enter.
+
+   **You should see:** a version that starts with 17. If it starts with 25, you opened the 2027 copy.
+
+3. Close VS Code.
+
+4. Delete the two WPILib files from your **Downloads** folder to get about 5 GB back.
+
+</Steps>
+
+<SectionHeading name="Set up AdvantageScope" />
+
+On Windows, it is already there, because it comes with WPILib. On a Mac, WPILib's installer [may leave it broken](https://github.com/wpilibsuite/WPILibInstaller-Avalonia/issues/698), so install it separately. Version 27.0.0-beta-1 is the same one that comes with WPILib 2027.1-1.0-beta.
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Click **Start** and type `AdvantageScope`.
+
+		2. Click **AdvantageScope (WPILib) 2027**.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Open the [AdvantageScope 27.0.0-beta-1 page](https://github.com/Mechanical-Advantage/AdvantageScope/releases/tag/v27.0.0-beta-1).
+
+		2. Under **Common Downloads**, click **macOS Apple Silicon** if you wrote down Apple, or **macOS Intel** if you wrote down Intel.
+
+		3. Double-click the file you downloaded.
+
+		4. In the window that opens, drag **AdvantageScope** onto the **Applications** folder.
+
+		5. On the desktop or in the Finder sidebar, right-click the **AdvantageScope** disk and click **Eject**.
+
+		6. In **Applications**, double-click **AdvantageScope**.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+**You should see:** the AdvantageScope window. It has no data until you open a log or connect to a robot.
+
+<SectionHeading name="Install the Driver Station" />
+
+Use version 2027.1.0-beta. It is the one that matches WPILib 2027.1-1.0-beta.
+
+<Aside type="note" title="On the 2026 robot">
+	This app doesn't work with the roboRIO, the 2026 robot's controller. That robot needs the [2026 Driver Station](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/frc-game-tools.html), which is only for Windows.
+</Aside>
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Open the [Driver Station 2027.1.0-beta page](https://github.com/wpilibsuite/FirstDriverStation-Public/releases/tag/v2027.1.0-beta).
+
+		2. Under **Assets**, click `FirstDriverStation-win-x64-2027.1.0-beta.exe`.
+
+		3. Run the file you downloaded.
+
+		4. Follow the installer to the end.
+
+		5. Click **Start** and open **FIRST Driver Station**.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		Your Mac will ask about three permissions. The Driver Station needs all of them:
+
+		- **Input Monitoring** lets it see the keys you press, even while you use another app. That is how the spacebar can stop the robot at any time.
+		- **Local Network** lets it talk to the robot.
+		- **Data from other apps** lets it save logs and open dashboards.
+
+		These are powerful permissions. Allow them for this app, not for just any app that asks.
+
+		<Steps>
+
+		1. Open the [Driver Station 2027.1.0-beta page](https://github.com/wpilibsuite/FirstDriverStation-Public/releases/tag/v2027.1.0-beta).
+
+		2. Under **Assets**, click `FirstDriverStation-macOS-2027.1.0-beta.pkg`.
+
+		3. Double-click the file you downloaded.
+
+		4. Follow the installer to the end. Type your Mac's password if it asks. On an Intel Mac, it warns that 2027 is the last season for Intel Macs. You can carry on.
+
+		5. In **Applications**, double-click **FirstDriverStation**.
+
+		   **You should see:** an error about Input Monitoring. That is normal the first time.
+
+		6. Find the message that says the app "would like to receive keystrokes from any application". It can hide behind the error, so drag the error window out of the way.
+
+		7. Click **Open System Settings**.
+
+		8. Turn on the switch beside **FirstDriverStation**.
+
+		9. Quit the Driver Station.
+
+		10. Open **FirstDriverStation** again.
+
+		11. When your Mac asks about your local network, click **Allow**.
+
+		12. When your Mac asks about data from other apps, click **Allow**. This can come up later, while you are using the app.
+
+		13. In System Settings, click **Privacy & Security**, then **Local Network**.
+
+		    **You should see:** the switch beside FirstDriverStation is on. Check this now, because the app looks normal even when it is off.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+Then, on Windows or Mac:
+
+<Steps>
+
+1. When the Driver Station asks, press the spacebar. The spacebar is the emergency stop. It stops a robot that is running.
+
+   On a Mac, a message may say your system isn't supported for official matches. That is fine for practice.
+
+2. Click the **Settings** tab.
+
+3. Click **General**.
+
+4. Type `4405` in the **Team Number** box and press Enter.
+
+   **You should see:** the **DS** light in the middle of the window no longer says "Please Set Team Number". It also says there is no robot. That is right, because you aren't connected to one.
+
+5. Close the Driver Station.
+
+</Steps>
+
+<SectionHeading name="Install REV Hardware Client 2" />
+
+If you already have it, open it and go to the next section. This is not the same app as the older REV Hardware Client. If you have both, close the old one.
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Open the [REV Hardware Client 2 download page](https://rhc2.revrobotics.com/download/download.html).
+
+		2. Click **Download for Windows**.
+
+		3. Run the file you downloaded.
+
+		4. Follow the installer to the end.
+
+		5. Open REV Hardware Client 2. Stay on the internet the first time, because it downloads drivers.
+
+		   **You should see:** the **Hardware** tab, with the words "No Hardware Detected".
+
+		6. If a message says "No DFU Drivers Found", click **Install Drivers**. You need an administrator account on the computer.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Open the [REV Hardware Client 2 download page](https://rhc2.revrobotics.com/download/download.html).
+
+		2. Open the Apple menu and click **About This Mac**. Look for the word Apple or Intel beside the chip or processor.
+
+		3. Click **Download for Apple silicon** or **Download for Intel**, to match your Mac.
+
+		4. Double-click the file you downloaded to unzip it.
+
+		5. Drag the app into your **Applications** folder. From any other folder, it can't see a motor controller that needs its software repaired.
+
+		6. Open the app from **Applications**. Stay on the internet the first time, because it downloads drivers.
+
+		   **You should see:** the **Hardware** tab, with the words "No Hardware Detected".
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+On Linux, use [REV's install page](https://docs.revrobotics.com/rev-hardware-client-2/rhc2/overview).
+
+<SectionHeading name="Install PathPlanner" />
+
+<Aside type="caution" title="Don't draw 2027 paths yet">
+	WPILib 2027 measures the field from its center. PathPlanner 2026.1.2, the newest version in December 2026, still measures from the blue side. Don't draw paths for 2027 until PathPlanner has a version for 2027.
+</Aside>
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Open [FRC PathPlanner in the Microsoft Store](https://apps.microsoft.com/detail/9nqbkb5dw909). The Store keeps it up to date.
+
+		2. Click the button to install it.
+
+		3. Click **Start** and open **FRC PathPlanner**.
+
+		   **You should see:** a page with an **Open Robot Project** button.
+
+		4. Close it.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		Don't install it yet. Wait for the 2027 version. Apple hasn't checked the 2026 version for harmful software, so your Mac would block it, and you don't need the app until 2027 paths work.
+
+		<Aside type="caution" title="Question for the owner">
+			Is it OK for students on Macs to wait for the 2027 version?
+		</Aside>
+	</TabItem>
+</Tabs>
+
+<SectionHeading name="Create a GitHub account" />
+
+GitHub is the website where we keep our code. You must be 13 or older to have an account. If you are younger, stop here and tell the software mentor.
+
+If you already have an account, use that one. GitHub allows one free account per person. If its username is your full name, [change it](https://docs.github.com/en/account-and-profile/how-tos/account-management/changing-your-username).
+
+<Steps>
+
+1. Open the [GitHub sign-up page](https://github.com/signup).
+
+2. Type your email address.
+
+3. Make up a password that you don't use anywhere else.
+
+4. Pick a username. Anyone can see it, so don't use your full name, your school or your birth year.
+
+5. Follow the rest of the steps on the screen.
+
+6. Open the email from GitHub and use it to confirm your address.
+
+   **You should see:** GitHub's home page, with your picture or a colored pattern in the top right corner.
+
+</Steps>
+
+<SectionHeading name="Turn on two-factor login" />
+
+With two-factor login, GitHub asks for a short code as well as your password. Someone who steals your password still can't get in.
+
+<Steps>
+
+1. Install an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator. It makes a new six-digit code every 30 seconds.
+
+   <Aside type="caution" title="Question for the owner">
+   Which authenticator app do we recommend?
+   </Aside>
+
+2. On GitHub, click your picture in the top right corner, then **Settings**.
+
+3. Click **Password and authentication**.
+
+4. Click **Enable two-factor authentication**.
+
+5. Scan the square code on the screen with the authenticator app.
+
+6. Type the six-digit code from the app into GitHub.
+
+7. Click **Download** to get your recovery codes. Each one gets you in once if you lose your phone.
+
+8. Open the file you downloaded.
+
+9. Save the codes in a password manager, or print them and keep the paper at home. Don't keep them only on your phone.
+
+10. Delete the file from your **Downloads** folder.
+
+11. On GitHub, click **I have saved my recovery codes**.
+
+    **You should see:** GitHub says that two-factor authentication is on.
+
+</Steps>
+
+GitHub asks for another code within 28 days, to check that it still works.
+
+<SectionHeading name="Hide your email address" />
+
+Git writes a name and an email address on every change you save. Without these steps, other people could see your real ones. You need to change it in two places: on GitHub, and in Git on your laptop.
+
+<Steps>
+
+1. On GitHub, click your picture, then **Settings**.
+
+2. Click **Emails**.
+
+3. Turn on **Keep my email addresses private**.
+
+4. Turn on **Block command line pushes that expose my email**. GitHub then checks your newest change when you send code. If your private email address is in it, GitHub stops you. It doesn't check older changes.
+
+5. On the same page, find the address that ends in `@users.noreply.github.com`. It has a number, a plus sign and your username at the front. Copy it.
+
+6. Open VS Code 2027.
+
+7. Open the **Terminal** menu and click **New Terminal**.
+
+8. Type this command with your GitHub username in the quotes, then press Enter.
+
+   ```sh
+   git config --global user.name "your-username"
+   ```
+
+9. Type this command with the address you copied in the quotes, then press Enter.
+
+   ```sh
+   git config --global user.email "12345678+your-username@users.noreply.github.com"
+   ```
+
+10. Type this command and press Enter.
+
+    ```sh
+    git config --global user.email
+    ```
+
+    **You should see:** the address that ends in `@users.noreply.github.com`, not your real one.
+
+</Steps>
+
+<SectionHeading name="Get into our code" />
+
+Our robot code is private, so you need an invitation. A repository is a project's folder on GitHub, with its whole history.
+
+<Steps>
+
+1. Send the software mentor your GitHub username in a private message, not in a group chat. Send only the username.
+
+   <Aside type="caution" title="Question for the owner">
+   Where should students send this message?
+   </Aside>
+
+2. Wait for an email from GitHub that invites you. Check your spam folder too.
+
+3. Open the link in the email. Check that the address starts with `https://github.com/` before you sign in.
+
+4. Accept the invitation. Do it soon, because an invitation can expire after 7 days.
+
+5. Ask the software mentor which repository to open first, and whether it is for WPILib 2026 or 2027.
+
+6. Open the VS Code for that year. The 2026 robot's code needs 2026.
+
+7. Open the **View** menu and click **Command Palette**.
+
+8. Type `Git: Clone` and press Enter. To clone is to copy a repository to your laptop.
+
+9. Click **Clone from GitHub**.
+
+10. If VS Code says that GitHub "wants to sign in", click **Allow**.
+
+11. In your web browser, sign in to GitHub and approve VS Code.
+
+12. If the browser asks to open VS Code, say yes.
+
+    **You should see:** a list of repositories in VS Code. The one the software mentor named is in it. It is private, so it is only there because you have access.
+
+13. Click that repository.
+
+14. Pick a folder on your laptop to keep code in. Don't use one inside OneDrive, because WPILib projects don't work there.
+
+15. Click **Select as Repository Destination**. If another window asks you to sign in to GitHub, sign in with your browser.
+
+16. When VS Code asks if you want to open the repository, click **Open**.
+
+17. If VS Code asks whether you trust the authors, say yes. This is our own code.
+
+18. If VS Code offers to import the project, click **No**. Then read [If it doesn't work](#if-it-doesnt-work).
+
+    **You should see:** the repository's files on the left side of VS Code. You're in.
+
+</Steps>
+
+## Done when
+
+- `java -version` shows 25 in VS Code 2027, and 17 in VS Code 2026.
+- AdvantageScope, the Driver Station and REV Hardware Client 2 all open. On Windows, PathPlanner opens too.
+- The Driver Station has team number 4405.
+- `git config --global user.email` shows your `noreply` address.
+- One of our repositories is open in VS Code.
+
+## If it doesn't work
+
+- **The WPILib installer asks you to select files, on a Mac.** Another WPILib installer disk is still open. Eject every WPILib disk, then open the installer again.
+- **The WPILib installer says "Running JDK processes have been found".** Java is still running from an earlier install. Restart your computer. Run the installer again before you open anything else.
+- **You can't find the Driver Station's keystrokes message on a Mac.** Open System Settings, then **Privacy & Security**, then **Input Monitoring**. Turn on the switch beside FirstDriverStation, then restart the app.
+- **A Mac says "Data Access Blocked" for the Driver Station.** [Another user reported this](https://github.com/wpilibsuite/FirstDriverStation-Public/issues/87). Open System Settings, then **Privacy & Security**, then **Files & Folders**, and turn it on for FirstDriverStation.
+- **VS Code can't find Git.** Close every VS Code window and open it again.
+- **The repository isn't in the list.** Check that you accepted the invitation, and that VS Code is signed in to the right account. Click the person icon at the bottom left to see which one.
+- **VS Code offered to import our code.** You are in the wrong year's VS Code. Close it. Open the other year's VS Code, then open the same folder there.
+- **You lost your phone.** Use one of your recovery codes in place of the six-digit code.
+- **Still stuck?** Ask the software mentor. Say which section you are in and what you see. Leave out passwords and codes.

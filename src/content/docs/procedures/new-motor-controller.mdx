@@ -4,8 +4,6 @@ description: Update the firmware on a SPARK MAX or SPARK Flex, give it a CAN ID,
 status:
   owner: Software mentor
   sections:
-    - name: Install REV Hardware Client 2
-      state: not yet tested
     - name: Pick a CAN ID
       state: not yet tested
     - name: Take out the old controller
@@ -49,9 +47,9 @@ A current limit set only in REV Hardware Client won't last. Our code resets the 
 
 - A SPARK MAX with a NEO or NEO 550, or a SPARK Flex with a NEO Vortex
 - The motor this controller will run, or a spare of the same type
-- A Windows 10 or 11 computer, or a Mac with macOS 15 or newer
-- [REV Hardware Client 2](https://rhc2.revrobotics.com/download/download.html), version 1.6.0 or newer. The first section shows how to install it.
-- Our robot project, open in the VS Code that came with WPILib
+- A Windows 11 computer, or a Mac with macOS 15 or newer
+- REV Hardware Client 2, version 1.6.0 or newer. [Install it](/procedures/set-up-your-laptop/#install-rev-hardware-client-2) if you don't have it.
+- Our robot project, open in the VS Code that came with WPILib. See [which WPILib to open](/procedures/set-up-your-laptop/#which-wpilib-to-open).
 - A USB-C cable that carries data. Some cables only charge.
 - Label tape and a marker
 - Safety glasses
@@ -76,53 +74,6 @@ A current limit set only in REV Hardware Client won't last. Our code resets the 
 - **If you hear clicking or see smoke,** turn off the main breaker right away.
 
 ## Steps
-
-<SectionHeading name="Install REV Hardware Client 2" />
-
-If you already have it, open it and go to the next section. This is not the same app as the older REV Hardware Client. If you have both, close the old one.
-
-<Tabs syncKey="os">
-	<TabItem label="Windows">
-		<Steps>
-
-		1. Open the [download page](https://rhc2.revrobotics.com/download/download.html).
-
-		2. Click **Download for Windows**.
-
-		3. Run the file you downloaded.
-
-		4. Follow the installer to the end.
-
-		5. Open REV Hardware Client 2. Stay on the internet the first time, because it downloads drivers.
-
-		   **You should see:** the **Hardware** tab, with the words "No Hardware Detected".
-
-		6. If a message says "No DFU Drivers Found", click **Install Drivers**. You need an administrator account on the computer.
-
-		</Steps>
-	</TabItem>
-	<TabItem label="Mac">
-		<Steps>
-
-		1. Open the Apple menu and click **About This Mac**. Look for the word Apple or Intel beside the chip or processor.
-
-		2. Open the [download page](https://rhc2.revrobotics.com/download/download.html).
-
-		3. Click **Download for Apple silicon** or **Download for Intel**, to match your Mac.
-
-		4. Double-click the file you downloaded to unzip it.
-
-		5. Drag the app into your **Applications** folder. From any other folder, it can't see a controller in recovery mode.
-
-		6. Open the app from **Applications**. Stay on the internet the first time, because it downloads drivers.
-
-		   **You should see:** the **Hardware** tab, with the words "No Hardware Detected".
-
-		</Steps>
-	</TabItem>
-</Tabs>
-
-On Linux, start with [REV's install page](https://docs.revrobotics.com/rev-hardware-client-2/rhc2/overview).
 
 <SectionHeading name="Pick a CAN ID" />
 
@@ -211,29 +162,31 @@ Do this before you set the CAN ID. If the update goes wrong, the fix erases the 
 
 1. Check that the new controller's CAN wires and power wires aren't connected to anything.
 
-2. Plug the controller into your computer with the USB-C cable.
+2. Open REV Hardware Client 2.
+
+3. Plug the controller into your computer with the USB-C cable.
 
    **You should see:** the controller's light changing between blue and orange. That is normal on USB power. The controller shows up in the app under **Connected Devices**.
 
-3. Read the controller's name in the app. If it says "Outdated REV Device", stop here and go to [Use recovery mode](#use-recovery-mode).
+4. Read the controller's name in the app. If it says "Outdated REV Device", stop here and go to [Use recovery mode](#use-recovery-mode).
 
-4. Click the controller.
+5. Click the controller.
 
-5. If the app says it is read-only, click **Take Control**.
+6. If the app says it is read-only, click **Take Control**.
 
-6. Click the **Update** tab.
+7. Click the **Update** tab.
 
-7. Open the **Firmware Version** menu.
+8. Open the **Firmware Version** menu.
 
-8. Pick the newest version that starts with **27**. In December 2026 that was 27.0.1.
+9. Pick the newest version that starts with **27**. In December 2026 that was 27.0.1.
 
    <Aside type="note" title="On the 2026 robot">
    Pick the newest version that starts with **26**, not the one marked "(Latest)". In December 2026 that was 26.1.5 for a SPARK MAX and 26.1.6 for a SPARK Flex.
    </Aside>
 
-9. Click **Download & Install**. The button may say **Install** or **Re-install** instead.
+10. Click **Download & Install**. The button may say **Install** or **Re-install** instead.
 
-10. Wait for it to finish. Don't unplug anything while it works.
+11. Wait for it to finish. Don't unplug anything while it works.
 
     **You should see:** a progress bar, then "Update Completed".
 
@@ -241,9 +194,9 @@ Do this before you set the CAN ID. If the update goes wrong, the fix erases the 
     Does the update work while the CAN ID is still 0? REV's docs don't say. If it doesn't, do [Set the CAN ID and a test limit](#set-the-can-id-and-a-test-limit) first, then come back.
     </Aside>
 
-11. Click the **Summary** tab.
+12. Click the **Summary** tab.
 
-12. Find **Firmware**.
+13. Find **Firmware**.
 
     **You should see:** the version you picked.
 

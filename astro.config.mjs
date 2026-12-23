@@ -25,7 +25,7 @@ export default defineConfig({
 			pagination: false,
 			sidebar: [
 				{ label: 'Home', link: '/' },
-				{ label: 'Procedures', items: ['procedures/new-motor-controller'] },
+				{ label: 'Procedures', items: ['procedures/set-up-your-laptop', 'procedures/new-motor-controller'] },
 				'learn-java',
 				{ slug: 'cameras-and-photonvision', badge: 'Not written yet' },
 			],

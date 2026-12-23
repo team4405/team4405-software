@@ -76,20 +76,66 @@ test('a visitor can reach both pages from the menu, and Learn Java from the home
 });
 
 const newMotorController = 'procedures/new-motor-controller/index.html';
+const laptop = 'procedures/set-up-your-laptop/index.html';
+const laptopAddress = '/procedures/set-up-your-laptop/';
 
-test('the new motor controller page is in the menu, after Home and before Learn Java', async () => {
-	const page = await readPage(newMotorController);
+const assertMenuOrder = async (file, expected) => {
+	const page = await readPage(file);
 	const addresses = page('nav.sidebar a[href]').get().map((link) => page(link).attr('href'));
-	const positions = ['/', '/procedures/new-motor-controller/', '/learn-java/'].map((address) => addresses.indexOf(address));
+	const positions = expected.map((address) => addresses.indexOf(address));
 	assert.ok(!positions.includes(-1), `missing from the menu: ${addresses}`);
 	assert.deepEqual(positions, positions.toSorted((a, b) => a - b));
+};
+
+test('the laptop page is in the menu, after Home and before the new motor controller page', async () => {
+	await assertMenuOrder(laptop, ['/', laptopAddress, '/procedures/new-motor-controller/']);
+});
+
+test('the laptop page gives the oldest Windows and macOS that work before it links to a download', async () => {
+	const html = (await readPage(laptop))('main').html();
+	const firstDownload = html.search(/href="[^"]*(releases\/tag|\/download|git-scm\.com\/install\/windows|apps\.microsoft\.com)/);
+	assert.ok(firstDownload !== -1, 'no download link');
+	for (const system of [/Windows 11/, /macOS 15/]) {
+		const position = html.search(system);
+		assert.ok(position !== -1 && position < firstDownload, `${system} comes after a download`);
+	}
+});
+
+test('the laptop page covers the three Mac permissions the Driver Station needs', async () => {
+	const main = text((await readPage(laptop))('main'));
+	for (const permission of [/Input Monitoring/i, /Local Network/i, /data from other apps/i]) assert.match(main, permission);
+});
+
+test('the laptop page says not to draw 2027 paths in PathPlanner yet', async () => {
+	const sentences = await sentencesOf(laptop);
+	assert.ok(sentences.some((sentence) => /\b(don't|do not|never|wait)\b/i.test(sentence) && /\bpaths?\b/i.test(sentence) && /2027/.test(sentence)));
+});
+
+test('the laptop page keeps GitHub accounts private and safe', async () => {
+	const main = text((await readPage(laptop))('main'));
+	for (const idea of [/\b13\b/, /full name/i, /two-factor/i, /recovery codes/i, /noreply/i]) assert.match(main, idea);
+});
+
+test("the laptop page links to REV's download page", async () => {
+	const page = await readPage(laptop);
+	assert.ok(page('main a[href^="https://rhc2.revrobotics.com/"]').length > 0);
+});
+
+test('other pages send students to the laptop page for the apps it installs', async () => {
+	const motorPage = await readPage(newMotorController);
+	assert.ok(motorPage(`main a[href="${laptopAddress}#install-rev-hardware-client-2"]`).length > 0, 'REV Hardware Client 2');
+	const javaPage = await readPage('learn-java/index.html');
+	assert.ok(javaPage(`main a[href="${laptopAddress}#install-wpilib-2027"]`).length > 0, 'WPILib 2027');
+});
+
+test('the new motor controller page is in the menu, after Home and before Learn Java', async () => {
+	await assertMenuOrder(newMotorController, ['/', '/procedures/new-motor-controller/', '/learn-java/']);
 });
 
 // The next tests look for ideas, not exact words, because another writer's page may replace this one.
-test('the new motor controller page covers both controllers, and links to the app it uses', async () => {
+test('the new motor controller page covers both controllers', async () => {
 	const page = await readPage(newMotorController);
 	for (const controller of [/SPARK MAX/i, /SPARK Flex/i]) assert.match(text(page('main')), controller);
-	assert.ok(page('main a[href^="https://rhc2.revrobotics.com/"]').length > 0);
 });
 
 test('the new motor controller page says to keep the shaft bare before it says to run the motor', async () => {

@@ -23,6 +23,11 @@ after(() => rm(dir, { recursive: true, force: true }));
 const readPage = async (file) => load(await readFile(join(dir, file), 'utf8'));
 // The build turns straight apostrophes into curly ones.
 const text = (element) => element.text().replace(/\s+/g, ' ').replaceAll('’', "'").trim();
+const sentencesOf = async (file) => {
+	const page = await readPage(file);
+	const blocks = page('main :is(p, li, td, th)').get().filter((block) => !page(block).find('p, li').length);
+	return blocks.flatMap((block) => text(page(block)).split(/(?<=[.!?:]) /));
+};
 
 test('the home page says what the site covers', () => {
 	const main = text(home('main'));
@@ -68,6 +73,49 @@ test('a visitor can reach both pages from the menu, and Learn Java from the home
 		assert.equal(page(`nav.sidebar a[href="${address}"]`).length, 1, address);
 	}
 	assert.ok(home('main a[href="/learn-java/"]').length > 0);
+});
+
+const newMotorController = 'procedures/new-motor-controller/index.html';
+
+test('the new motor controller page is in the menu, after Home and before Learn Java', async () => {
+	const page = await readPage(newMotorController);
+	const addresses = page('nav.sidebar a[href]').get().map((link) => page(link).attr('href'));
+	const positions = ['/', '/procedures/new-motor-controller/', '/learn-java/'].map((address) => addresses.indexOf(address));
+	assert.ok(!positions.includes(-1), `missing from the menu: ${addresses}`);
+	assert.deepEqual(positions, positions.toSorted((a, b) => a - b));
+});
+
+// The next tests look for ideas, not exact words, because another writer's page may replace this one.
+test('the new motor controller page covers both controllers, and links to the app it uses', async () => {
+	const page = await readPage(newMotorController);
+	for (const controller of [/SPARK MAX/i, /SPARK Flex/i]) assert.match(text(page('main')), controller);
+	assert.ok(page('main a[href^="https://rhc2.revrobotics.com/"]').length > 0);
+});
+
+test('the new motor controller page says to keep the shaft bare before it says to run the motor', async () => {
+	const sentences = await sentencesOf(newMotorController);
+	const bareShaft = sentences.findIndex((sentence) => /shaft/i.test(sentence) && /\b(nothing|bare|empty|everything off|no gear)\b/i.test(sentence));
+	const runMotor = sentences.findIndex((sentence) => /Run Motor/.test(sentence));
+	assert.ok(bareShaft !== -1, 'no warning about the shaft');
+	assert.ok(runMotor !== -1, 'no step that runs the motor');
+	assert.ok(bareShaft < runMotor, 'the warning comes after the motor runs');
+});
+
+test("the new motor controller page says a current limit set only in the app won't last", async () => {
+	const sentences = await sentencesOf(newMotorController);
+	// "Won't last" and "is lost" both say it. "Will last" and "is never lost" say the opposite.
+	const wontLast = /(\b(not|never|cannot|no longer)|n't)(\s+\w+){0,2}\s+(last|stay|stick|keep|kept|remain|survive|permanent)\b/i;
+	const goesAway = /(?<!(\b(not|never|cannot|no longer)|n't)\s+(\w+\s+){0,2})\b(lost|loses?|erase[sd]?|wipe[sd]?|resets?|overwrit\w+|replace[sd]?|disappears?|temporary|goes (away|back)|only until)\b/i;
+	const saysSo = (sentence) => wontLast.test(sentence) || goesAway.test(sentence);
+	assert.ok(sentences.some((sentence) => /limit/i.test(sentence) && /REV Hardware Client|the app/i.test(sentence) && saysSo(sentence)));
+});
+
+test('the new motor controller page gives 20 A for a NEO 550 and 50 A for the drive', async () => {
+	const page = await readPage(newMotorController);
+	const entries = page('main :is(tr, li, p)').get().map((entry) => text(page(entry)));
+	for (const [motor, limit] of [[/NEO 550/, /\b20 ?A\b/], [/\bdrive\b/i, /\b50 ?A\b/]]) {
+		assert.ok(entries.some((entry) => motor.test(entry) && limit.test(entry)), `${motor} with ${limit}`);
+	}
 });
 
 test('every page ends with the team footer, with no mention of Autodesk', async () => {

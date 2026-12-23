@@ -1,0 +1,87 @@
+---
+# Copy this file into src/content/docs/procedures/, bench-exercises/ or lessons/.
+# Then replace everything in [square brackets]. The rules are in docs/author-guide.md.
+title: "[Name of the job, such as New motor controller]"
+description: "[One sentence on what this page helps you do.]"
+# Lessons and bench exercises only. For a procedure, delete this line.
+learn: "[Finish the sentence: how to...]"
+status:
+  owner: Software mentor
+  # List each section under Steps, in order. Every new section is "not yet tested".
+  sections:
+    - name: First section
+      state: not yet tested
+    - name: Second section
+      state: not yet tested
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+
+{/* Keep these six ## headings, in this order and with these words. */}
+
+## When to use this
+
+[Say when a student needs this page, in one or two sentences. Say if they should use a different page instead.]
+
+## What you need
+
+- [A tool or part]
+- [An app, with its version]
+- [A page to finish first]
+
+## Safety
+
+- [A hazard in this job, and what to do about it.]
+
+## Steps
+
+{/* Each section needs the same name here and at the top of the file. */}
+
+<SectionHeading name="First section" />
+
+<Steps>
+
+1. [Do one thing.]
+
+2. [Do the next thing.]
+
+   **You should see:** [what tells the student it worked].
+
+</Steps>
+
+{/* Use this note only where a step is different on the 2026 robot. */}
+
+<Aside type="note" title="On the 2026 robot">
+	[What is different, in a sentence or two.]
+</Aside>
+
+<SectionHeading name="Second section" />
+
+{/* Use tabs only where Windows and Mac steps are different. */}
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. [A step on Windows.]
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. [The same step on a Mac.]
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+## Done when
+
+- [One check that shows the whole job worked.]
+
+## If it doesn't work
+
+- **[What the student sees.]** [The likeliest cause, and what to try.]
+- **Still stuck?** Ask the software mentor. Say which step you are on and what you see.

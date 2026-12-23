@@ -1,0 +1,23 @@
+---
+// The heading of one section of the steps, with its test state under it:
+//   <SectionHeading name="Give it a CAN ID" />
+// The state comes from the page's own data, at the top of the page file.
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
+import { sectionId } from '../page-layout.mjs';
+import TestState from './TestState.astro';
+
+interface Props {
+	name: string;
+}
+const { name } = Astro.props;
+const { entry } = Astro.locals.starlightRoute;
+const sections = entry.data.status?.sections ?? [];
+const section = sections.find((section) => section.name === name);
+if (!section) {
+	const names = sections.map((section) => section.name);
+	throw new Error(`${entry.filePath}: "${name}" is not in this page's \`sections\`, which lists: ${names.join(', ') || 'nothing'}`);
+}
+---
+
+<AnchorHeading level="3" id={sectionId(name)}>{name}</AnchorHeading>
+<TestState {section} />

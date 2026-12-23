@@ -1,0 +1,13 @@
+---
+// Starlight's page title. On a page with status data, the line on what you'll learn and
+// the status box come right after it, so an author never has to place them.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { LEARN } from '../page-layout.mjs';
+import StatusBox from './StatusBox.astro';
+
+const { learn, status } = Astro.locals.starlightRoute.entry.data;
+---
+
+<Default />
+{learn && <p class="learn"><strong>{LEARN}:</strong> {learn}</p>}
+{status && <StatusBox {...status} />}

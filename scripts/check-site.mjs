@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Reads every page of a built site and fails on a broken link to one of its own pages
-// or sections, or an image with no description for people who can't see it.
+// or sections, an image with no description for people who can't see it, or a procedure,
+// lesson or bench exercise that doesn't follow the shared layout.
 // `pnpm check` builds the site, then runs this on dist/.
 //
 // Usage: node scripts/check-site.mjs <build folder>
@@ -10,6 +11,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join, posix, relative, sep } from 'node:path';
 import { load } from 'cheerio';
 import { SITE_URL } from '../src/site-url.mjs';
+import { layoutProblems } from './check-layout.mjs';
 
 const SITE_HOST = new URL(SITE_URL).host;
 // Images whose description has to be alt text.
@@ -69,7 +71,7 @@ function pageProblems(file, site) {
 		.filter((image) => $(image).is(NEEDS_ALT) || !$(image).is('[aria-hidden="true"], [aria-hidden="true"] *, svg *'))
 		.filter((image) => !isDescribed($, image))
 		.map((image) => `image with no description ${openingTag($, image)}`);
-	return [...linkProblems, ...imageProblems].map((problem) => `${address}: ${problem}`);
+	return [...linkProblems, ...imageProblems, ...layoutProblems($, address)].map((problem) => `${address}: ${problem}`);
 }
 
 /** Every file in the build folder, and each page's HTML. */

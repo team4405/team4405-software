@@ -1,0 +1,57 @@
+---
+// A section's test state. The status box shows the brief form. The label under the
+// section's heading also shows what the section was tested with.
+import type { CollectionEntry } from 'astro:content';
+import { dateText, NOT_YET_TESTED, TESTED } from '../page-layout.mjs';
+
+interface Props {
+	section: NonNullable<CollectionEntry<'docs'>['data']['status']>['sections'][number];
+	brief?: boolean;
+}
+const { section, brief = false } = Astro.props;
+---
+
+{
+	section.state === 'tested' ? (
+		<div class="test-state tested">
+			<strong>{TESTED}</strong> <time datetime={section.date.toISOString().slice(0, 10)}>{dateText(section.date)}</time>
+			{!brief && (
+				<dl class="not-content">
+					<div><dt>Hardware:</dt> <dd class="hardware">{section.hardware}</dd></div>
+					<div><dt>Software:</dt> <dd class="software">{section.software}</dd></div>
+				</dl>
+			)}
+		</div>
+	) : (
+		<div class="test-state"><strong>{NOT_YET_TESTED}</strong></div>
+	)
+}
+
+<style>
+	/* The words carry the meaning. The dashed or solid edge and the color only help. */
+	.test-state {
+		width: fit-content;
+		padding: 0.1rem 0.6rem;
+		border: 1px dashed var(--sl-color-orange-high);
+		border-radius: 0.375rem;
+		background: var(--sl-color-orange-low);
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+	}
+	.tested {
+		border-style: solid;
+		border-color: var(--sl-color-green-high);
+		background: var(--sl-color-green-low);
+	}
+	dl {
+		margin: 0;
+	}
+	dt,
+	dd {
+		display: inline;
+		margin: 0;
+	}
+	dt {
+		font-weight: 600;
+	}
+</style>

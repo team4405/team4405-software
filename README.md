@@ -15,6 +15,10 @@ pnpm dev       # run the site while you edit; open the address it prints
 
 If `pnpm dev` hands the prompt straight back, the site is running in the background. Stop it with `pnpm astro dev stop`.
 
+## Write a page
+
+Copy [docs/page-template.mdx](docs/page-template.mdx) and follow the [author guide](docs/author-guide.md). Procedures, bench exercises and lessons all use the same layout, and each section shows whether it has passed a robot test.
+
 ## Build it
 
 ```sh
@@ -28,7 +32,7 @@ There is one build. Everyone sees the same pages.
 
 ```sh
 pnpm check     # build the site, then check every finished page
-pnpm test      # prove the check can fail, and check the home page and footer
+pnpm test      # prove the check can fail, and check the home page, footer and page template
 ```
 
 Run `pnpm check` before you open a pull request. It fails on:
@@ -36,6 +40,9 @@ Run `pnpm check` before you open a pull request. It fails on:
 - a link to a page on this site that doesn't exist
 - a link to a section that doesn't exist
 - an image with no description (`alt` text)
+- a procedure, bench exercise or lesson with no status box, or with parts of the layout missing or out of order
+- a status box that doesn't list the same sections as the page, in the same order
+- a section with no test state, or marked tested without the hardware, software version and date
 
 It does not check links to other sites. Check those by hand when you write a page.
 
@@ -46,11 +53,19 @@ Netlify runs `pnpm check` for every preview and for the live site. If it fails, 
 | Path | What it is |
 | --- | --- |
 | `src/content/docs/` | The pages |
+| `docs/author-guide.md` | How to write a page, and when a section goes back to "not yet tested" |
+| `docs/page-template.mdx` | The start of a new page. It is not published |
+| `src/page-layout.mjs` | The order of the parts of a page, and the roles that can own one |
+| `src/content.config.ts` | The data a page can have at the top of its file |
+| `src/components/SectionHeading.astro` | A section's heading and its test state |
+| `src/components/StatusBox.astro` | The box at the top of a page, added by `PageTitle.astro` |
 | `src/components/SiteFooter.astro` | The note at the bottom of every page |
 | `src/styles/custom.css` | Colors and small style changes |
 | `src/assets/branding/` | The team logo and gear mark, for light and dark themes |
 | `src/site-url.mjs` | The site's public address |
-| `scripts/check-site.mjs` | The check that `pnpm check` runs |
+| `scripts/check-site.mjs` | The check that `pnpm check` runs. `check-layout.mjs` is the part that reads the page layout |
 | `test/` | Tests for the check and the built site |
 | `astro.config.mjs` | Site title and sidebar |
 | `CONTEXT.md` | The words we use on the site and what they mean |
+
+`package.json` lists `satteri` only because Starlight's `<Steps>` can't find it under pnpm otherwise. Keep it on the same version as Starlight's own.

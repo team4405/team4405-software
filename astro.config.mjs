@@ -16,7 +16,10 @@ export default defineConfig({
 			},
 			description: 'How FRC Team 4405 sets up, calibrates and tests its robot software and hardware.',
 			customCss: ['./src/styles/custom.css'],
-			components: { Footer: './src/components/SiteFooter.astro' },
+			components: {
+				Footer: './src/components/SiteFooter.astro',
+				PageTitle: './src/components/PageTitle.astro',
+			},
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
 			lastUpdated: false,
 			pagination: false,

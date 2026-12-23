@@ -1,0 +1,450 @@
+---
+title: "Lesson 4: Find a problem using a log"
+description: Record a robot log in simulation, open it in AdvantageScope, and use its graphs to find out what went wrong.
+learn: how to use a log to work out why a robot did something wrong
+status:
+  owner: Software mentor
+  sections:
+    - name: Make the simulation save a log
+      state: not yet tested
+    - name: Record a run
+      state: not yet tested
+    - name: Graph the good run
+      state: not yet tested
+    - name: Record a broken run
+      state: not yet tested
+    - name: Find the problem
+      state: not yet tested
+    - name: Put the code back
+      state: not yet tested
+    - name: Get a log from a real robot
+      state: not yet tested
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+
+## When to use this
+
+Do this lesson once, after [Lesson 2](/lessons/set-up-base-robot-code/). It uses the same project. Come back to [Get a log from a real robot](#get-a-log-from-a-real-robot) whenever the robot does something you can't explain.
+
+A log is a file of what the robot was told to do and what it did, 50 times a second. In a match, things happen too fast to see. With a log, you can go back and look.
+
+## What you need
+
+- The project from Lesson 2, working in simulation
+- [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- A keyboard or game controller
+- Paper, for a few numbers
+- A partner, if you can. One of you breaks the code, and the other finds the problem.
+
+Only for the last section:
+
+- A robot with a roboRIO, the robot controller we used through 2026
+- A USB stick of 32 GB or less. The roboRIO reads only [sticks formatted as FAT32](https://docs.wpilib.org/en/2026/docs/software/telemetry/datalog.html), a way of storing files.
+
+**On Linux,** use AdvantageScope's guides to [log files](https://docs.advantagescope.org/overview/log-files/) and the [line graph](https://docs.advantagescope.org/tab-reference/line-graph/).
+
+## Safety
+
+- **Never click Deploy Robot Code in this lesson.** You will break the code on purpose, and it must stay on your laptop. Only the last section uses a real robot, and it doesn't change the robot's code.
+- **A real robot can move.** In the last section, disable it before anyone goes near it. Turn it off before you put in or take out the USB stick.
+- **Keep our robot's logs private.** They can show our robot values and our strategy. Don't post them in public, and don't upload them to a website. Logs from this lesson are fine to share, because they come from AdvantageKit's example.
+
+## Steps
+
+<SectionHeading name="Make the simulation save a log" />
+
+On a real robot, the template saves a log file. In simulation, it only sends data to AdvantageScope and saves nothing. You add one line to change that.
+
+<Steps>
+
+1. [Open the project](/lessons/set-up-base-robot-code/#open-the-project).
+
+2. Open the **Go** menu and click **Go to File**.
+
+3. Type `Robot.java` and press Enter.
+
+4. Find `case SIM:`. The code under it runs only in simulation.
+
+5. Add the line with `WPILOGWriter`, so that it looks like this:
+
+   ```java {3}
+   case SIM:
+     // Running a physics simulator, log to NT
+     Logger.addDataReceiver(new WPILOGWriter());
+     Logger.addDataReceiver(new NT4Publisher());
+     break;
+   ```
+
+   It is the same line that `case REAL:` uses for a real robot. `WPILOGWriter` writes the file. `NT4Publisher` sends live data to AdvantageScope.
+
+6. Open the **File** menu and click **Save**.
+
+</Steps>
+
+<SectionHeading name="Record a run" />
+
+You do this section three times, and each run gets its own file name. The first is a good run, where nothing is wrong. It shows you what normal looks like.
+
+<Steps>
+
+1. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation). Tick **Sim GUI** again.
+
+   **You should see:** the panel at the bottom of VS Code says `[AdvantageKit] Logging to`, then a file name.
+
+2. In the **Robot State** box, click **Disconnected**.
+
+3. In the **FMS** box, set **Alliance Station** to **Blue 1**.
+
+4. Check that your keyboard or controller is on **Joystick[0]**. If it isn't, [connect it as in Lesson 2](/lessons/set-up-base-robot-code/#drive-the-robot).
+
+5. In **Robot State**, click **Teleoperated**.
+
+6. Click an empty part of the simulation window.
+
+7. Hold W, or push the left stick all the way forward, for two full seconds. It's fine if the robot leaves the field in this lesson.
+
+8. Let go and wait two seconds.
+
+9. Click **Disabled** and wait two more seconds.
+
+10. Close the simulation window. That stops the program and the log.
+
+11. In VS Code, open the **View** menu and click **Explorer**. That shows the project's files on the left.
+
+12. Click the `logs` folder to open it.
+
+    **You should see:** a file that starts with `akit_`, then the date and time, and ends with `.wpilog`.
+
+13. Right-click the newest file and click **Rename**. VS Code highlights the part of the name before `.wpilog`.
+
+14. Type the name of this run over the highlighted part, and press Enter. For the first run, type `good`.
+
+    **You should see:** `good.wpilog` in the `logs` folder.
+
+</Steps>
+
+<Aside type="caution" title="Question for the owner">
+	We haven't done the steps on this page in VS Code, the simulation window or AdvantageScope. On a Mac, we made the same edits and ran the simulation from the command line, with no window and a pretend joystick. The files were in `logs`, and a script read them back. The numbers on this page come from those runs. Do the steps up to [Put the code back](#put-the-code-back) work as written, on Windows and on a Mac?
+</Aside>
+
+<SectionHeading name="Graph the good run" />
+
+<Steps>
+
+1. Open AdvantageScope, [as in Lesson 2](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope).
+
+2. Open the **File** menu and click **Open Log(s)**.
+
+3. Go to your own folder on the computer:
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+   Click **This PC**, then open **Local Disk (C:)**, **Users**, and the folder with your username.
+   </TabItem>
+   <TabItem label="Mac">
+   Press Shift+Command+H.
+   </TabItem>
+   </Tabs>
+
+4. Open `robot-lessons`, then `AdvantageKit_SparkSwerveTemplate`, then `logs`.
+
+5. Double-click `good.wpilog`.
+
+   **You should see:** `good.wpilog` at the top of the window.
+
+6. Click the **Line Graph** tab. If there isn't one, click **+** at the top and pick **Line Graph**.
+
+7. In the list on the left, click the arrow beside `RealOutputs`.
+
+8. Click the arrow beside `SwerveChassisSpeeds`.
+
+9. Click the arrow beside `Setpoints`. A setpoint is a target, so this is what the code **asked for**.
+
+10. Drag `vx` to **Left Axis**, below the graph. It is the robot's forward speed, in meters per second.
+
+11. Click the arrow beside `Measured`. This is what the robot **really did**.
+
+12. Drag its `vx` to **Left Axis** too.
+
+13. Click the arrow beside `Drive`.
+
+14. Click the arrow beside `Module0`, the front left wheel.
+
+15. Drag `DriveAppliedVolts` to **Right Axis**. It is how hard the code pushes that wheel's drive motor, in volts.
+
+16. Open the **View** menu and click **Zoom to Enabled Range**.
+
+    **You should see:** both speed lines rise, stay flat, and fall back to 0. The measured line starts a little late, then catches up. That short delay is normal, because a robot can't change speed at once.
+
+17. Click the middle of the flat part.
+
+18. Move the mouse off the graph. While it is on the graph, the numbers follow it.
+
+    **You should see:** a number under each name below the graph. With a keyboard, both speeds are about 4.8 and the volts are about 10. A controller may give slightly less.
+
+19. Write down the three numbers.
+
+20. In the list on the left, find `DriveVelocityRadPerSec` under `Module0`. It is how fast the wheel turns, in radians per second. A radian is a way to measure turning, and a full turn is about 6.3 of them.
+
+    **You should see:** a number at the right end of that line, about 127 with a keyboard.
+
+21. Write down that number too.
+
+</Steps>
+
+<SectionHeading name="Record a broken run" />
+
+Now break the code. If you have a partner, one of you does the first four steps while the other looks away. If you are on your own, do them yourself. You will know what you changed, so your job is to prove from the graphs how it caused the problem.
+
+<Steps>
+
+1. In VS Code, use **Go to File** to open `DriveConstants.java`.
+
+2. Make the change in here:
+
+   <details>
+   <summary>The change. Don't open this if you are the one finding the problem</summary>
+
+   Find `driveSimKv`, not `driveKv`. Change its number from `0.0789` to `0.00789`. Only the simulation uses it.
+
+   </details>
+
+3. Open the **File** menu and click **Save**.
+
+4. Close the file, so your partner doesn't see it.
+
+5. Do [Record a run](#record-a-run) again, all of it. Drive the same way, and name this run `broken`.
+
+</Steps>
+
+<SectionHeading name="Find the problem" />
+
+Don't look for the mistake in the code yet. Ask these questions first, in this order.
+
+<Steps>
+
+1. In AdvantageScope, open `broken.wpilog` the same way as before.
+
+   **You should see:** the same three names below the graph, with new lines.
+
+2. Open the **View** menu and click **Zoom to Enabled Range**.
+
+3. Click the middle of the flat part, where the stick was all the way forward.
+
+4. Move the mouse off the graph, so that the numbers stay still.
+
+5. **What did the code ask for?** Compare `Setpoints` with your good number. If it is the same, the joystick and the code that reads it did their job.
+
+6. **What did the robot do?** Compare `Measured` with your good number.
+
+7. **When did the lines separate?** Look at the two speed lines from the start. In the good run, the measured line caught up. Does it here?
+
+8. **How hard did the code push?** Compare the volts with your good number. In this simulation, they tell you where to look next:
+
+   - **Volts normal, speed low:** the code pushed hard enough, so look at the motor.
+   - **Volts low, speed low:** the code didn't push hard enough, so look at the code that picks the volts.
+
+9. **Which file sets that?** In VS Code, open `ModuleIOSim.java`, the pretend motors from [Lesson 2](/lessons/set-up-base-robot-code/#follow-a-joystick-movement).
+
+10. Find `driveFFVolts =`, inside `setDriveVelocity()`. It works out most of the volts by multiplying the wheel speed it was asked for by `driveSimKv`.
+
+11. Work out what `driveSimKv` should be. Take your two numbers from the good run, and divide the volts by the wheel speed.
+
+12. Open `DriveConstants.java`.
+
+13. Find `driveSimKv`.
+
+14. Compare its number with your answer.
+
+15. Say what went wrong in one sentence, using a number from the graph. Then check it here:
+
+    <details>
+    <summary>The answer</summary>
+
+    The code asked for 4.8 meters per second, but the robot only reached about 2.2. The lines separated as soon as the robot started moving, and the gap never closed. The motor got about 4.5 volts instead of about 10, so the code wasn't pushing hard enough.
+
+    In the good run, 10 volts divided by 127 is about 0.079. The file says `0.00789`, which is ten times too small. One extra zero did it.
+
+    The volts didn't fall to a tenth, because `driveSimP` adds some when a wheel is too slow.
+
+    </details>
+
+</Steps>
+
+<SectionHeading name="Put the code back" />
+
+A fix isn't done until a new log shows it worked.
+
+<Steps>
+
+1. In `DriveConstants.java`, change `driveSimKv` back to `0.0789`.
+
+2. Open the **File** menu and click **Save**.
+
+3. Do [Record a run](#record-a-run) again, and name this run `fixed`.
+
+4. Open `fixed.wpilog` in AdvantageScope.
+
+5. Open the **View** menu and click **Zoom to Enabled Range**.
+
+   **You should see:** the measured line catches up with the target again, and the numbers match your good run.
+
+</Steps>
+
+Leave the `WPILOGWriter` line in. Each simulation will save a log, so delete old files from `logs` when you don't need them.
+
+<SectionHeading name="Get a log from a real robot" />
+
+This works for 2026 robots with a roboRIO and code based on AdvantageKit's template. The template [saves logs to a USB stick](https://docs.advantagekit.org/getting-started/template-projects/spark-swerve-template/) in one of the roboRIO's USB ports. Without a stick, you get no log.
+
+<Aside type="caution" title="Question for the owner">
+	We haven't tried this section on a robot. Does our 2026 robot carry a USB stick, and does its code save logs this way? Who tells students the robot's Wi-Fi name and password? Do Windows and a Mac show the stick's format as described? Where should students keep logs, so that the team can see them but the public can't?
+</Aside>
+
+#### Before you drive
+
+<Steps>
+
+1. Plug the USB stick into your laptop.
+
+2. Check its format:
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+   In File Explorer, right-click the stick and click **Properties**. **File system** should say FAT32.
+   </TabItem>
+   <TabItem label="Mac">
+   Click the stick on the desktop or in Finder's sidebar. Open the **File** menu and click **Get Info**. **Format** should say MS-DOS (FAT32).
+   </TabItem>
+   </Tabs>
+
+   If it says anything else, ask the software mentor. Changing the format erases the stick.
+
+3. Eject the stick.
+
+4. Check that the robot is turned off.
+
+5. Plug the stick into a USB port on the roboRIO.
+
+</Steps>
+
+#### After you drive
+
+<Steps>
+
+1. Disable the robot, but leave it on. Do this before anyone goes near it.
+
+2. Ask the software mentor which Wi-Fi network is our robot's, and for its password.
+
+3. Join that network:
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+   <Steps>
+
+   1. Click the network icon on the taskbar.
+
+   2. Beside the Wi-Fi button, click the arrow named **Manage Wi-Fi connections**.
+
+   3. Click the network's name.
+
+   4. Click **Connect**.
+
+   5. Type the password.
+
+   6. Click **Next**.
+
+   </Steps>
+   </TabItem>
+   <TabItem label="Mac">
+   <Steps>
+
+   1. Click the Wi-Fi icon in the menu bar at the top of the screen.
+
+   2. Click the network's name. If it isn't listed, look under **Other Networks**.
+
+   3. Type the password.
+
+   4. Press Return.
+
+   </Steps>
+   </TabItem>
+   </Tabs>
+
+4. In AdvantageScope, open the settings:
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+   Open the **App** menu and click **Show Preferences**.
+   </TabItem>
+   <TabItem label="Mac">
+   Open the **AdvantageScope** menu and click **Settings**.
+   </TabItem>
+   </Tabs>
+
+5. In **Robot Address**, type `10.44.5.2`. A roboRIO's address [comes from the team number](https://docs.wpilib.org/en/2026/docs/networking/networking-introduction/ip-configurations.html). The address that was there, `robot.local`, is for Systemcore, the 2027 robot controller.
+
+6. Check that **Robot Log Path** says `/U/logs`. That is the `logs` folder on the stick.
+
+7. Click the check mark to save.
+
+8. Open the **File** menu and click **Download Logs**.
+
+   **You should see:** a list of files, with the newest at the top. Each name has a date and time. At an event, it also has the event and the match, such as `q12` for qualification match 12.
+
+9. Click the log you want.
+
+10. Click the down arrow.
+
+11. Pick a folder that isn't shared, because our logs are private.
+
+12. Click **Save**.
+
+13. When it asks "Open log?", click **Open**.
+
+14. Open the settings again.
+
+15. Set **Robot Address** back to `robot.local`.
+
+16. Click the check mark to save.
+
+17. Join your usual Wi-Fi again. The robot's network may have no internet.
+
+</Steps>
+
+Now ask the same questions as in [Find the problem](#find-the-problem). On a real robot, low volts don't always mean the code is wrong. When a wheel is stuck, the motor controller [lowers the volts itself](https://codedocs.revrobotics.com/java/com/revrobotics/spark/config/sparkbaseconfig) to stay under its current limit.
+
+A current limit caps how much electricity the motor can draw. Check two more names in the list before you blame the code:
+
+- **`DriveCurrentAmps`**, beside `DriveAppliedVolts`: if it is close to [the drive motor's current limit](/procedures/new-motor-controller/#set-the-current-limit-in-code), look for something that is stuck.
+- **`BatteryVoltage`**, under `SystemStats`: if it is much lower than in a normal run, look at the battery first.
+
+<Aside type="note" title="On Systemcore">
+	AdvantageKit's 2027 test version also saves to `/U/logs` on a USB stick. It has [extra rules about which sticks work](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/AdvantageKit.md).
+</Aside>
+
+<Aside type="caution" title="Question for the owner">
+	AdvantageKit has no swerve template for 2027 yet, so we can't write or try the Systemcore steps. Once it does, does our Systemcore save a log to a USB stick, and can AdvantageScope download it?
+</Aside>
+
+## Done when
+
+- `logs` has three files: `good.wpilog`, `broken.wpilog` and `fixed.wpilog`.
+- You can show on the graph where the asked-for speed and the measured speed separated.
+- You can say why the low volts pointed to the code and not the motor.
+- `driveSimKv` is `0.0789` again.
+
+## If it doesn't work
+
+- **There is no `logs` folder, or no new file.** Check that you added the `WPILOGWriter` line under `case SIM:`, not `case REPLAY:`, and that you saved the file.
+- **`WPILOGWriter` has a red underline.** Check the spelling. If it is right, add `import org.littletonrobotics.junction.wpilog.WPILOGWriter;` with the other imports at the top of `Robot.java`.
+- **The speed lines go below 0.** The alliance was red. Record again and set **Blue 1**.
+- **Both lines stay at 0.** The robot didn't get your key or stick. Check [Drive the robot](/lessons/set-up-base-robot-code/#drive-the-robot) in Lesson 2.
+- **There is no flat part.** You let go too soon. Record again and hold for two full seconds.
+- **The broken run looks like the good one.** Check that `driveSimKv` was changed, not `driveKv`, and that the file was saved.
+- **Download Logs says "Robot not found".** Check that the robot is on, your laptop is on its network, and the address is right.
+- **Download Logs says "Failed to open log folder".** The stick is missing, or it isn't FAT32.
+- **The download still fails.** Turn the robot off, then move the stick to your laptop. The files are in its `logs` folder. Turn the robot off again before you put the stick back.
+- **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

@@ -35,6 +35,16 @@ const assertInOrder = (positions, missing) => {
 	assert.deepEqual(positions, positions.toSorted((a, b) => a - b));
 };
 
+/** A sentence that matches every `warning` pattern comes before the first one that matches `action`. */
+const assertWarnsBefore = async (file, warning, action) => {
+	const sentences = await sentencesOf(file);
+	const warned = sentences.findIndex((sentence) => warning.every((idea) => idea.test(sentence)));
+	const acted = sentences.findIndex((sentence) => action.test(sentence));
+	assert.ok(warned !== -1, `no warning: ${warning}`);
+	assert.ok(acted !== -1, `no step: ${action}`);
+	assert.ok(warned < acted, `the warning comes after ${action}`);
+};
+
 test('the home page says what the site covers', () => {
 	const main = text(home('main'));
 	for (const kind of ['Procedures', 'Bench exercises', 'Lessons']) assert.ok(main.includes(kind), kind);
@@ -143,12 +153,7 @@ test('the new motor controller page covers both controllers', async () => {
 });
 
 test('the new motor controller page says to keep the shaft bare before it says to run the motor', async () => {
-	const sentences = await sentencesOf(newMotorController);
-	const bareShaft = sentences.findIndex((sentence) => /shaft/i.test(sentence) && /\b(nothing|bare|empty|everything off|no gear)\b/i.test(sentence));
-	const runMotor = sentences.findIndex((sentence) => /Run Motor/.test(sentence));
-	assert.ok(bareShaft !== -1, 'no warning about the shaft');
-	assert.ok(runMotor !== -1, 'no step that runs the motor');
-	assert.ok(bareShaft < runMotor, 'the warning comes after the motor runs');
+	await assertWarnsBefore(newMotorController, [/shaft/i, /\b(nothing|bare|empty|everything off|no gear)\b/i], /Run Motor/);
 });
 
 test("the new motor controller page says a current limit set only in the app won't last", async () => {
@@ -181,12 +186,7 @@ test("the base code lesson links to AdvantageKit's template and to the laptop pa
 });
 
 test('the base code lesson says not to deploy the template before it opens the project', async () => {
-	const sentences = await sentencesOf(baseCode);
-	const warning = sentences.findIndex((sentence) => /\b(don't|do not|never)\b/i.test(sentence) && /\bdeploy\b/i.test(sentence));
-	const open = sentences.findIndex((sentence) => /Open Folder/i.test(sentence));
-	assert.ok(warning !== -1, 'no warning about deploying');
-	assert.ok(open !== -1, 'no step that opens the project');
-	assert.ok(warning < open, 'the warning comes after the project is open');
+	await assertWarnsBefore(baseCode, [/\b(don't|do not|never)\b/i, /\bdeploy\b/i], /Open Folder/i);
 });
 
 test('the base code lesson follows the joystick through each file in order', async () => {
@@ -195,6 +195,24 @@ test('the base code lesson follows the joystick through each file in order', asy
 	const files = ['Robot', 'RobotContainer', 'DriveCommands', 'Drive', 'Module', 'ModuleIO', 'ModuleIOSim'];
 	const positions = files.map((file) => steps.search(new RegExp(`\\b${file}\\.java`)));
 	assertInOrder(positions, `missing a file: ${positions}`);
+});
+
+const logLesson = 'lessons/find-a-problem-using-a-log/index.html';
+
+test('the log lesson is in the menu, after the base code lesson and before Learn Java', async () => {
+	await assertMenuOrder(logLesson, ['/lessons/set-up-base-robot-code/', '/lessons/find-a-problem-using-a-log/', '/learn-java/']);
+});
+
+test('the log lesson says to keep our logs private before it downloads one from a robot', async () => {
+	await assertWarnsBefore(logLesson, [/\b(don't|do not|never|keep)\b/i, /\blogs?\b/i, /\b(public|private|post)/i], /Download Logs/);
+});
+
+test('the log lesson folds away the cause of the broken run', async () => {
+	const page = await readPage(logLesson);
+	const cause = /0\.00789/;
+	assert.match(text(page('main details')), cause);
+	page('main details').remove();
+	assert.doesNotMatch(text(page('main')), cause);
 });
 
 test('every page ends with the team footer, with no mention of Autodesk', async () => {

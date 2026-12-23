@@ -1,0 +1,8 @@
+# Netlify builds the site from GitHub: main is the live site, and each pull request
+# gets a preview. Both run the same check, so a page that fails it can't go live.
+[build]
+  command = "pnpm check"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

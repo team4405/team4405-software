@@ -1,0 +1,56 @@
+# Team 4405 Software
+
+The public site that documents how FRC Team 4405 sets up, calibrates and tests its robot software and hardware. It is a companion to the [Team 4405 CAD site](https://team4405-cad.netlify.app/).
+
+It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). Pages are written in MDX.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.23.4 or later and [pnpm](https://pnpm.io) 10.
+
+```sh
+pnpm install   # first time only
+pnpm dev       # run the site while you edit; open the address it prints
+```
+
+If `pnpm dev` hands the prompt straight back, the site is running in the background. Stop it with `pnpm astro dev stop`.
+
+## Build it
+
+```sh
+pnpm build     # build the site into dist/
+pnpm preview   # look at the built site
+```
+
+There is one build. Everyone sees the same pages.
+
+## Check it
+
+```sh
+pnpm check     # build the site, then check every finished page
+pnpm test      # prove the check can fail, and check the home page and footer
+```
+
+Run `pnpm check` before you open a pull request. It fails on:
+
+- a link to a page on this site that doesn't exist
+- a link to a section that doesn't exist
+- an image with no description (`alt` text)
+
+It does not check links to other sites. Check those by hand when you write a page.
+
+Netlify runs `pnpm check` for every preview and for the live site. If it fails, the change doesn't go live.
+
+## Where things are
+
+| Path | What it is |
+| --- | --- |
+| `src/content/docs/` | The pages |
+| `src/components/SiteFooter.astro` | The note at the bottom of every page |
+| `src/styles/custom.css` | Colors and small style changes |
+| `src/assets/branding/` | The team logo and gear mark, for light and dark themes |
+| `src/site-url.mjs` | The site's public address |
+| `scripts/check-site.mjs` | The check that `pnpm check` runs |
+| `test/` | Tests for the check and the built site |
+| `astro.config.mjs` | Site title and sidebar |
+| `CONTEXT.md` | The words we use on the site and what they mean |

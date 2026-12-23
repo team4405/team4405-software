@@ -1,0 +1,20 @@
+---
+// Starlight's footer, plus who runs the site and the trademark note on every page.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="disclaimer">
+	An independent student resource by FRC Team 4405, The Atoms Family. Not affiliated with,
+	endorsed by, or sponsored by <i>FIRST</i>®. <i>FIRST</i>® and FRC are trademarks of <i>FIRST</i>.
+</p>
+
+<style>
+	.disclaimer {
+		margin-top: 2rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+</style>

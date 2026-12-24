@@ -7,16 +7,6 @@ Every "Question for the owner" note on the site, grouped by page, as of December
 
 This list is public. Don't write CAN IDs, offsets, tuning numbers, code, names or passwords in it.
 
-## Start with these
-
-They affect safety, or they hold up the most pages.
-
-1. [Swerve](#swerve-offsets-and-drivetrain-check): is the table of quarter turns right for our code?
-2. [Swerve](#swerve-offsets-and-drivetrain-check): what should students do if the robot is moving and the keys don't stop it?
-3. [New motor controller](#new-motor-controller): are the current limits right for a NEO Vortex, and for a NEO on an arm or a lift?
-4. [New motor controller](#new-motor-controller): how do we hold up an arm or a lift while its motor is out?
-5. [Laptop](#set-up-your-laptop): where should students send the message with their GitHub username?
-
 ## Procedures
 
 ### Set up your laptop
@@ -25,7 +15,6 @@ Answer now:
 
 - **Install PathPlanner:** is it OK for students on Macs to wait for the 2027 version?
 - **Turn on two-factor login:** which authenticator app do we recommend?
-- **Get into our code:** where should students send the message with their GitHub username?
 
 ### Set up a Systemcore
 
@@ -54,11 +43,8 @@ Answer now:
 - **Pick a CAN ID:** when we replace a controller, do we reuse its ID?
 - **Pick a CAN ID:** will `CANIds` say which bus a controller is on? Two buses can use the same ID. Do we want that, or a different ID for every controller?
 - **Pick a CAN ID:** what do we make labels with?
-- **Take out the old controller:** how do we hold up an arm or a lift while its motor is out?
 - **Wire the power:** which connectors do we use on motor wires and power wires?
 - **Spin the motor:** is 0.1 right for the first spin? With nothing on the shaft, a NEO 550 could turn at about 1,100 RPM.
-- **Set the current limit in code:** is 50 A also right for a NEO Vortex? REV suggests 80 A.
-- **Set the current limit in code:** what counts as a light load? What limit do we use for a NEO on an arm or a lift?
 - **Set the current limit in code:** is "the part that holds game pieces" right for the magazine?
 - **Set the current limit in code:** where in our code is each controller's limit set, and how do we add a new controller?
 - **Run it on the robot:** should the software mentor watch the first run?
@@ -73,13 +59,11 @@ Has to wait, but you can test these on the 2026 robot or a spare SPARK:
 
 Answer now:
 
-- **Safety:** what should students do if the robot is moving on the floor and the keys don't stop it? The page says to stay clear and press the spacebar, which is our guess.
 - **Check the SPARK's own offset:** do any of our SPARKs have an offset saved now? Does our code ever set one with `zeroOffset`?
 - **Set the old zero rotation to 0:** what are the four called in our code, and are they in radians?
 - **Line up the wheel:** how do we hold the tool on? Taping it is our guess.
 - **Type the new zero rotation:** when our wheels are at zero, are the bevel gears on the robot's left?
-- **Type the new zero rotation:** does our code already add quarter turns somewhere? Are our modules mounted the way REV shows?
-- **Check it on blocks:** how far back should the line be? Can our main breaker be reached from behind it?
+- **Check it on blocks:** how far back should the line be?
 - **Check it on blocks:** which button resets the heading in our code? Do we have a slow mode for this check?
 - **Drive it on the floor:** where do we do this, and how much space do we want? 15 feet in front and 6 feet on the other sides is our guess.
 

@@ -66,6 +66,7 @@ On December 23, 2026, neither was ready. To see if REVLib is, check [WPILib's li
   - **Keyboard person:** enables the robot, and is ready to stop it.
   - **Gamepad person:** drives.
   - **Robot person:** works on the modules, then watches the wheels.
+- A mentor, who stays with you the whole time the robot is enabled
 
 **On Linux,** use the links on the [laptop page](/procedures/set-up-your-laptop/#what-you-need).
 
@@ -84,8 +85,7 @@ On December 23, 2026, neither was ready. To see if REVLib is, check [WPILib's li
 - **The wheels can swing the moment the robot is enabled,** before anyone moves a stick.
 - **Take the calibration tool off before you enable.** A moving wheel can throw it.
 - **Know how to stop.** Enter disables the robot. The spacebar is the emergency stop. On a Mac, both need the [Input Monitoring permission](/procedures/set-up-your-laptop/#install-the-driver-station).
-- **If the keys don't stop it on blocks,** the robot person presses the main breaker's red button, but only if they can reach it from behind the line on the floor. If they can't, nobody crosses the line, and the keyboard person keeps pressing the spacebar.
-- **If the keys don't stop it on the floor,** stay clear and keep pressing the spacebar. Don't chase the robot or reach for its breaker while it moves.
+- **If the keys don't stop it,** on blocks or on the floor, stay away and keep pressing the spacebar. Don't chase the robot or reach for its breaker. The mentor will step in.
 - **If the robot slides off its blocks,** don't grab it. Press Enter.
 - **Get ready.** Wear safety glasses, tie back long hair, and take off anything that hangs.
 - **Lift with two or more people,** with the main breaker off.
@@ -95,10 +95,6 @@ After an emergency stop, find out what went wrong first. To enable the 2027 robo
 <Aside type="note" title="On the 2026 robot">
 	- Keep the Driver Station's window in front while the robot is enabled. With another window in front, [only the spacebar is sure to work](https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html#driver-station-key-shortcuts).
 	- After an emergency stop, restart the roboRIO, the 2026 robot's controller, before you enable again.
-</Aside>
-
-<Aside type="caution" title="Question for the owner">
-	What should students do if the robot is moving on the floor and the keys don't stop it? We found no rule for this, so staying clear and pressing the spacebar is our guess.
 </Aside>
 
 ## Steps
@@ -366,12 +362,6 @@ The tool doesn't hold every wheel straight ahead. Each corner's module is mounte
 | Back left | `NUMBER + Math.PI` |
 | Back right | `NUMBER + Math.PI / 2` |
 
-<Aside type="caution" title="Question for the owner">
-	Is this table right for our code? We worked it out from two public templates and haven't tried it. [REV's template](https://github.com/REVrobotics/MAXSwerve-Java-Template) uses the tool and has these quarter turns. AdvantageKit's has none, because it lines the wheels up straight ahead with a metal bar. Does our code already add quarter turns somewhere? If it does, type only the number. Are our modules mounted the way REV shows?
-
-	The safest first test is on the 2026 robot. Do this page on a module that hasn't changed, up to the answer from this table. Then compare it with the number that was in the code. They should be close, or about 6.28 apart, which is a full turn.
-</Aside>
-
 <Steps>
 
 1. Check that the battery is unplugged and the tool is off the robot.
@@ -453,7 +443,7 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 5. Tape a line on the floor around the robot, farther out than anything on it can reach. Everyone stays behind it while the robot is enabled.
 
    <Aside type="caution" title="Question for the owner">
-   How far back should the line be? [FIRST's safety manual](https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=14) says to stay in a marked-off area or behind a shield while a robot runs, but gives no distance. Can our main breaker be reached from behind the line?
+   How far back should the line be? [FIRST's safety manual](https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=14) says to stay in a marked-off area or behind a shield while a robot runs, but gives no distance.
    </Aside>
 
 6. Put on safety glasses. Check that everyone near the robot has them on too.

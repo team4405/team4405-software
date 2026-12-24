@@ -122,13 +122,12 @@ Every controller on the robot needs its own CAN ID. If two have the same one, ou
 Skip this section if you are adding a controller.
 
 <Aside type="caution" title="An arm or lift can drop">
-	If this motor holds up an arm or a lift, that part could drop when you turn the power off or take the motor out. Before you start, lower it all the way, or hold it up with something solid. Keep everyone out from under it.
+	If this motor holds up an arm or a lift, that part could drop when you turn the power off or take the motor out. Keep everyone out from under it.
+
+	- **Lower it first.** Do it while the robot still has power. Bring the part all the way down, to where it rests by itself.
+	- **If it can't rest by itself, stop and get a mentor.** The mentor decides how to support it, and checks the support before anyone takes the motor out. Don't hold it up by hand.
 
 	Air tanks, springs and stretched tubing can move a part too, even with the power off. If the robot has any of them, ask a mentor to release them after the battery is unplugged. Every air gauge has to read 0 before you touch the mechanism.
-</Aside>
-
-<Aside type="caution" title="Question for the owner">
-	How do we hold up an arm or a lift while its motor is out?
 </Aside>
 
 <Steps>
@@ -527,13 +526,18 @@ Do this section for both controllers. Leave the CAN wires unconnected until afte
 
 | Motor or job | Usual limit |
 | --- | --- |
-| NEO 550 on any job, or any motor with a light load | 20 A |
-| Drive, shooter or magazine (the part that holds game pieces), with a bigger motor | 50 A |
+| NEO 550 on any job | 20 A |
+| Light load, such as an intake or a hopper | 20 A |
+| Arm | Start at 20 A |
+| Drive, shooter or magazine (the part that holds game pieces), with a NEO or a NEO Vortex | 50 A |
+| Lift | Ask the software mentor |
 
-If your motor or job isn't here, ask the software mentor.
+- **If an arm can't move at 20 A,** ask the software mentor. Don't raise the limit yourself.
+- **If your motor or job isn't here,** ask the software mentor.
+- **REV suggests 80 A for a NEO Vortex.** We use 50 A.
 
 <Aside type="caution" title="Question for the owner">
-	Is 50 A also right for a NEO Vortex? REV suggests 80 A for it. What counts as a light load? What limit do we use for a NEO on an arm or a lift? Is "the part that holds game pieces" right for the magazine?
+	Is "the part that holds game pieces" right for the magazine?
 </Aside>
 
 Don't skip this. With no limit in our code, the controller goes back to 80 A, and a NEO 550 held still at 80 A failed in about 2 seconds in REV's test. The breaker won't save the motor. It trips too slowly, because its job is to prevent electrical fires.
@@ -599,7 +603,7 @@ Don't skip this. With no limit in our code, the controller goes back to 80 A, an
 
 9. Lift the robot onto the blocks with two or more people, so its wheels are off the ground. If it's already on blocks, check that it doesn't rock.
 
-10. If you held up an arm or a lift, ask the software mentor how to take the support away safely. Do it before the power goes on. Don't go on until the part rests by itself and can't drop.
+10. If an arm or a lift has a support under it, ask the mentor who put it there to take it away. Do it before the power goes on. Don't go on until the part rests by itself and can't drop.
 
 11. Tape a line on the floor around the robot, farther out than anything on it can reach. Everyone stays behind it while the robot is enabled.
 

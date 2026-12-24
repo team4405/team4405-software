@@ -350,6 +350,82 @@ test('the log lesson folds away the cause of the broken run', async () => {
 	assert.doesNotMatch(text(page('main')), cause);
 });
 
+const benchExercises = ['run-a-motor-from-our-code', 'hold-a-set-speed'];
+const benchAddress = (name) => `/bench-exercises/${name}/`;
+const [runMotor, holdSpeed] = benchExercises.map((name) => `bench-exercises/${name}/index.html`);
+
+test('the bench exercises are in the menu in order, after the procedures and before the lessons', async () => {
+	await assertMenuOrder(runMotor, ['/procedures/new-motor-controller/', ...benchExercises.map(benchAddress), `/lessons/${lessons[0]}/`]);
+});
+
+test('each motor exercise says at the top that it is waiting on REVLib, and links to the table that shows when it is ready', async () => {
+	for (const file of [runMotor, holdSpeed]) {
+		const page = await readPage(file);
+		const top = page('#when-to-use-this').parent().nextUntil(page('#what-you-need').parent());
+		assert.match(text(top), /waiting on REVLib/i, file);
+		assert.ok(top.find('a[href*="SystemcoreTesting#third-party-library-compatibility"]').length > 0, file);
+	}
+});
+
+// Nobody can build code for the SPARK until REVLib is out, so neither page may show any.
+test('the motor exercises have no code while REVLib is missing', async () => {
+	for (const file of [runMotor, holdSpeed]) {
+		const page = await readPage(file);
+		assert.equal(page('main pre').length, 0, file);
+	}
+});
+
+const bareShaft = /\bnothing\b.*\bshaft\b|\bshaft\b.*\bbare\b/i;
+
+test("the first motor exercise's safety rules cover a bare shaft and how to stop the motor from each app", async () => {
+	const page = await readPage(runMotor);
+	const safety = text(page('#safety').parent().nextUntil(page('#steps').parent()));
+	for (const rule of [bareShaft, /\bStop Motor\b/, /\bEnter\b[^.]*\bdisable\b/i]) assert.match(safety, rule);
+});
+
+const stepsAfter = (page, heading) => listAfter(page, heading).children('li').get().map((step) => page(step));
+
+/** The steps check for a bare shaft, then someone gets a finger over Enter, then the robot is enabled. */
+const assertReadyToStop = (page, heading) => {
+	// A note inside a step can say the same thing, so it doesn't count.
+	const steps = stepsAfter(page, heading).map((step) => text(step.clone().find('aside').remove().end()));
+	const enable = steps.findIndex((step) => /\bclick Enable\b/i.test(step));
+	const shaft = steps.slice(0, enable).findLastIndex((step) => bareShaft.test(step));
+	const finger = steps.findIndex((step) => /\bfinger over Enter\b/i.test(step));
+	assertInOrder([shaft, finger, enable], `no shaft check, finger over Enter, or Enable: ${[shaft, finger, enable]}`);
+};
+
+test('the first motor exercise says how to stop the motor before it spins by USB', async () => {
+	const page = await readPage(runMotor);
+	const steps = stepsAfter(page, '#set-up-the-spark-and-spin-it-by-usb');
+	const stopMotor = steps.findIndex((step) => /\bStop Motor\b/.test(text(step)));
+	const spin = steps.findIndex((step) => step.find('a[href$="#spin-the-motor"]').length > 0);
+	assertInOrder([stopMotor, spin], 'no USB stop, or no spin');
+});
+
+test('the first motor exercise checks the shaft before the power is on, and again before it enables', async () => {
+	const page = await readPage(runMotor);
+	const steps = stepsAfter(page, '#run-it-from-the-driver-station').map(text);
+	const power = steps.findIndex((step) => /^Turn on the main breaker/.test(step));
+	const checks = steps.flatMap((step, index) => (bareShaft.test(step) ? [index] : []));
+	assert.ok(power !== -1, 'no step turns on the power');
+	assert.ok(checks.some((index) => index < power), 'no shaft check before the power');
+	assert.ok(checks.some((index) => index > power), 'no shaft check after the power');
+	assertReadyToStop(page, '#run-it-from-the-driver-station');
+});
+
+test('each test run in the set speed exercise checks the shaft and gets ready to disable before it enables', async () => {
+	assertReadyToStop(await readPage(holdSpeed), '#do-a-test-run');
+});
+
+test('the set speed exercise starts from the rig and the safety rules in the first motor exercise', async () => {
+	const page = await readPage(holdSpeed);
+	const linksTo = (from, to, address) => page(from).parent().nextUntil(page(to).parent()).find(`a[href="${address}"]`).length > 0;
+	const first = benchAddress('run-a-motor-from-our-code');
+	assert.ok(linksTo('#what-you-need', '#safety', first), 'rig');
+	assert.ok(linksTo('#safety', '#steps', `${first}#safety`), 'safety rules');
+});
+
 test('every page ends with the team footer, with no mention of Autodesk', async () => {
 	const files = (await readdir(dir, { recursive: true })).filter((file) => file.endsWith('.html'));
 	for (const file of files) {

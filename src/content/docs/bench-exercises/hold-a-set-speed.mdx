@@ -1,0 +1,328 @@
+---
+title: Hold a set speed
+description: Make one motor on the bench hold the speed you ask for, and tune it one number at a time while you watch a graph.
+learn: how a motor holds a steady speed, and how to tune it by reading a graph
+status:
+  owner: Software mentor
+  sections:
+    - name: Add speed control to the code
+      state: not yet tested
+    - name: Set up the graph
+      state: not yet tested
+    - name: Do a test run
+      state: not yet tested
+    - name: Find the feedforward
+      state: not yet tested
+    - name: Add a little P
+      state: not yet tested
+    - name: Try other speeds
+      state: not yet tested
+    - name: Save the data
+      state: not yet tested
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+
+## When to use this
+
+<Aside type="caution" title="Waiting on REVLib">
+	REVLib is REV's code for running SPARK controllers. On December 23, 2026, it had no version for the WPILib 2027.1 beta. **Every step on this page needs it.** For now, you can read the page and tune the pretend motor below.
+
+	To see if it's ready, look at [WPILib's list](https://github.com/wpilibsuite/SystemcoreTesting#third-party-library-compatibility-by-wpilib-version). The [last page](/bench-exercises/run-a-motor-from-our-code/#when-to-use-this) shows how to read it.
+</Aside>
+
+Do this exercise once, after you finish [Run a motor from our code](/bench-exercises/run-a-motor-from-our-code/). We wrote it from WPILib's and REV's guides, before we had tried it.
+
+### What a set speed is
+
+In the last exercise, you told the motor how hard to push, and the speed was whatever came out. A shooter has to spin at the right speed every time.
+
+The speed you ask for is the **set speed**. The motor's sensor measures the real speed. The gap between them is the **error**. Using the measured speed to correct the motor is called **feedback**.
+
+### The three numbers you tune
+
+| Number | What it does |
+| --- | --- |
+| kS | The volts that friction uses up before the motor starts to turn |
+| kV | The extra volts for each RPM (turn per minute) of speed |
+| kP | How hard to push back for each RPM of error |
+
+- **kS and kV are the feedforward.** They work out the volts before there is any error: volts = kS + kV × set speed.
+- **kP is the feedback.** It sets how much P you get. P (proportional) pushes harder when the error is bigger. It fixes the small error that is left.
+
+**Feedforward comes first.** It takes steady volts to hold a steady speed, and feedforward gives those volts right away. P only reacts to an error. With P alone, the motor would settle below the set speed.
+
+**We leave I and D at 0.** They are two other kinds of feedback. I (integral) adds up the error over time, and good feedforward does that job better. D (derivative) reacts to how fast the error changes. It doesn't help when the set speed stays the same.
+
+### What the graph tells you
+
+| What you see | What it means | What to change |
+| --- | --- | --- |
+| The measured speed is too low, and the gap grows at faster speeds | kV is too small | Raise kV |
+| The measured speed is too high, and the gap grows at faster speeds | kV is too big | Lower kV |
+| The gap is about the same at every speed | kS is off | Raise kS if the speed is too low. Lower it if the speed is too high. |
+| The feedforward is good, but a small gap stays | Too little P | Raise kP a little |
+| The measured speed wobbles above and below the set speed | Too much P | Lower kP |
+
+WPILib has [a pretend motor you can tune in your browser](https://docs.wpilib.org/en/latest/docs/software/advanced-controls/introduction/tuning-flywheel.html). You can try it now.
+
+## What you need
+
+- The finished rig and code from [Run a motor from our code](/bench-exercises/run-a-motor-from-our-code/), still clamped and wired
+- The same two people: one at the keyboard, and one with the gamepad
+- The same laptop, with [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027), [Driver Station 2027.1.0-beta](/procedures/set-up-your-laptop/#install-the-driver-station) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- Safety glasses
+- Paper and a pencil
+
+## Safety
+
+- **Follow every safety rule on [the last page](/bench-exercises/run-a-motor-from-our-code/#safety).** Keep the shaft bare and the mount clamped. One person stays at the keyboard, ready to press Enter to disable the robot.
+- **The motor spins faster here.** With a wrong number, it can also jump to a high speed without warning.
+- **Disable before you change a number.** Press Enter, then change it. Do this every time.
+- **If the motor shakes, screams or races,** press Enter first. Look at the graph after.
+
+## Steps
+
+<SectionHeading name="Add speed control to the code" />
+
+<Steps>
+
+1. Add these to the code from the last exercise:
+
+   - One gamepad button runs the motor at a fixed number of volts while you hold it. We call these the **test volts**.
+   - Another button makes the motor hold the set speed while you hold it.
+   - Letting go of either button stops the motor. So does disabling the robot.
+   - kS, kV, kP, the test volts and the set speed all start at 0.
+   - The code never uses more volts than a top limit that the software mentor picks.
+   - The code sends the set speed, measured speed, volts and current to AdvantageScope.
+   - The 20 A current limit stays.
+
+   <Aside type="caution" title="Question for the owner">
+   Which button does which job? What is the top limit for volts? Does the speed control run in the SPARK or in our code on the Systemcore? kP and kV can use different units in each, so numbers from one may not work in the other.
+   </Aside>
+
+2. Build the code.
+
+3. Ask the software mentor to read it.
+
+</Steps>
+
+<SectionHeading name="Set up the graph" />
+
+<Steps>
+
+1. Do [Run it from the Driver Station](/bench-exercises/run-a-motor-from-our-code/#run-it-from-the-driver-station) with the new code. Stop once AdvantageScope is connected.
+
+2. In AdvantageScope, drag the set speed and the measured speed to **Left Axis**. Now you can see the gap between them.
+
+3. Drag the volts and the current to **Right Axis**.
+
+   **You should see:** four lines, all at or near 0.
+
+</Steps>
+
+<SectionHeading name="Do a test run" />
+
+"Do a test run" always means these steps.
+
+<Steps>
+
+1. Check that the Driver Station says "Disabled".
+
+2. Change the number the page tells you to. For your first test run, leave them all at 0.
+
+   <Aside type="caution" title="Question for the owner">
+   How do students change a number: edit the code and send it again, or type it in AdvantageScope while the code runs?
+   </Aside>
+
+3. Check that nothing is on the shaft and nobody is near the motor. If something is on the shaft, turn off the main breaker first.
+
+4. Tell everyone you are about to run it.
+
+5. Keyboard person: check that **Tele** is picked in the Driver Station.
+
+6. Keyboard person: put a finger over Enter, and keep it there.
+
+7. Keyboard person: click **Enable**. The motor can start from now on.
+
+8. Gamepad person: hold the button the page tells you to for about 3 seconds. If the motor isn't turning after 2 seconds, let go, because it heats up fast. For your first test run, use the set speed button.
+
+9. Let go.
+
+10. Keyboard person: press Enter.
+
+    **You should see:** the word "Disabled" again. On your first test run, the motor never moved, because every number is 0. If it did move, stop and ask the software mentor.
+
+11. Look at the graph. Click on it to read the numbers at one moment.
+
+</Steps>
+
+<SectionHeading name="Find the feedforward" />
+
+Leave kP at 0 for this whole section. First you find kS, then kV.
+
+<Steps>
+
+1. Set the test volts to a very small number, such as 0.05.
+
+2. Do a test run with the test volts button.
+
+3. If the motor didn't turn, raise the test volts by the same small amount.
+
+4. Do another test run. Keep raising the volts until the motor just starts to turn.
+
+5. Write down the highest volts that did *not* turn the motor. That is what friction uses up, so it is kS.
+
+6. Ask the software mentor for bigger test volts, enough to spin the motor at a medium speed.
+
+7. Do a test run with the test volts button.
+
+   **You should see:** the measured speed climbs, then goes flat.
+
+8. Click a flat part of the graph.
+
+9. Write down the volts and the speed there.
+
+10. Work out kV:
+
+    kV = (volts − kS) ÷ speed
+
+    Here is an example with made-up numbers, not from a real motor. Say kS is 0.3, and 2.3 volts gives 1,000 RPM. Then kV = (2.3 − 0.3) ÷ 1,000 = 0.002 volts for each RPM.
+
+11. Put your kS and kV in the code.
+
+12. Ask the software mentor for a first set speed.
+
+    <Aside type="caution" title="Question for the owner">
+    What are good first numbers for the bench motor: the small voltage step, the bigger test volts, the first set speed and the first kP? With nothing on the shaft, a NEO 550 can reach about [11,000 RPM at 12 volts](https://docs.revrobotics.com/brushless/neo/550), so we want a set speed far below that.
+    </Aside>
+
+13. Put the set speed in the code.
+
+14. Do a test run with the set speed button.
+
+    **You should see:** the measured speed goes flat close to the set speed, with no P at all.
+
+15. If it goes flat too low, raise kV a little. If it goes flat too high, lower kV a little.
+
+16. If you changed kV, do another test run with the set speed button.
+
+17. Keep changing kV and testing until the two speeds are close.
+
+</Steps>
+
+<SectionHeading name="Add a little P" />
+
+Change only kP in this section, so you can tell what helped.
+
+<Steps>
+
+1. Ask the software mentor for a very small first kP. For speed, kP is [often a tiny number](https://docs.revrobotics.com/revlib/spark/closed-loop/velocity-control-mode).
+
+2. Set kP to that number.
+
+3. Do a test run with the set speed button.
+
+4. Compare the graph with the last one.
+
+   **You should see:** the measured speed gets to the set speed a little sooner, or the gap gets smaller.
+
+5. If there is still a gap, raise kP a little.
+
+6. If the measured speed wobbles above and below the set speed, lower kP a little.
+
+7. If you changed kP, do another test run. Repeat until the two speeds meet quickly and stay together.
+
+8. If that takes a lot of P, the feedforward is probably wrong. Set kP back to 0 and find kV again.
+
+9. Write down kS, kV and kP.
+
+</Steps>
+
+<SectionHeading name="Try other speeds" />
+
+Good numbers work at more than one speed.
+
+<Steps>
+
+1. Ask the software mentor for one slower set speed and one faster one.
+
+2. Set the slower speed.
+
+3. Do a test run with the set speed button.
+
+4. Set the faster speed.
+
+5. Do a test run with the set speed button.
+
+   **You should see:** at both speeds, the measured speed meets the set speed and stays there, with no wobble.
+
+6. If there is a gap, use [the table](#what-the-graph-tells-you) to pick kV or kS, and change that one a little. Then:
+
+   1. Set kP to 0.
+   2. Go back to your first set speed.
+   3. Repeat the set speed test run in [Find the feedforward](#find-the-feedforward), until the two speeds are close.
+   4. Do [Add a little P](#add-a-little-p) again.
+   5. Start this section again.
+
+7. Go back to your first set speed.
+
+8. Do two more test runs without changing anything.
+
+   **You should see:** both graphs look the same.
+
+</Steps>
+
+<SectionHeading name="Save the data" />
+
+Do this soon after your last test run. AdvantageScope keeps only the last 20 minutes or so of live data.
+
+<Steps>
+
+1. Check that the robot is disabled.
+
+2. In AdvantageScope, open the **File** menu and click **Export Data...**.
+
+3. For **Format**, pick **WPILOG**.
+
+4. Click the export button, and save the file on your laptop.
+
+5. Turn off the main breaker.
+
+6. Unplug the battery.
+
+7. Unplug the USB-C cable.
+
+8. In AdvantageScope, open the **File** menu and click **Open Log(s)...**.
+
+9. Pick the file you saved.
+
+   **You should see:** your numbers in the list on the left. Now you can graph them with no robot. [Lesson 4](/lessons/find-a-problem-using-a-log/) shows how to read a log.
+
+</Steps>
+
+<Aside type="caution" title="Question for the owner">
+	Where should students keep these files? Do we take the rig apart afterward, or leave it for the next group?
+</Aside>
+
+<Aside type="caution" title="These numbers are only for this motor">
+	They were tuned with nothing on the shaft, so they won't work on a robot. Never post the numbers from our robots.
+</Aside>
+
+## Done when
+
+- At three set speeds, the measured speed meets the set speed and stays there with no wobble.
+- Two test runs with the same numbers look the same.
+- You can say what kS, kV and kP each do, and why feedforward comes first.
+- You saved the data and opened it again.
+- The power is off and the battery is unplugged.
+
+## If it doesn't work
+
+- **The motor races to a high speed.** Press Enter. Set kP to 0 and check kV. A decimal point in the wrong place is an easy mistake.
+- **The motor doesn't turn with the set speed button.** Check that the set speed, kS and kV aren't all still 0. Then try the test volts button.
+- **The speed never gets to a fast set speed.** The volts may be at their top limit. Look at the volts line. If it's flat at the limit, pick a slower speed.
+- **The current stays at 20 A.** The motor is working too hard for a bare shaft. Press Enter, turn off the power and check that nothing touches the motor.
+- **A line is missing from the file you saved.** AdvantageScope may save only the numbers you were using. Drag all four to the graph before you do a test run.
+- **Still stuck?** Try the [fixes on the last page](/bench-exercises/run-a-motor-from-our-code/#if-it-doesnt-work) and [REV's tuning guide](https://docs.revrobotics.com/revlib/spark/closed-loop/getting-started-with-pid-tuning). Then ask the software mentor. Say which section you are in and what you see.

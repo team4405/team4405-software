@@ -528,51 +528,42 @@ Do this section for both controllers. Leave the CAN wires unconnected until afte
 | --- | --- |
 | NEO 550 on any job | 20 A |
 | Light load, such as an intake or a hopper | 20 A |
-| Arm | Start at 20 A |
-| Drive, shooter or magazine (the part that holds game pieces), with a NEO or a NEO Vortex | 50 A |
-| Lift | Ask the software mentor |
+| Arm or lift | Start at 20 A |
+| Drive, shooter or magazine (the part that feeds game pieces into the shooter), with a NEO or a NEO Vortex | 50 A |
 
-- **If an arm can't move at 20 A,** ask the software mentor. Don't raise the limit yourself.
+- **If an arm or a lift can't move at 20 A,** ask the software mentor. Don't raise the limit yourself.
 - **If your motor or job isn't here,** ask the software mentor.
 - **REV suggests 80 A for a NEO Vortex.** We use 50 A.
 
-<Aside type="caution" title="Question for the owner">
-	Is "the part that holds game pieces" right for the magazine?
-</Aside>
-
 Don't skip this. With no limit in our code, the controller goes back to 80 A, and a NEO 550 held still at 80 A failed in about 2 seconds in REV's test. The breaker won't save the motor. It trips too slowly, because its job is to prevent electrical fires.
+
+These steps use the names in our 2026 code. The drive motors are different. Their limit comes from PathPlanner's settings, so ask the software mentor before you change it.
 
 <Steps>
 
-1. If you are adding a controller, add its ID to `CANIds` in `Constants.java`. Name it for its job. If you reused an old ID, skip this step.
+1. If you are adding a controller, add its ID to `CANIds` in `Constants.java`. Name it for its job, such as `kIntakeArm`. If you reused an old ID, skip this step.
 
-2. Use **Go to File** to open the file for the mechanism this motor moves. If you don't know which file that is, ask the software mentor.
+2. Use **Go to File** to open the file for the mechanism this motor moves. Its name ends in `IOSpark.java`, such as `IntakeArmIOSpark.java`. If you don't know which file that is, ask the software mentor.
 
 3. Find the line that creates the controller. If you are adding a controller, there is no line yet. Ask the software mentor to help you write one, and look at how that file or a similar one makes a controller.
 
 4. Check the type on that line. It should say `SparkMax` for a SPARK MAX, or `SparkFlex` for a SPARK Flex. If it says the wrong one, change it everywhere it is used for this controller.
 
-5. Find where that controller's settings are made, and look for `smartCurrentLimit`. If it isn't there, add it.
+5. Find where that controller's settings are made, and look for `smartCurrentLimit`. If it isn't there, ask the software mentor to help you add it.
 
-   <Aside type="caution" title="Question for the owner">
-   Where in our code is each controller's current limit set? How do we add a new controller?
-   </Aside>
+   **You should see:** a name in the brackets after it, not a number. The name ends in `currentLimit`, such as `Constants.IntakeArm.currentLimit`.
 
-6. Set the number from the table. For a 50 A limit, the line looks like this:
+6. Open `Constants.java`, and find the part for this mechanism, such as `IntakeArm`.
 
-   ```java
-   config.smartCurrentLimit(50);
-   ```
+7. Set its `currentLimit` to the number from the table. If other motors use the same `currentLimit`, check that the number is right for them too.
 
-   Our code may use a different name in place of `config`.
+8. Save every file you changed.
 
-7. Save the file.
+9. Click the WPILib icon at the top right of VS Code.
 
-8. Click the WPILib icon at the top right of VS Code.
+10. Choose **Build Robot Code**.
 
-9. Choose **Build Robot Code**.
-
-   **You should see:** "Build Successful" at the bottom of the window.
+    **You should see:** "Build Successful" at the bottom of the window.
 
 </Steps>
 

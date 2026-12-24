@@ -59,7 +59,7 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 - The things on the [new motor controller page](/procedures/new-motor-controller/#what-you-need), including safety glasses and REV Hardware Client 2. You don't need our robot project.
 - A SPARK MAX CAN cable, and a CAN cable that fits the Systemcore
 - A small flat screwdriver and a wire cutter
-- A gamepad
+- An Xbox controller. We call it the gamepad on this page.
 - A laptop with [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027), [Driver Station 2027.1.0-beta](/procedures/set-up-your-laptop/#install-the-driver-station) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
 - A connection to the internet for your first build, which downloads what the project needs
 - Two people: one at the keyboard, and one with the gamepad
@@ -280,7 +280,7 @@ You can make the project now. The code itself has to wait.
    - Sends four numbers to AdvantageScope: the power it asked for, the motor's speed, the volts the SPARK gives the motor, and its current. The volts aren't the battery's volts. It sends them even while the robot is disabled.
 
    <Aside type="caution" title="Question for the owner">
-   Which gamepad and which button do we use? Is 10% right? Should this code be in one file, or in four like the subsystem in [Lesson 3](/lessons/make-a-new-subsystem/)? If REVLib is very late, do we want a stopgap that doesn't need it, and by what date would we decide?
+   Which button do we use? Is 10% right? Should this code be in one file, or in four like the subsystem in [Lesson 3](/lessons/make-a-new-subsystem/)? If REVLib is very late, do we want a stopgap that doesn't need it, and by what date would we decide?
    </Aside>
 
 6. **Waiting on REVLib:** check that the 20 A limit is in the code. Without it, the SPARK goes back to 80 A.

@@ -181,7 +181,7 @@ A SPARK can also save an offset of its own. The position our code reads already 
 13. Do this section again for each changed module. Leave the other modules alone. If one of them has an offset saved, setting it to 0 makes that wheel wrong.
 
     <Aside type="caution" title="Question for the owner">
-    Do any of our SPARKs have an offset saved now? Does our code ever set one, with `zeroOffset`?
+    Do any of our SPARKs have an offset saved now?
     </Aside>
 
 </Steps>
@@ -200,11 +200,7 @@ With 0 in the code, AdvantageScope shows the number to write down. With the old 
 
 3. Type `Constants.java` and press Enter.
 
-4. Find the four zero rotations. In [AdvantageKit's 26.0.2 template](https://github.com/Mechanical-Advantage/AdvantageKit/blob/v26.0.2/docs/docs/getting-started/template-projects/spark-swerve-template.md), their names end in `ZeroRotation`, such as `frontLeftZeroRotation`.
-
-   <Aside type="caution" title="Question for the owner">
-   What are the four called in our code, and are they in radians? The rest of this page assumes our code works like that template.
-   </Aside>
+4. Find the four zero rotations. Their names end in `ZeroRotation`, such as `frontLeftZeroRotation`. They are in radians.
 
 5. For each changed module, set the number in the brackets to `0.0`. Leave the others alone.
 
@@ -473,11 +469,10 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
 15. Pick the mode where a person drives. It's **Tele** in the 2027 app and **Teleoperated** in the 2026 one.
 
-16. Gamepad person: press the button that resets the heading, which is the way our code thinks the robot faces. After that, forward on the stick means the way the robot's front points now.
+16. Gamepad person: reset the heading, which is the way our code thinks the robot faces. After that, forward on the stick means the way the robot's front points now.
 
-    <Aside type="caution" title="Question for the owner">
-    Which button resets the heading in our code? In AdvantageKit's template it is B. Do we have a slow mode for this check?
-    </Aside>
+    - **2026 robot:** press **Y**. Don't press **B**, because it moves the intake.
+    - **2027 robot:** ask the software mentor which button it is.
 
 17. In AdvantageScope, connect as you did in [Read its position](#read-its-position), and check that `TurnConnected` is `true` for all four modules. If one isn't, don't enable. Turn off the main breaker, unplug the battery and check that module's cables.
 
@@ -493,7 +488,7 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
     **You should see:** the wheels may swing, then stop. All four are in line with the robot's sides.
 
-21. Gamepad person: push the left stick forward about a third of the way, and hold it.
+21. Gamepad person: push the left stick forward about a third of the way, and hold it. Our 2026 code has no slow mode, so don't push it further.
 
     **You should see:** all four wheels point straight ahead. The bottom of every wheel moves toward the back of the robot, all at the same speed.
 
@@ -565,7 +560,7 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
 13. In the Driver Station, check the gamepad, the mode and the team station, as you did on blocks.
 
-14. Gamepad person: press the button that resets the heading.
+14. Gamepad person: reset the heading, with the same button as on blocks. On the 2026 robot, that's **Y**.
 
 15. Tell everyone the robot is about to move.
 
@@ -579,7 +574,7 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
 18. Click **Enable**.
 
-19. Gamepad person: push the left stick forward about a third of the way for one second, then let go.
+19. Gamepad person: push the left stick forward about a third of the way for one second, then let go. Pushing it further makes the robot go faster.
 
     **You should see:** the robot moves straight ahead, in line with the tape. Its front keeps pointing the same way.
 

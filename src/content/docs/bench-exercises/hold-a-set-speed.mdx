@@ -93,13 +93,15 @@ WPILib has [a pretend motor you can tune in your browser](https://docs.wpilib.or
    - One gamepad button runs the motor at a fixed number of volts while you hold it. We call these the **test volts**.
    - Another button makes the motor hold the set speed while you hold it.
    - Letting go of either button stops the motor. So does disabling the robot.
+   - The speed control runs inside the SPARK, not in our code on the Systemcore. Our 2026 shooter works this way.
    - kS, kV, kP, the test volts and the set speed all start at 0.
+   - You can change those five numbers from AdvantageScope while the code runs.
    - The code never uses more volts than a top limit that the software mentor picks.
    - The code sends four numbers to AdvantageScope: the set speed, the measured speed, the volts the SPARK gives the motor, and its current. The volts aren't the battery's volts.
    - The 20 A current limit stays.
 
    <Aside type="caution" title="Question for the owner">
-   Which button does which job? What is the top limit for volts? Does the speed control run in the SPARK or in our code on the Systemcore? kP and kV can use different units in each, so numbers from one may not work in the other.
+   Which button does which job? What is the top limit for volts?
    </Aside>
 
 2. Build the code.
@@ -134,9 +136,10 @@ To change a number **a little**, change it by about a tenth. For example, go fro
 
 2. Put in the new number. For your first test run, leave them all at 0.
 
-   <Aside type="caution" title="Question for the owner">
-   How do students change a number: edit the code and send it again, or type it in AdvantageScope while the code runs?
-   </Aside>
+   1. In AdvantageScope, click the slider icon beside the search bar. It turns purple, which means [you can change numbers](https://docs.advantagescope.org/overview/live-sources/tuning-mode).
+   2. Find the number's name in the list on the left.
+   3. Type the new number in the box beside the name, and press Enter.
+   4. Write the number on paper. It can be lost when the code restarts.
 
 3. Check that nothing is on the shaft and nobody is near the motor. If something is on the shaft, turn off the main breaker first.
 

@@ -196,11 +196,9 @@ Use `Conveyor` for this lesson.
 </Steps>
 
 <Aside type="note" title="In our real robot code">
-	This version is for one brushless motor on a SPARK MAX. A brushless motor, such as a NEO 550, has no brushes inside to wear out. Before it runs on a robot, the motor needs [its own CAN ID](/procedures/new-motor-controller/#pick-a-can-id) and the right current limit. Our real IDs are in `CANIds`, in `Constants.java` in our private robot code. They are robot values, so don't put one in this project.
-</Aside>
+	Our 2026 code has the same four files for each mechanism. For the intake arm, they are `IntakeArmIO`, `IntakeArmIOSim`, `IntakeArmIOSpark` and `IntakeArm`. It has `SparkUtil.java` too.
 
-<Aside type="caution" title="Question for the owner">
-	Does our robot code name its files and methods this way? Does it have the template's `SparkUtil.java`, which this file uses? How should this file use an ID from `CANIds`?
+	This version is for one brushless motor on a SPARK MAX. A brushless motor, such as a NEO 550, has no brushes inside to wear out. Before it runs on a robot, the motor needs [its own CAN ID](/procedures/new-motor-controller/#pick-a-can-id) and the right current limit. Our real IDs are in `CANIds`, in `Constants.java` in our private robot code. In place of `CAN_ID`, our code uses a name from there, such as `Constants.CANIds.kIntakeArm`. The IDs are robot values, so don't put one in this project.
 </Aside>
 
 <SectionHeading name="Make the subsystem" />

@@ -358,8 +358,8 @@ The template's numbers are AdvantageKit's examples. A team changes them to match
    - **Speed:** `maxSpeedMetersPerSec` is the robot's top speed.
    - **Current limits:** `driveMotorCurrentLimit` and `turnMotorCurrentLimit` protect the motors. Our usual limits are team rules, which are public. They are in [New motor controller](/procedures/new-motor-controller/#set-the-current-limit-in-code).
    - **Gains:** `driveKp`, `driveKd`, `driveKs`, `driveKv`, `turnKp` and `turnKd` set how hard a motor works to reach its target. The ones with `Sim` in the name are only for simulation.
-   <Aside type="caution" title="Question for the owner">
-   Does our robot code use these same file and constant names?
+   <Aside type="note" title="In our real robot code">
+   Our 2026 code has almost all the same names, but they are in `Constants.java`, not `DriveConstants.java`. The CAN IDs are in the same file, in `CANIds`.
    </Aside>
 
 4. Open `RobotContainer.java` the same way.

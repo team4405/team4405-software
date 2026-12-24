@@ -45,8 +45,6 @@ Answer now:
 - **Pick a CAN ID:** what do we make labels with?
 - **Wire the power:** which connectors do we use on motor wires and power wires?
 - **Spin the motor:** is 0.1 right for the first spin? With nothing on the shaft, a NEO 550 could turn at about 1,100 RPM.
-- **Set the current limit in code:** is "the part that holds game pieces" right for the magazine?
-- **Set the current limit in code:** where in our code is each controller's limit set, and how do we add a new controller?
 - **Run it on the robot:** should the software mentor watch the first run?
 
 Has to wait, but you can test these on the 2026 robot or a spare SPARK:
@@ -59,12 +57,10 @@ Has to wait, but you can test these on the 2026 robot or a spare SPARK:
 
 Answer now:
 
-- **Check the SPARK's own offset:** do any of our SPARKs have an offset saved now? Does our code ever set one with `zeroOffset`?
-- **Set the old zero rotation to 0:** what are the four called in our code, and are they in radians?
+- **Check the SPARK's own offset:** do any of our SPARKs have an offset saved now?
 - **Line up the wheel:** how do we hold the tool on? Taping it is our guess.
 - **Type the new zero rotation:** when our wheels are at zero, are the bevel gears on the robot's left?
 - **Check it on blocks:** how far back should the line be?
-- **Check it on blocks:** which button resets the heading in our code? Do we have a slow mode for this check?
 - **Drive it on the floor:** where do we do this, and how much space do we want? 15 feet in front and 6 feet on the other sides is our guess.
 
 Has to wait, but you can test this on the 2026 robot:
@@ -93,7 +89,7 @@ Answer now:
 
 - **What you need:** which motor and which mount does our bench rig use? The page assumes a NEO 550 on a SPARK MAX.
 - **Check that the Systemcore sees the SPARK:** is it OK to install REV's app on our Systemcore?
-- **Write the code:** which gamepad and which button do we use? Is 10% power right? One file, or four like the subsystem in Lesson 3?
+- **Write the code:** which button do we use? Is 10% power right? One file, or four like the subsystem in Lesson 3?
 - **Write the code:** if REVLib is very late, do we want a stopgap that doesn't need it, and by what date would we decide?
 
 Has to wait:
@@ -105,8 +101,7 @@ Has to wait:
 
 Answer now:
 
-- **Add speed control to the code:** which button does which job? What is the top limit for volts? Does the speed control run in the SPARK or in our code?
-- **Do a test run:** do students change a number by editing the code and sending it again, or by typing it in AdvantageScope?
+- **Add speed control to the code:** which button does which job? What is the top limit for volts?
 - **Save the data:** where should students keep these files? Do we take the rig apart afterward?
 
 Has to wait:
@@ -128,19 +123,11 @@ Has to wait for two students to try it:
 
 ### Set up base robot code
 
-Answer now:
-
-- **Find the settings a team changes:** does our robot code use these same file and constant names?
-
 Has to wait for a student to try it:
 
 - **Start the simulation:** do the steps in VS Code, the simulation window and AdvantageScope work as written, on Windows and on a Mac?
 
 ### Make a new subsystem
-
-Answer now:
-
-- **Make the SPARK version:** does our robot code name its files and methods this way? Does it have the template's `SparkUtil.java`? How should this file use an ID from `CANIds`?
 
 Has to wait for a student to try it:
 
@@ -150,7 +137,7 @@ Has to wait for a student to try it:
 
 Answer now:
 
-- **Get a log from a real robot:** does our 2026 robot carry a USB stick, and does its code save logs this way? Who tells students the robot's Wi-Fi name and password? Where should students keep logs, so that the public can't see them?
+- **Get a log from a real robot:** does our 2026 robot carry a USB stick? Who tells students the robot's Wi-Fi name and password? Where should students keep logs, so that the public can't see them?
 
 Has to wait:
 
@@ -170,7 +157,7 @@ Has to wait for a student to try it:
 
 Answer now:
 
-- **What this page will cover:** is the list right? Should it also cover using the camera results in robot code?
+- **What this page will cover:** is the list right?
 
 ## What the reviewers found
 

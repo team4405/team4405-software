@@ -25,7 +25,7 @@ export default defineConfig({
 			pagination: false,
 			sidebar: [
 				{ label: 'Home', link: '/' },
-				{ label: 'Procedures', items: ['procedures/set-up-your-laptop', 'procedures/new-motor-controller'] },
+				{ label: 'Procedures', items: ['procedures/set-up-your-laptop', 'procedures/set-up-a-systemcore', 'procedures/new-motor-controller'] },
 				{ label: 'Lessons', items: ['lessons/work-together-in-git', 'lessons/set-up-base-robot-code', 'lessons/make-a-new-subsystem', 'lessons/find-a-problem-using-a-log'] },
 				'learn-java',
 				{ slug: 'cameras-and-photonvision', badge: 'Not written yet' },

@@ -176,6 +176,60 @@ test('the new motor controller page gives 20 A for a NEO 550 and 50 A for the dr
 	}
 });
 
+const systemcore = 'procedures/set-up-a-systemcore/index.html';
+const systemcoreAddress = '/procedures/set-up-a-systemcore/';
+
+test('the Systemcore page is in the menu, after the laptop page and before Learn Java', async () => {
+	await assertMenuOrder(systemcore, [laptopAddress, systemcoreAddress, '/learn-java/']);
+});
+
+test('the Systemcore page puts the image, WPILib and Driver Station versions in one table, each with its source', async () => {
+	const page = await readPage(systemcore);
+	const versions = page('main table').first();
+	for (const source of ['LimelightVision/systemcore-os-public', 'wpilibsuite/allwpilib', 'wpilibsuite/FirstDriverStation-Public']) {
+		const row = versions.find('tr').filter((_, element) => page(element).find(`a[href*="github.com/${source}/releases"]`).length > 0);
+		assert.equal(row.length, 1, source);
+		assert.match(text(row), /2027\.1.*20\d\d/, `no version and date: ${source}`);
+	}
+});
+
+test('the Systemcore page says never to power it through a regulator before it wires anything', async () => {
+	await assertWarnsBefore(systemcore, [/\b(never|don't|do not|not)\b/i, /regulator/i], /push the red wire/i);
+});
+
+test('the Systemcore page sends students to the season materials for the fuse and wire size', async () => {
+	const page = await readPage(systemcore);
+	assert.ok(page('main a[href="https://www.firstinspires.org/resources/library/frc/season-materials"]').length > 0);
+	assert.ok((await sentencesOf(systemcore)).some((sentence) => /manual/i.test(sentence) && /wire/i.test(sentence) && /breaker|fuse/i.test(sentence)));
+});
+
+test('the Systemcore page says not to cut the power before it starts the update', async () => {
+	await assertWarnsBefore(systemcore, [/\b(never|don't|do not)\b/i, /power|unplug/i, /updat/i], /click flash update/i);
+});
+
+test('the Systemcore page checks that nothing else is plugged in, and says how to stop, before it enables', async () => {
+	const page = await readPage(systemcore);
+	const steps = listAfter(page, '#run-it-from-the-driver-station').children('li').get().map((step) => text(page(step)));
+	const enable = steps.findIndex((step) => /^click enable\b/i.test(step));
+	assert.ok(enable !== -1, 'no step that enables');
+	const before = steps.slice(0, enable);
+	assert.ok(before.some((step) => /\b(only|nothing)\b/i.test(step) && /plugged in|connected/i.test(step)), 'does not check for other parts');
+	assert.ok(before.some((step) => /\benter\b/i.test(step) && /spacebar/i.test(step)), 'does not say how to stop');
+});
+
+test('the Systemcore page links to the laptop page for WPILib and the Driver Station', async () => {
+	const page = await readPage(systemcore);
+	for (const section of ['install-wpilib-2027', 'install-the-driver-station']) {
+		assert.ok(page(`main a[href="${laptopAddress}#${section}"]`).length > 0, section);
+	}
+});
+
+test('the Systemcore page fixes a blocked deploy on a Mac by allowing every copy of VS Code', async () => {
+	const page = await readPage(systemcore);
+	const fixes = listAfter(page, '#if-it-doesnt-work').children('li').get().map((fix) => text(page(fix)));
+	assert.ok(fixes.some((fix) => /deploy/i.test(fix) && /local network/i.test(fix) && /\b(every|all|both|each)\b.*Visual Studio Code/i.test(fix)));
+});
+
 const lessons = ['work-together-in-git', 'set-up-base-robot-code', 'make-a-new-subsystem', 'find-a-problem-using-a-log'];
 
 test('the four lessons are in the menu in order, after the procedures and before Learn Java', async () => {

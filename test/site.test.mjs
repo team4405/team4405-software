@@ -418,10 +418,12 @@ test("the first motor exercise's safety rules cover a bare shaft and how to stop
 
 const stepsAfter = (page, heading) => listAfter(page, heading).children('li').get().map((step) => page(step));
 
+// A note inside a step can say the same thing as the step, so it doesn't count.
+const stepsWithoutNotes = (page, heading) => stepsAfter(page, heading).map((step) => text(step.clone().find('aside').remove().end()));
+
 /** The steps check for a bare shaft, then someone gets a finger over Enter, then the robot is enabled. */
 const assertReadyToStop = (page, heading) => {
-	// A note inside a step can say the same thing, so it doesn't count.
-	const steps = stepsAfter(page, heading).map((step) => text(step.clone().find('aside').remove().end()));
+	const steps = stepsWithoutNotes(page, heading);
 	const enable = steps.findIndex((step) => /\bclick Enable\b/i.test(step));
 	const shaft = steps.slice(0, enable).findLastIndex((step) => bareShaft.test(step));
 	const finger = steps.findIndex((step) => /\bfinger over Enter\b/i.test(step));
@@ -457,6 +459,63 @@ test('the set speed exercise starts from the rig and the safety rules in the fir
 	const first = benchAddress('run-a-motor-from-our-code');
 	assert.ok(linksTo('#what-you-need', '#safety', first), 'rig');
 	assert.ok(linksTo('#safety', '#steps', `${first}#safety`), 'safety rules');
+});
+
+const swerve = 'procedures/swerve-offsets-and-drivetrain-check/index.html';
+
+test('the swerve page is in the menu, after the new motor controller page and before the bench exercises', async () => {
+	await assertMenuOrder(swerve, ['/procedures/new-motor-controller/', '/procedures/swerve-offsets-and-drivetrain-check/', benchAddress(benchExercises[0])]);
+});
+
+test('the swerve page says where the offsets live, and shows no number that could be one of ours', async () => {
+	const page = await readPage(swerve);
+	assert.match(text(page('main')), /zero rotation[^.]*Constants\.java/i);
+	// The angles every robot has, how close to 0 is close enough, and app versions.
+	const needed = ['0.0', '0.2', '1.57', '3.14', '3.142', '6.28', '1.6.0', '26.0.2', '27.0.0', '2026.2.1', '2027.1', '2027.1.0', '1.0'];
+	const decimals = page('main').text().match(/\d*(?:\.\d+)+/g);
+	assert.deepEqual(decimals.filter((number) => !needed.includes(number)), []);
+	const calls = [...page('main').text().matchAll(/Rotation2d(?:\.\w+)?\(([^)]*)\)/g)].map((match) => match[1]);
+	const corners = page('#type-the-new-zero-rotation').parent().nextAll('table').first().find('td:nth-child(2)').get().map((cell) => text(page(cell)));
+	assert.ok(calls.length > 0, 'no code that shows how to write an offset');
+	assert.equal(corners.length, 4);
+	for (const offset of [...calls, ...corners]) assert.doesNotMatch(offset.replace(/\b0\.0\b|\bMath\.PI( \/ 2)?/g, ''), /\d/, offset);
+});
+
+test('the swerve page puts a "Do not enable" note on the robot before the power goes on with the old zero rotation gone', async () => {
+	const steps = stepsWithoutNotes(await readPage(swerve), '#set-the-old-zero-rotation-to-0');
+	const note = steps.findIndex((step) => /\bnote\b.*\bDo not enable\b/i.test(step));
+	assertInOrder([note, steps.findIndex((step) => /^Plug in the battery/.test(step))], 'no note, or no power');
+});
+
+test("the swerve page checks the SPARK's own offset, and says not to click Zero Encoder, before it reads a position", async () => {
+	await assertWarnsBefore(swerve, [/\b(don't|do not|never)\b/i, /\bZero Encoder\b/], /\bDrag value\b/i);
+	const steps = stepsAfter(await readPage(swerve), '#check-the-spark-s-own-offset').map(text);
+	assert.ok(steps.some((step) => /\bDuty Cycle Offset\b/.test(step) && /\b0\b/.test(step)));
+});
+
+test('the swerve page says not to enable after a bad reading', async () => {
+	const steps = stepsAfter(await readPage(swerve), '#type-the-new-zero-rotation').map(text);
+	assert.ok(steps.some((step) => /\bTurnPosition\b.*\b(don't|do not|never) enable\b/i.test(step)));
+});
+
+const enables = (step) => /\bclick Enable\b/i.test(step);
+
+test('the swerve page first enables the robot on blocks, with the tool off', async () => {
+	const page = await readPage(swerve);
+	const lists = page('main .sl-steps').get().map((list) => page(list).children('li').get().map((step) => text(page(step))));
+	const first = lists.find((steps) => steps.some(enables));
+	assert.deepEqual(first, stepsAfter(page, '#check-it-on-blocks').map(text));
+	assertInOrder([first.findIndex((step) => /\btool\b.*\boff\b/i.test(step)), first.findIndex(enables)], 'the tool may still be on');
+});
+
+test('each time the swerve page enables the robot, a finger is over Enter first, and Enter disables it after', async () => {
+	const page = await readPage(swerve);
+	for (const section of ['#check-it-on-blocks', '#drive-it-on-the-floor', '#check-the-gyro']) {
+		const steps = stepsWithoutNotes(page, section);
+		const finger = steps.findIndex((step) => /\bfinger over Enter\b/i.test(step));
+		const disable = steps.findLastIndex((step) => /\bpress Enter\b/i.test(step));
+		assertInOrder([finger, steps.findIndex(enables), disable], `no finger over Enter, Enable, or press Enter: ${section}`);
+	}
 });
 
 test('every page ends with the team footer, with no mention of Autodesk', async () => {

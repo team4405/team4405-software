@@ -25,7 +25,7 @@ export default defineConfig({
 			pagination: false,
 			sidebar: [
 				{ label: 'Home', link: '/' },
-				{ label: 'Procedures', items: ['procedures/set-up-your-laptop', 'procedures/set-up-a-systemcore', 'procedures/new-motor-controller'] },
+				{ label: 'Procedures', items: ['procedures/set-up-your-laptop', 'procedures/set-up-a-systemcore', 'procedures/new-motor-controller', 'procedures/swerve-offsets-and-drivetrain-check'] },
 				{ label: 'Bench exercises', items: ['bench-exercises/read-the-onboard-gyro', 'bench-exercises/run-a-motor-from-our-code', 'bench-exercises/hold-a-set-speed'] },
 				{ label: 'Lessons', items: ['lessons/work-together-in-git', 'lessons/set-up-base-robot-code', 'lessons/make-a-new-subsystem', 'lessons/find-a-problem-using-a-log'] },
 				'learn-java',

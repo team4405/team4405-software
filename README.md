@@ -55,7 +55,7 @@ Netlify runs `pnpm check` for every preview and for the live site. If it fails, 
 | `src/content/docs/` | The pages |
 | `docs/author-guide.md` | How to write a page, and when a section goes back to "not yet tested" |
 | `docs/page-template.mdx` | The start of a new page. It is not published |
-| `docs/writing-comparison/` | The facts behind one page, for comparing how different writers use them. It is not published |
+| `docs/writing-comparison/` | Three unsigned drafts of one page and the facts behind them, for choosing a writing style. It is not published |
 | `src/page-layout.mjs` | The order of the parts of a page, and the roles that can own one |
 | `src/content.config.ts` | The data a page can have at the top of its file |
 | `src/components/SectionHeading.astro` | A section's heading and its test state |

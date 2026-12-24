@@ -51,7 +51,7 @@ If the request is unclear, ask one short question. A question from the person is
 
 - Use the words defined in [CONTEXT.md](CONTEXT.md), and not the ones it says to avoid.
 - Do not weaken a check or a test to make it pass. Fix the page, or explain the problem.
-- Work on a branch. Do not commit, push, open a pull request or merge unless asked. Pushing `main` publishes the site once Netlify is connected.
+- Work on a branch. Do not commit, push, open a pull request or merge unless asked. Pushing `main` publishes the site.
 - Do not add or upgrade packages for a content change.
 
 ## Writing style

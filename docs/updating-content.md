@@ -123,7 +123,7 @@ Only when the person asks:
 4. Push the branch and open a pull request. Say what changed, whether the checks passed, and what still needs a person. Point out any change to a safety step or a warning.
 5. A mentor reviews it and merges it to `main`.
 
-Once Netlify is connected, it builds a preview of each pull request, and it publishes `main`. Until then, merging doesn't put anything online. If `pnpm check` fails there, the change doesn't go live.
+Netlify builds a preview of each pull request, and it publishes `main`. If `pnpm check` fails there, the change doesn't go live.
 
 ## When a check fails
 

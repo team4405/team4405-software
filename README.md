@@ -2,6 +2,8 @@
 
 The public site that documents how FRC Team 4405 sets up, calibrates and tests its robot software and hardware. It is a companion to the [Team 4405 CAD site](https://team4405-cad.netlify.app/).
 
+**Want to change the site?** You can ask an AI tool in plain English. Start with [docs/README.md](docs/README.md). The steps for each kind of change are in [docs/updating-content.md](docs/updating-content.md), and the rules every AI tool follows are in [AGENTS.md](AGENTS.md).
+
 It is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). Pages are written in MDX.
 
 ## Run it

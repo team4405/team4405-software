@@ -19,8 +19,6 @@ status:
       state: not yet tested
     - name: Follow a joystick movement
       state: not yet tested
-    - name: 2027 version
-      state: not yet tested
 ---
 
 import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
@@ -30,11 +28,11 @@ import SectionHeading from '../../../components/SectionHeading.astro';
 
 Do this lesson once, after you set up your laptop. Do the sections in order. You end up with a swerve robot that you can drive on your screen. On a swerve robot, each wheel can point in any direction.
 
-This lesson uses WPILib 2026. [2027 version](#2027-version) says why.
+This lesson uses WPILib 2026, because AdvantageKit has no swerve template for 2027 yet. On December 23, 2026, [its first version for the WPILib 2027.1 beta](https://github.com/Mechanical-Advantage/AdvantageKit/releases/tag/v27.0.0-beta-1) came with only a skeleton, an almost empty project. Don't open this lesson's project in WPILib 2027, or let WPILib 2027 import it.
 
 ### Whose code this is
 
-We start from a template, which is a finished starter project. It comes from [AdvantageKit](https://docs.advantagekit.org/getting-started/template-projects/spark-swerve-template), a free library by Littleton Robotics and FRC Team 6328, Mechanical Advantage. AdvantageKit records what the robot sees and does, so you can look at it later.
+We start from a template, which is a finished starter project. It comes from [AdvantageKit](https://github.com/Mechanical-Advantage/AdvantageKit/blob/v26.0.2/docs/docs/getting-started/template-projects/spark-swerve-template.md), a free library by Littleton Robotics and FRC Team 6328, Mechanical Advantage. AdvantageKit records what the robot sees and does, so you can look at it later.
 
 [Its license](https://github.com/Mechanical-Advantage/AdvantageKit/blob/v26.0.2/LICENSE) lets anyone copy and change the code. Keep the two license files in the project, and the notes at the top of each code file.
 
@@ -47,7 +45,7 @@ We start from a template, which is a finished starter project. It comes from [Ad
 - Some basic Java. If words like "class" and "method" are new, start with [Learn Java](/learn-java/).
 - A game controller, if you have one. The keyboard works too.
 
-**On Linux,** use AdvantageKit's [setup steps for the template](https://docs.advantagekit.org/getting-started/template-projects/spark-swerve-template#setup), then WPILib's [guide to simulation](https://docs.wpilib.org/en/2026/docs/software/wpilib-tools/robot-simulation/introduction.html).
+**On Linux,** download the zip file named in [Get the template](#get-the-template), unzip it and open it in WPILib 2026's VS Code. Then use WPILib's [guide to simulation](https://docs.wpilib.org/en/2026/docs/software/wpilib-tools/robot-simulation/introduction.html), with **Sim GUI** ticked. Don't follow AdvantageKit's own setup steps. They are for a real robot.
 
 ## Safety
 
@@ -72,11 +70,17 @@ We start from a template, which is a finished starter project. It comes from [Ad
 
 		5. Make a new folder there named `robot-lessons`.
 
-		6. Drag the `AdvantageKit_SparkSwerveTemplate` folder from **Downloads** into `robot-lessons`. Drag the folder, not the zip file.
+		6. Go back to **Downloads**.
 
-		7. Open the folder you moved.
+		7. Right-click the `AdvantageKit_SparkSwerveTemplate` folder and click **Cut**. Pick the folder, not the zip file.
 
-		   **You should see:** a file named `build.gradle` and a folder named `src`.
+		8. Go back to `robot-lessons` and open it.
+
+		9. Right-click an empty part of the window and click **Paste**.
+
+		10. Open the folder you pasted.
+
+		    **You should see:** a file named `build.gradle` and a folder named `src`.
 
 		</Steps>
 	</TabItem>
@@ -91,9 +95,13 @@ We start from a template, which is a finished starter project. It comes from [Ad
 
 		4. Make a new folder there named `robot-lessons`.
 
-		5. Drag the `AdvantageKit_SparkSwerveTemplate` folder from **Downloads** into `robot-lessons`. Drag the folder, not the zip file.
+		5. Open the **File** menu and click **New Finder Window**.
 
-		6. Open the folder you moved.
+		6. In the new window, open **Downloads**.
+
+		7. Drag the `AdvantageKit_SparkSwerveTemplate` folder from there into `robot-lessons`. Drag the folder, not the zip file.
+
+		8. Open the folder you moved.
 
 		   **You should see:** a file named `build.gradle` and a folder named `src`.
 
@@ -138,7 +146,7 @@ Then, on Windows or Mac:
 
 4. If VS Code offers to install an extension, close that message.
 
-5. Wait for WPILib to build the project. To build is to turn the code into a program. The first time, it starts by itself.
+5. Wait for WPILib to build the project. To build is to turn the code into a program. The first time, it starts by itself. If you built this project before, there is nothing to wait for.
 
    **You should see:** `BUILD SUCCESSFUL` in the panel at the bottom.
 
@@ -217,7 +225,7 @@ Then, on Windows or Mac:
 
 7. Click **+** and pick **Swerve**.
 
-8. In the list on the left, click the arrow beside `SwerveStates`.
+8. In the list on the left, under `RealOutputs`, click the arrow beside `SwerveStates`.
 
 9. Drag `Measured` to the box named **Sources**.
 
@@ -247,7 +255,7 @@ Next, connect a keyboard or a game controller.
 
 		1. In **System Joysticks**, drag **Keyboard 0** onto **Joystick[0]** in the **Joysticks** box.
 
-		2. Open the **DS** menu and click **Keyboard 0 Settings**. An axis is a line a stick moves along, such as left and right. Counting starts at 0, so the fifth one is Axis 4. The template uses it to turn the robot, but the keyboard starts with only three.
+		2. At the top of the simulation window, open the **DS** menu and click **Keyboard 0 Settings**. An axis is a line a stick moves along, such as left and right. Counting starts at 0, so the fifth one is Axis 4. The template uses it to turn the robot, but the keyboard starts with only three.
 
 		3. Under **Axes**, click the **+** beside **Count** until it says 5.
 
@@ -320,7 +328,7 @@ Now drive. This moves only the robot on your screen.
 
 11. Hold W, or push the left stick forward.
 
-    **You should see:** the wheels don't move. A disabled robot ignores the joystick.
+    **You should see:** the wheels don't move. A disabled robot doesn't run the command that drives it.
 
 12. Close the simulation window. That stops the program.
 
@@ -342,11 +350,11 @@ The template's numbers are AdvantageKit's examples. A team changes them to match
 
 3. Find each of these:
 
-   - **Which controller is which:** names that end in `DriveCanId` or `TurnCanId`, and `pigeonCanId` for the gyro, the sensor that knows which way the robot faces. A CAN ID is a device's number on the robot's network.
+   - **Which motor controller is which:** a motor controller is the box that sends power to a motor. Look for names that end in `DriveCanId` or `TurnCanId`, and `pigeonCanId` for the gyro, the sensor that knows which way the robot faces. A CAN ID is a device's number on the robot's network.
    - **Wheel offsets:** names that end in `ZeroRotation`. They tell the code which way is straight ahead for each wheel.
    - **Size:** `trackWidth` is the distance between the left and right wheels. `wheelBase` is front to back. `wheelRadiusMeters` is half the height of a wheel.
    - **Gears:** `driveMotorReduction` and `turnMotorReduction` are how many times the motor spins for one turn of the wheel.
-   - **Motors:** `driveGearbox` and `turnGearbox` are the types of motor. `turnInverted` and `turnEncoderInverted` flip a direction that is backwards.
+   - **Motors:** `driveGearbox` and `turnGearbox` are the types of motor. `turnInverted` flips a motor that turns backwards. `turnEncoderInverted` does the same for its encoder, the sensor that measures how far it has turned.
    - **Speed:** `maxSpeedMetersPerSec` is the robot's top speed.
    - **Current limits:** `driveMotorCurrentLimit` and `turnMotorCurrentLimit` protect the motors. Our usual limits are team rules, which are public. They are in [New motor controller](/procedures/new-motor-controller/#set-the-current-limit-in-code).
    - **Gains:** `driveKp`, `driveKd`, `driveKs`, `driveKv`, `turnKp` and `turnKd` set how hard a motor works to reach its target. The ones with `Sim` in the name are only for simulation.
@@ -366,7 +374,7 @@ The template's numbers are AdvantageKit's examples. A team changes them to match
 
 </Steps>
 
-For other motors and gyros, and how to measure each number on a real robot, see [AdvantageKit's guide](https://docs.advantagekit.org/getting-started/template-projects/spark-swerve-template).
+For other motors and gyros, and how to measure each number on a real robot, see [AdvantageKit's guide for this version](https://github.com/Mechanical-Advantage/AdvantageKit/blob/v26.0.2/docs/docs/getting-started/template-projects/spark-swerve-template.md). Don't follow its setup steps in this lesson. They send code to a robot.
 
 <SectionHeading name="Follow a joystick movement" />
 
@@ -398,22 +406,6 @@ You pushed W, and four wheels turned. Now find out how. Open each file with **Go
 On a real robot, the last stop is `ModuleIOSpark.java` instead. Its methods have the same names, but they send the targets to the SPARK motor controllers. The `switch` at the top of `RobotContainer.java` picks which one to use.
 
 The answer comes back the other way. `periodic()` in `Drive.java` reads how far each wheel moved and updates the robot's pose. AdvantageKit records what `getPose()` returns as `Odometry/Robot`, which is what you dragged onto the field.
-
-<SectionHeading name="2027 version" />
-
-There isn't one yet. Don't open this project in WPILib 2027, or let WPILib 2027 import it. On December 23, 2026, AdvantageKit had [only a skeleton template](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/AdvantageKit.md) for 2027, an almost empty project with no swerve code. It also had no version for the WPILib 2027.1 beta.
-
-To see if that has changed:
-
-<Steps>
-
-1. Open [AdvantageKit's releases](https://github.com/Mechanical-Advantage/AdvantageKit/releases).
-
-2. Under the newest release that starts with 27, open **Assets**.
-
-3. Look for `AdvantageKit_SparkSwerveTemplate.zip`. If it is there, tell the software mentor, because this lesson needs an update.
-
-</Steps>
 
 ## Done when
 

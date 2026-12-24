@@ -10,6 +10,10 @@ hero:
     light: ../../assets/branding/team-4405-logo-light.svg
     dark: ../../assets/branding/team-4405-logo-dark.svg
   actions:
+    - text: Set up your laptop
+      link: /procedures/set-up-your-laptop/
+      icon: right-arrow
+      variant: primary
     - text: Go to our CAD site
       link: https://team4405-cad.netlify.app/
       icon: external
@@ -20,17 +24,17 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 ## What this site covers
 
-There are three kinds of page. We are adding them for the 2027 season.
+There are three kinds of page. Each one starts with a box that says which parts a student has tested on real hardware.
 
 <CardGrid>
 	<Card title="Procedures" icon="list-format">
-		Short checklists to follow at the hardware every time a job comes up, such as setting up a new motor controller.
+		Short checklists to follow at the hardware every time a job comes up, such as [setting up a new motor controller](/procedures/new-motor-controller/).
 	</Card>
 	<Card title="Bench exercises" icon="setting">
-		Short activities to do once on a bench rig: a Systemcore, sometimes with a motor. You don't need a robot.
+		Short activities to do once on a bench rig: a Systemcore, the 2027 robot's main computer, sometimes with a motor. You don't need a robot. Start with [Read the onboard gyro](/bench-exercises/read-the-onboard-gyro/).
 	</Card>
 	<Card title="Lessons" icon="laptop">
-		Longer activities to do once, in order, to learn how our robot code is built. You only need a laptop.
+		Longer activities to do once, in order, to learn how our robot code is built. You can do them on a laptop, with no robot. Start with [Work together in Git](/lessons/work-together-in-git/), which needs a partner too.
 	</Card>
 </CardGrid>
 

@@ -53,14 +53,15 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 ## What you need
 
 - For the parts with power: a Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), still wired to the PDH, with the battery unplugged
-- A SPARK MAX, and one NEO 550 or other brushless motor
-- A mount made for that motor, with its screws
+- A SPARK MAX, and one NEO 550 or NEO motor
+- A mount made for that motor, with its screws and a tool that fits them
 - Two clamps, and a table that doesn't wobble
-- The things on the [new motor controller page](/procedures/new-motor-controller/#what-you-need), including safety glasses and REV Hardware Client 2
+- The things on the [new motor controller page](/procedures/new-motor-controller/#what-you-need), including safety glasses and REV Hardware Client 2. You don't need our robot project.
 - A SPARK MAX CAN cable, and a CAN cable that fits the Systemcore
 - A small flat screwdriver and a wire cutter
 - A gamepad
 - A laptop with [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027), [Driver Station 2027.1.0-beta](/procedures/set-up-your-laptop/#install-the-driver-station) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- A connection to the internet for your first build, which downloads what the project needs
 - Two people: one at the keyboard, and one with the gamepad
 
 **On Linux,** use the Linux links on the [Systemcore page](/procedures/set-up-a-systemcore/#what-you-need), and AdvantageScope's guide to [live data](https://docs.advantagescope.org/overview/live-sources/).
@@ -80,8 +81,8 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 - **One person stays at the keyboard,** ready to stop the motor. How to stop it depends on the app that runs it:
   - **REV Hardware Client 2, by USB:** click **Stop Motor**, or press the spacebar with the app's window in front. Enter doesn't stop it.
   - **The Driver Station:** press Enter to disable the robot. The spacebar is the emergency stop. [Both keys work](https://github.com/wpilibsuite/FirstDriverStation-Public/blob/main/docs/KeyboardShortcuts.md) even when another window is in front. On a Mac, they need the [Input Monitoring permission](/procedures/set-up-your-laptop/#install-the-driver-station).
-- **Keep the main breaker in reach.** If the motor doesn't stop, press the breaker's red button. That turns off all the power.
-- **Wire with the power off.** Turn off the main breaker and unplug the battery before you touch any wire.
+- **Keep the main breaker in reach.** If the motor doesn't stop, press the breaker's red button. That cuts the power to the motor. The battery is still live, and a USB cable can still power the SPARK's electronics.
+- **Wire with the power off.** Turn off the main breaker, wait for the motor to stop, and unplug the battery and any USB cable before you touch a wire.
 - **Don't stop the motor by hand or block it.** A NEO 550 heats up fast when it's powered but can't turn. With no lower limit set, it can [burn out in seconds](https://docs.revrobotics.com/brushless/neo/locked-rotor-testing).
 - **If you smell burning or see smoke,** turn off the main breaker right away.
 
@@ -119,7 +120,7 @@ This proves that the motor and the SPARK work before you add our code. It uses t
 
 <Steps>
 
-1. Pick any CAN ID from 1 to 62. Don't add it to `CANIds`. That list is for the robot.
+1. Pick any CAN ID from 1 to 62. Don't add it to the list of IDs in our robot code. This rig isn't on the robot.
 
 2. Write the ID on a label.
 
@@ -171,7 +172,7 @@ The CAN wires go from the Systemcore to the SPARK, then on to the PDH. Yellow al
 
 8. Look at the SPARK cable's free end. If it has a plug, cut the plug off.
 
-9. Strip about 0.35 inch (8 mm) from the yellow wire and the green wire.
+9. Strip about 0.34 inch (8.6 mm) from the yellow wire and the green wire.
 
 10. Find the yellow and green CAN terminals on the PDH.
 
@@ -239,7 +240,7 @@ The CAN wires go from the Systemcore to the SPARK, then on to the PDH. Yellow al
     Is it OK to install REV's app on our Systemcore? Does leaving it there get in the way of our robot code? The button names come from the app and from [REV's notes](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/A301.md), but we haven't tried it.
     </Aside>
 
-13. Click **Local Devices** again.
+13. At the top right, click **Local Devices** again. If it shows an address instead, click that.
 
 14. Click **Disconnect**.
 
@@ -261,7 +262,7 @@ You can make the project now. The code itself has to wait.
 
 2. In VS Code, click the WPILib icon.
 
-3. Pick **WPILib: Build Robot Code**.
+3. Pick **WPILib: Build Robot Code**. Stay on the internet for this first build.
 
    **You should see:** `BUILD SUCCESSFUL`.
 
@@ -274,7 +275,7 @@ You can make the project now. The code itself has to wait.
    - Keeps the motor off until someone presses a button.
    - In teleop, the mode where people drive, runs the motor at 10% power while you hold one gamepad button.
    - Stops the motor when you let go, and whenever the robot is disabled.
-   - Sends four numbers to AdvantageScope: the power it asked for, the motor's speed, its volts and its current.
+   - Sends four numbers to AdvantageScope: the power it asked for, the motor's speed, the volts the SPARK gives the motor, and its current. The volts aren't the battery's volts. It sends them even while the robot is disabled.
 
    <Aside type="caution" title="Question for the owner">
    Which gamepad and which button do we use? Is 10% right? Should this code be in one file, or in four like the subsystem in [Lesson 3](/lessons/make-a-new-subsystem/)? If REVLib is very late, do we want a stopgap that doesn't need it, and by what date would we decide?
@@ -306,65 +307,71 @@ You can make the project now. The code itself has to wait.
 
 6. Turn on the main breaker.
 
-7. Plug the USB-C cable into **LINK** and into the laptop.
+7. Wait for the Systemcore's **PWR** light to turn solid green, then [connect your laptop](/procedures/set-up-a-systemcore/#connect-your-laptop).
 
-8. Open the Driver Station.
+8. [Send the code to the Systemcore](/procedures/set-up-a-systemcore/#send-it-to-the-systemcore).
+
+9. Open the Driver Station.
 
    **You should see:** the word "Disabled".
-
-9. [Send the code to the Systemcore](/procedures/set-up-a-systemcore/#send-it-to-the-systemcore).
 
 10. Open AdvantageScope.
 
 11. Open the **File** menu, and check that **Use Systemcore USB Address** has a tick. If it doesn't, click it.
 
-12. Open the **File** menu again. Under **Connect to Robot**, click **Default**.
+12. Open the **File** menu again. Under **Connect to Robot**, click **NetworkTables**. Don't pick **Default**. It uses your last choice, which may be a different one from a lesson.
 
-    **You should see:** the names of the numbers our code sends, on the left.
+13. On a Mac, if it asks about your local network, click **Allow**.
 
-13. Drag the motor's speed to **Left Axis**, below the graph.
+14. Click the **Line Graph** tab. If there isn't one, click **+** at the top and pick **Line Graph**.
 
-14. Drag the power, the volts and the current to **Right Axis**.
+15. In the list on the left, open **Telemetry**.
 
-15. In the Driver Station, click **Tele**.
+    **You should see:** the names of the numbers our code sends.
+
+16. Drag the motor's speed to **Left Axis**, below the graph.
+
+17. Drag the power, the volts and the current to **Right Axis**.
+
+18. In the Driver Station, click **Tele**.
 
     **You should see:** the words "TeleOperated Disabled".
 
-16. Tell everyone nearby that you are about to run a motor.
+19. Tell everyone nearby that you are about to run a motor. Check that they have safety glasses on, and no loose hair, sleeves or lanyards.
 
-17. Check again that nothing is on the shaft. If something is on it, turn off the main breaker first.
+20. Check again that nothing is on the shaft. If something is on it, turn off the main breaker first.
 
-18. Keyboard person: put a finger over Enter.
+21. Keyboard person: put a finger over Enter.
 
     <Aside type="danger" title="The motor can start now">
     From the next step on, keep hands, hair and sleeves away. If the motor does anything you don't expect, press Enter first and talk about it after.
     </Aside>
 
-19. Keyboard person: click **Enable**.
+22. Keyboard person: click **Enable**.
 
     **You should see:** the words "TeleOperated Enabled". The motor doesn't move. If it does, press Enter.
 
-20. Gamepad person: hold the button for about 3 seconds.
+23. Gamepad person: hold the button for about 3 seconds.
 
     **You should see:** the motor turns, and the SPARK's light blinks green.
 
-21. Let go.
+24. Let go.
 
     **You should see:** the motor slows down and stops.
 
-22. Keyboard person: press Enter.
+25. Keyboard person: press Enter.
 
     **You should see:** the words "TeleOperated Disabled".
 
-23. Look at the graph.
+26. Look at the graph.
 
     **You should see:** the power jumps up when you pressed the button. The speed climbs, then goes flat. The current jumps for a moment, then stays low, because the shaft has no load. When you let go, the power drops at once, and the speed takes a little longer.
 
-24. Turn off the main breaker.
+27. Turn off the main breaker.
 
-25. Unplug the battery.
+28. Unplug the battery.
 
-26. Unplug the USB-C cable.
+29. Unplug the USB-C cable.
 
 </Steps>
 
@@ -399,5 +406,6 @@ If you are doing [Hold a set speed](/bench-exercises/hold-a-set-speed/) next, le
 - **`robot.local` isn't in the list.** Check that the dashboard loads. Then, under **Add by address**, type `172.26.0.1` on Windows or `172.27.0.1` on a Mac, and click **Connect**. If it says **RHC2 not installed**, click **Install**.
 - **The SPARK won't run by USB any more.** REV says a SPARK MAX [locks out USB](https://docs.revrobotics.com/brushless/spark-max/troubleshooting) after it has been on a roboRIO's CAN wires. It may do the same after a Systemcore's. Turn off the main breaker, unplug the battery and USB, take off its CAN cable, then turn the power back on.
 - **The motor doesn't turn when you hold the button.** Check that the Driver Station says "TeleOperated Enabled" and that its gamepad dot is green. Then check that the ID in the code matches the label.
-- **The numbers aren't in AdvantageScope.** Check that the Driver Station's Robot Code dot is green, then connect again.
+- **The numbers aren't in AdvantageScope.** Check that the Driver Station's Robot Code dot is green. Then connect again, and pick **NetworkTables**, not **Default** or **NetworkTables (AdvantageKit)**. On a Mac, [the gyro exercise](/bench-exercises/read-the-onboard-gyro/#if-it-doesnt-work) shows how to let AdvantageScope use your network.
+- **Someone pressed the spacebar, and the robot won't enable.** That was the emergency stop. Check that the rig is safe. Then hold Esc and I together for one second.
 - **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

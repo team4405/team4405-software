@@ -64,7 +64,7 @@ Nothing stops you from committing to `main` in the practice repository. Check wh
 
 - A partner with their own laptop
 - [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026). It comes with VS Code 1.105.1. All our lessons use this copy.
-- [Git](/procedures/set-up-your-laptop/#install-git), any version, with [your username and private email address set](/procedures/set-up-your-laptop/#hide-your-email-address)
+- [Git](/procedures/set-up-your-laptop/#install-git), with [your username and private email address set](/procedures/set-up-your-laptop/#hide-your-email-address)
 - [A GitHub account](/procedures/set-up-your-laptop/#create-a-github-account)
 - The link to the practice repository, and permission to use it. Ask the software mentor for both. If GitHub emails you an invitation, accept it first. Don't post the link anywhere.
 
@@ -82,7 +82,7 @@ Git keeps old versions of everything. Never commit these to any repository, even
 - **Other people's personal details,** such as full names, phone numbers, email addresses and photos.
 - **Build output,** such as the `build` folder in a robot project. Your laptop makes it again each time.
 
-Never put our robot code, robot values or strategy in a public repository. Robot values are numbers for one robot, such as swerve offsets.
+Never put our robot code, robot values or strategy in a public repository. Robot values are numbers measured on one robot, such as the ones that line up its wheels.
 
 **If it happens, tell the software mentor at once.** Deleting it in a new commit doesn't fix it, because [the old commit still has it](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository). A password or key has to be changed.
 
@@ -179,7 +179,7 @@ Later, VS Code may ask to "periodically run git fetch". Click **No**. In this le
 
    **You should see:** `ab-add-snacks` in the bottom left corner.
 
-4. In the list of files, right-click the empty space under the last file and click **New File...**.
+4. In the list of files, right-click the empty space under the last file and click **New File...**. If there is no empty space, move the mouse over the list and click the **New File** button at the top of it.
 
 5. Type `snacks-ab-cd.txt` and press Enter.
 
@@ -206,6 +206,8 @@ Later, VS Code may ask to "periodically run git fetch". Click **No**. In this le
     **You should see:** the **Commit** button is now **Publish Branch**.
 
 12. Click **Publish Branch**. So far, your branch is only on your laptop. This sends it to GitHub.
+
+    **You should see:** the button says **Commit** again. If VS Code offers to open a pull request, close that message.
 
 </Steps>
 
@@ -337,9 +339,9 @@ Now you cause a conflict on purpose. You both change line 2 of the file, each in
 
 16. Click **Publish Branch**.
 
-17. [Open a pull request](#open-a-pull-request) for your branch, then come back here.
+17. [Open a pull request](#open-a-pull-request) for your branch, then come back here. Leave out its last step, because it isn't time to review yet.
 
-18. Wait until you both have a pull request open. Don't merge yet.
+18. Wait until you both have a pull request open. Don't review or merge yet.
 
 </Steps>
 
@@ -492,11 +494,14 @@ Leave the file in the repository. The next pair makes their own.
 
 - **VS Code can't find the repository when you clone it.** Check that you accepted the invitation. Then click the person icon at the bottom left, and check that you are signed in to the right GitHub account.
 - **VS Code says a file or branch already exists.** Someone with your initials did this lesson before. Add a number, such as `ab2`, and tell your partner.
-- **VS Code says "Can't push refs to remote" when you click Publish Branch.** GitHub already has a branch with that name. Don't pull, even though the message suggests it. In the Command Palette, type `Git: Rename Branch` and press Enter. Add a number to the name and press Enter. Then click **Publish Branch** again. If it still fails, stop and ask the software mentor. GitHub may be blocking a private email address in your commit.
+- **VS Code says "Can't push refs to remote" when you click Publish Branch.** GitHub refused your branch. Don't pull, even though the message suggests it. Click **Show Command Output** in the message, and read why.
+  - **It says "private email address":** stop and ask the software mentor. Your commit has your real email address in it.
+  - **It says "rejected" and "fetch first" or "non-fast-forward":** GitHub already has a branch with that name. In the Command Palette, type `Git: Rename Branch` and press Enter. Add a number to the name and press Enter. Then click **Publish Branch** again.
+  - **It says anything else:** ask the software mentor.
 - **You changed a file while on `main`, but haven't committed.** Make your new branch now. Your changes come with you.
 - **You committed to `main`.** Don't click **Sync Changes**. Ask the software mentor.
 - **VS Code tells you to configure your "user.name" and "user.email".** Do [Hide your email address](/procedures/set-up-your-laptop/#hide-your-email-address), then commit again.
-- **There is no yellow banner on GitHub.** On the repository's main page, open the branch menu above the list of files and pick your branch. The banner should appear.
+- **There is no yellow banner on GitHub.** On the repository's main page, click the button that says `main`, above the list of files, and pick your branch. The banner should appear.
 - **The merge button on GitHub says something else, such as "Squash and merge".** Click the arrow beside it and pick **Create a merge commit**.
 - **There is no conflict.** One of you started from a different version, or changed a different line. Do [Change the same line](#change-the-same-line) again, with new branch names and different fruit.
 - **You made a mess while fixing the conflict, and haven't clicked Continue.** In the Command Palette, type `Git: Abort Merge` and press Enter. That undoes the merge. Then start again from `Git: Merge`.

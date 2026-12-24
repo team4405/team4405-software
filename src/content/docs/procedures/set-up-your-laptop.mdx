@@ -35,7 +35,10 @@ import SectionHeading from '../../../components/SectionHeading.astro';
 
 ## When to use this
 
-Use this page when you join the software team or get a different laptop. Do the sections in order. If another page sent you here for one app, read [Safety](#safety), then do just that section.
+Use this page when you join the software team or get a different laptop. Do the sections in order. If another page sent you here for one app, read [Safety](#safety), then do just that section. On a Mac, do these first:
+
+- Open the Apple menu, click **About This Mac**, and look for the word Apple or Intel beside the chip or processor. You need it to pick the right download.
+- If you came to install WPILib, do [Install Git](#install-git).
 
 ### What you are installing
 
@@ -466,7 +469,7 @@ Use version 2027.1.0-beta. It is the one that matches WPILib 2027.1-1.0-beta.
 
 		13. In System Settings, click **Privacy & Security**, then **Local Network**.
 
-		    **You should see:** the switch beside FirstDriverStation is on. Check this now, because the app looks normal even when it is off.
+		    **You should see:** the switch beside FirstDriverStation is on. If it's off, turn it on. Check this now, because the app looks normal even when it is off.
 
 		</Steps>
 	</TabItem>
@@ -521,15 +524,13 @@ If you already have it, open it and go to the next section. This is not the same
 
 		1. Open the [REV Hardware Client 2 download page](https://rhc2.revrobotics.com/download/download.html).
 
-		2. Open the Apple menu and click **About This Mac**. Look for the word Apple or Intel beside the chip or processor.
+		2. Click **Download for Apple silicon** if your Mac has an Apple chip, or **Download for Intel** if it has an Intel one.
 
-		3. Click **Download for Apple silicon** or **Download for Intel**, to match your Mac.
+		3. Double-click the file you downloaded to unzip it.
 
-		4. Double-click the file you downloaded to unzip it.
+		4. Drag the app into your **Applications** folder. From any other folder, it can't see a motor controller that needs its software repaired.
 
-		5. Drag the app into your **Applications** folder. From any other folder, it can't see a motor controller that needs its software repaired.
-
-		6. Open the app from **Applications**. Stay on the internet the first time, because it downloads drivers.
+		5. Open the app from **Applications**. Stay on the internet the first time, because it downloads drivers.
 
 		   **You should see:** the **Hardware** tab, with the words "No Hardware Detected".
 
@@ -537,12 +538,10 @@ If you already have it, open it and go to the next section. This is not the same
 	</TabItem>
 </Tabs>
 
-On Linux, use [REV's install page](https://docs.revrobotics.com/rev-hardware-client-2/rhc2/overview).
-
 <SectionHeading name="Install PathPlanner" />
 
 <Aside type="caution" title="Don't draw 2027 paths yet">
-	WPILib 2027 measures the field from its center. PathPlanner 2026.1.2, the newest version in December 2026, still measures from the blue side. Don't draw paths for 2027 until PathPlanner has a version for 2027.
+	PathPlanner 2026.1.2, the newest version in December 2026, measures the field a different way than WPILib 2027. Don't draw paths for 2027 until PathPlanner has a version for 2027.
 </Aside>
 
 <Tabs syncKey="os">
@@ -574,7 +573,7 @@ On Linux, use [REV's install page](https://docs.revrobotics.com/rev-hardware-cli
 
 GitHub is the website where we keep our code. You must be 13 or older to have an account. If you are younger, stop here and tell the software mentor.
 
-If you already have an account, use that one. GitHub allows one free account per person. If its username is your full name, [change it](https://docs.github.com/en/account-and-profile/how-tos/account-management/changing-your-username).
+If you already have an account, use that one. GitHub allows one free account per person. If it already has two-factor login, check that you still have your recovery codes, then skip to [Hide your email address](#hide-your-email-address). If its username is your full name, [change it](https://docs.github.com/en/account-and-profile/how-tos/account-management/changing-your-username).
 
 <Steps>
 
@@ -664,6 +663,8 @@ Git writes a name and an email address on every change you save. Without these s
    git config --global user.email "12345678+your-username@users.noreply.github.com"
    ```
 
+   Nothing prints when these two commands work.
+
 10. Type this command and press Enter.
 
     ```sh
@@ -694,7 +695,7 @@ Our robot code is private, so you need an invitation. A repository is a project'
 
 5. Ask the software mentor which repository to open first, and whether it is for WPILib 2026 or 2027.
 
-6. Open the VS Code for that year. The 2026 robot's code needs 2026.
+6. Open the VS Code for that year. The 2026 robot's code needs 2026. On a Mac, the 2026 copy isn't in the Dock. Open Finder, click **Go**, then **Home**, and open `wpilib`, `2026`, then `vscode`.
 
 7. Open the **View** menu and click **Command Palette**.
 
@@ -712,7 +713,7 @@ Our robot code is private, so you need an invitation. A repository is a project'
 
 13. Click that repository.
 
-14. Pick a folder on your laptop to keep code in. Don't use one inside OneDrive, because WPILib projects don't work there.
+14. Open your home folder, the one with your name on it. Make a folder there called `robot-projects`, and pick it. Don't use **Desktop** or **Documents**. They can be inside OneDrive or iCloud, and WPILib projects don't work in OneDrive.
 
 15. Click **Select as Repository Destination**. If another window asks you to sign in to GitHub, sign in with your browser.
 
@@ -741,7 +742,7 @@ Our robot code is private, so you need an invitation. A repository is a project'
 - **You can't find the Driver Station's keystrokes message on a Mac.** Open System Settings, then **Privacy & Security**, then **Input Monitoring**. Turn on the switch beside FirstDriverStation, then restart the app.
 - **A Mac says "Data Access Blocked" for the Driver Station.** [Another user reported this](https://github.com/wpilibsuite/FirstDriverStation-Public/issues/87). Open System Settings, then **Privacy & Security**, then **Files & Folders**, and turn it on for FirstDriverStation.
 - **VS Code can't find Git.** Close every VS Code window and open it again.
-- **The repository isn't in the list.** Check that you accepted the invitation, and that VS Code is signed in to the right account. Click the person icon at the bottom left to see which one.
-- **VS Code offered to import our code.** You are in the wrong year's VS Code. Close it. Open the other year's VS Code, then open the same folder there.
-- **You lost your phone.** Use one of your recovery codes in place of the six-digit code.
+- **The repository isn't in the list.** Check that you accepted the invitation, and that VS Code is signed in to the right account. Click the person icon at the bottom left to see which one. If it's still missing, copy the repository's address from GitHub in your browser. Run `Git: Clone` again, paste the address and press Enter. If that fails, ask the software mentor to check your access.
+- **VS Code offered to import our code.** Click **No**. You are probably in the wrong year's VS Code. If it's the right year, stop and ask the software mentor. If not, close it. Open the other year's VS Code. Click **File**, then **Open Folder**, and pick the same folder.
+- **You lost your phone.** Sign in to GitHub with your password. When it asks for the six-digit code, click **More options**, then **2FA recovery code**. Type one of your recovery codes, then click **Verify**. Each code works once.
 - **Still stuck?** Ask the software mentor. Say which section you are in and what you see. Leave out passwords and codes.

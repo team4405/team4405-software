@@ -86,7 +86,7 @@ To link to a section, use its name in lowercase, with a hyphen in place of space
 
 ### Notes between steps
 
-`<Steps>` can hold only one numbered list. To put a note between two steps, indent it by three spaces so it is part of the step above it. If it isn't indented, the build stops.
+`<Steps>` can hold only one numbered list. To put a note between two steps, indent it by three spaces so it is part of the step above it. From step 10 on, use four spaces. If the indent is wrong, the build stops.
 
 ```mdx
 <Steps>
@@ -104,7 +104,7 @@ To link to a section, use its name in lowercase, with a hyphen in place of space
 
 ### Images
 
-Put a page's images in `src/assets/`, in a folder with the same name as the page. Then add the image where it belongs, indented by three spaces if it is part of a step:
+Put a page's images in `src/assets/`, in a folder with the same name as the page. Then add the image where it belongs, indented like a note if it is part of a step:
 
 ```mdx
 ![The CAN ID box in REV Hardware Client, set to 1](../../../assets/new-motor-controller/can-id.png)

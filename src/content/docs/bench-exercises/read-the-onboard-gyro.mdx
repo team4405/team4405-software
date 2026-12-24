@@ -36,10 +36,10 @@ The Systemcore has a gyro inside. It is part of the IMU, a sensor that measures 
 
 ### Why we are testing it
 
-We used a separate gyro, the navX, through 2026. It isn't officially supported on the Systemcore. On December 23, 2026, [WPILib's list of add-on libraries](https://github.com/wpilibsuite/vendor-json-repo/tree/main/2027.1-1) for our version had none for it. We haven't decided which gyro to use in 2027.
+We used a separate gyro, the navX, through 2026. On December 23, 2026, [WPILib's list of add-on libraries](https://github.com/wpilibsuite/vendor-json-repo/tree/main/2027.1-1) for our version had none for it, so we can't use it there yet. We haven't decided which gyro to use in 2027.
 
 <Aside type="caution" title="Question for the owner">
-	Which navX do we have? Studica, the company behind it, has [an early library](https://dev.studica.com/maven/release/APIDocs/Java/com/studica/frc/Navx.html) for its navX3, over CAN or a Systemcore's USB port. That library was made for [an older WPILib test version](https://github.com/wpilibsuite/vendor-json-repo/blob/main/2027_alpha7/StudicaLib-2027.0.0-alpha-1.json). Is "isn't officially supported" still what we want to say?
+	Which navX do we have? Studica, the company behind it, has [an early library](https://dev.studica.com/maven/release/APIDocs/Java/com/studica/frc/Navx.html) for its navX3, over CAN or a Systemcore's USB port. That library was made for [an older WPILib test version](https://github.com/wpilibsuite/vendor-json-repo/blob/main/2027_alpha7/StudicaLib-2027.0.0-alpha-1.json).
 </Aside>
 
 <Aside type="caution" title="A pass here doesn't prove the gyro on a moving robot">
@@ -51,11 +51,13 @@ We used a separate gyro, the navX, through 2026. It isn't officially supported o
 - A Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), still wired to the Power Distribution Hub (PDH) and the main breaker, with the battery unplugged. Leave motors off.
 - A charged 12 V battery
 - One base that holds everything, laptop included. Use a cart that rolls easily or a stiff, flat board. It needs one straight side at least 2 feet long, and a top made of wood or plastic. If the top is metal, cover it with a sheet of plywood or plastic, and fasten the sheet so it can't slide.
-- A strap for the battery, and zip ties or hook-and-loop tape for the rest
+- A strap for the battery, and zip ties or hook-and-loop tape for the rest, laptop included
+- Covers or tape for the battery's terminals, if any bare metal shows
 - Tape for marking the floor
 - A straight, bare piece of wall, with clear, level floor in front of it
 - A USB-C cable that carries data
 - A charged laptop with [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- A connection to the internet for your first build, which downloads what the project needs
 - A timer, paper and a pencil
 - Two people: one to turn the base, and one to watch the wires
 
@@ -113,7 +115,7 @@ You can do this part at a desk, with no Systemcore. The code uses only WPILib.
 
 6. Click the WPILib icon.
 
-7. Pick **WPILib: Build Robot Code**.
+7. Pick **WPILib: Build Robot Code**. Stay on the internet for this first build.
 
    **You should see:** `BUILD SUCCESSFUL`.
 
@@ -149,15 +151,17 @@ What the code does:
 
 8. Fasten the PDH and the main breaker. Leave the breaker's red button easy to reach.
 
-9. Strap the battery down near the middle.
+9. Check that no bare metal shows on the battery's terminals or where its cables join. If any does, stop and ask the software mentor.
 
-10. Tape down any wire that hangs over the edge.
+10. Strap the battery down near the middle.
 
-11. Put the laptop on the base, where it can't slide.
+11. Tape down any wire that hangs over the edge.
 
-12. If you locked the wheels, unlock them.
+12. Fasten the laptop to the base with hook-and-loop tape, so it can't slide.
 
-13. Turn the base slowly by hand, a quarter turn each way.
+13. If you locked the wheels, unlock them.
+
+14. Turn the base slowly by hand, a quarter turn each way.
 
     **You should see:** nothing slides, and no wire goes tight.
 
@@ -218,9 +222,11 @@ Next, find the number:
 
 <Steps>
 
-1. In the list on the left, open **Telemetry**.
+1. Click the **Line Graph** tab. If there isn't one, click **+** at the top and pick **Line Graph**.
 
-2. Drag **Heading degrees** to **Left Axis**, below the graph.
+2. In the list on the left, open **Telemetry**.
+
+3. Drag **Heading degrees** to **Left Axis**, below the graph.
 
    **You should see:** a number beside **Heading degrees**, under **Left Axis**. This is the number you read in every test. It may not be 0, and that's fine.
 
@@ -281,7 +287,7 @@ The wall is how you know where the base really points. If a 2-foot side has a ga
 
 7. Pull the base straight back until it has room to turn.
 
-8. Turn it slowly to the left, a quarter turn.
+8. Turn it slowly to the left, a quarter turn. From above, left is counterclockwise.
 
    **You should see:** the heading goes up by about 90. If it changes some other way, read [If it doesn't work](#if-it-doesnt-work).
 
@@ -332,19 +338,23 @@ Both tests use this table:
 
 10. If it's a cart, lock its wheels.
 
-11. Write down the **Start heading**. Round every heading to one number after the decimal point.
+11. Check that the graph is still moving. If it isn't, the number is old. Click the red arrow button near the top.
 
-12. Start a 5-minute timer.
+12. Write down the **Start heading**. Round every heading to one number after the decimal point.
 
-13. Leave the base and the laptop alone until the timer ends.
+13. Start a 5-minute timer.
 
-14. Write down the **End heading**.
+14. Leave the base and the laptop alone until the timer ends.
 
-15. Take the End heading minus the Start heading. If the answer has a minus sign, leave the sign off. This is the **Change**.
+15. Check again that the graph is moving.
 
-16. Write the same number for the **Error**. The base didn't turn, so any change is drift.
+16. Write down the **End heading**.
 
-    **You should see:** an error under 3 degrees.
+17. Take the End heading minus the Start heading. If the answer has a minus sign, leave the sign off. This is the **Change**.
+
+18. Write the same number for the **Error**. The base didn't turn, so any change is drift.
+
+    **You should see:** an error under 3 degrees. If it's more, read [If it doesn't work](#if-it-doesnt-work).
 
     <Aside type="caution" title="Question for the owner">
     Is 3 degrees the limit for each test, or for both added together? This page uses it for each. Where do we keep the results?
@@ -372,7 +382,7 @@ The gyro can't check itself, so one of you counts the real turns. All 5 whole tu
 
 7. Start a 2-minute timer.
 
-8. Turn the base slowly to the left, 5 whole turns. The wire watcher counts out loud each time the taped side faces the wall again.
+8. Turn the base slowly to the left (counterclockwise), 5 whole turns. The wire watcher counts out loud each time the taped side faces the wall again.
 
    <Aside type="caution" title="Question for the owner">
    Is 5 whole turns a fair test? More turns to one side make the test harder, because some gyro errors grow with every turn.
@@ -382,7 +392,7 @@ The gyro can't check itself, so one of you counts the real turns. All 5 whole tu
 
 10. Write down how many whole turns you counted.
 
-11. If there is time left, swing the base left and right until the timer ends. Always turn back before you are half a turn away from facing the wall, so the count stays the same.
+11. If there is time left, swing the base left and right until the timer ends. Always turn back before you are half a turn away from facing the wall, so the count stays the same. This keeps the gyro working for the whole 2 minutes.
 
 12. Turn the taped side back to face the wall, the short way.
 
@@ -441,6 +451,6 @@ The gyro can't check itself, so one of you counts the real turns. All 5 whole tu
 - **The heading goes down when you turn left.** WPILib [counts left as positive](https://docs.wpilib.org/en/latest/docs/software/basic-programming/coordinate-system.html). Check that the Systemcore's screen faces up. Upside down, [it may count backward](https://github.com/wpilibsuite/allwpilib/issues/8942).
 - **The heading jumps by about 360, or the turning error is that big.** You may have miscounted, so do the test again and count carefully. If it's still that big, look at the **Active OS Release** you wrote down. If it doesn't start with `limelightosr-2027.1.`, it's too old. On some older ones, [the heading starts over at 180](https://github.com/wpilibsuite/SystemcoreTesting/issues/126). Do [Update the Systemcore](/procedures/set-up-a-systemcore/#update-the-systemcore).
 - **The still test fails.** Check that nobody bumped the base and that the floor isn't shaking. Then do it once more.
-- **The turning test fails, but the still test passes.** Check your count and your marks first. If they're good, the gyro may be off by a little on every turn. WPILib has [a setting for that](https://github.com/wpilibsuite/allwpilib/pull/9839), called yaw trim. Show the software mentor your results before you change anything. The trim is a robot value, so never post it.
+- **The turning test fails, but the still test passes.** Check your count and your marks first. If they're good, the gyro may be off by a little on every turn. WPILib has [a setting for that](https://github.com/wpilibsuite/allwpilib/pull/9839), called yaw trim. Show the software mentor your results before you change anything. The trim is a number for our own robot, so never post it.
 - **The power went off during a test.** Start that test again.
 - **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

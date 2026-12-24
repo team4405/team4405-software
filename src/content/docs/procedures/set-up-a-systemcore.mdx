@@ -47,12 +47,14 @@ We last checked on December 23, 2026. To see if newer ones are out, look at the 
 
 ## What you need
 
+- Safety glasses
 - The Systemcore and the power cables from its box
 - A USB-C cable that carries data. Some cables only charge.
 - A laptop with [WPILib 2027](/procedures/set-up-your-laptop/#install-wpilib-2027) and the [Driver Station](/procedures/set-up-your-laptop/#install-the-driver-station) installed, in the versions above
-- Internet on the laptop
-- Electrical tape and a wire stripper
-- Power for the test, already wired together: a 12 V battery, a 120 A main breaker, and a Power Distribution Hub (PDH). This page doesn't show how to wire those to each other.
+- The laptop's charger, and internet
+- A gamepad, in case the Driver Station needs one
+- A wire stripper
+- Power for the test, already wired together: a charged 12 V battery, a 120 A main breaker, and a Power Distribution Hub (PDH). This page doesn't show how to wire those to each other.
 - A breaker or fuse for the Systemcore. The first section shows how to pick it.
 - Someone else to check your wiring
 
@@ -64,6 +66,7 @@ We last checked on December 23, 2026. To see if newer ones are out, look at the 
 
 ## Safety
 
+- **Wear safety glasses** while you cut or strip wire, and while the power is on.
 - **Wire with the power off.** Turn off the main breaker and unplug the battery before you touch any wire.
 - **Know the main breaker.** To turn it off, press its red button. To turn it on, push its black lever in until it clicks.
 - **Never power it through a regulator.** That is a part that lowers the battery's voltage, such as a Voltage Regulator Module (VRM). The Systemcore needs the battery's full voltage, so wire it to the PDH.
@@ -87,7 +90,7 @@ We last checked on December 23, 2026. To see if newer ones are out, look at the 
 
 4. Find the rule for powering the Systemcore in the 2027 game manual. If the manual isn't out yet, stop here.
 
-5. With the software mentor, use that rule to pick a pair of PDH terminals (one red, one black), the breaker or fuse for them, and the wire size.
+5. With the software mentor, use that rule to pick a pair of PDH terminals (one red, one black), the breaker or fuse for them, and the wire size. Don't use the pair numbered 23. Code can switch it off, and the Systemcore would lose power.
 
    <Aside type="caution" title="Question for the owner">
    Which PDH terminals and which breaker or fuse do we use, and is the cable from the box thick enough? We found no official 2027 answer yet. Last year's manual gave the roboRIO its own 10 A breaker or fuse with nothing else on it ([2026 rule R615](https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf)). Don't use that number for a Systemcore unless the 2027 manual says so.
@@ -99,16 +102,12 @@ We last checked on December 23, 2026. To see if newer ones are out, look at the 
 
 8. Look at the bare wires. Red is power and black is ground.
 
-9. If there are also green and yellow wires, wrap each bare end in its own piece of tape. Those are CAN wires. You don't need them here.
+9. Check that there are no other wires. If you see green or yellow ones, stop and ask the software mentor. The bare power cable in [Limelight's drawing](https://downloads.limelightvision.io/documents/systemcore_motioncore_cable_specifications.pdf#page=26) has only red and black.
 
-   <Aside type="caution" title="Question for the owner">
-   Does the cable have CAN wires? The port it plugs into carries both power and CAN.
-   </Aside>
+10. Strip or trim the red and black wires to the right length of bare metal. Use the stripper's notch with the wire's AWG number, so you don't cut the metal.
 
-10. Strip or trim the red and black wires to the right length of bare metal.
-
-    - **Large (high-current) terminals:** about 0.5 inch (12 mm)
-    - **Small (low-current) terminals:** about 0.35 inch (8 mm)
+    - **Large terminals, numbered 0 to 19:** about 0.5 inch (12 mm)
+    - **Small terminals, numbered 20 to 22:** about 0.34 inch (8.6 mm)
 
 11. Open the red terminal. If it has a lever, lift it. If it has a button, press it and keep holding it.
 
@@ -124,9 +123,9 @@ We last checked on December 23, 2026. To see if newer ones are out, look at the 
 
 17. Tug each wire gently.
 
-    **You should see:** no wire moves, and no loose strands stick out.
+    **You should see:** no wire moves, and no loose strands stick out. If one does, take that wire out and put it in again.
 
-18. If the breaker or fuse for those terminals isn't in its slot, put it in.
+18. Look in the slot beside those terminals. If it's empty, put in the breaker or fuse you picked. If there is one already, check that the number on it is the one you picked.
 
 19. Push the breaker or fuse all the way in.
 
@@ -156,13 +155,15 @@ You can also connect with an Ethernet cable or the Systemcore's own Wi-Fi. USB-C
 
 <Steps>
 
-1. Wait until the Systemcore's screen turns on.
+1. Check that no other robot is connected to your laptop, by cable or by Wi-Fi. Every Systemcore can answer to the same address, so you could update the wrong one.
 
-2. Check that the four blue USB ports on the Systemcore are empty.
+2. Wait until the Systemcore's screen turns on.
 
-3. Plug the USB-C cable into the port marked **LINK**.
+3. Check that the four blue USB ports on the Systemcore are empty.
 
-4. Plug the other end into your laptop.
+4. Plug the USB-C cable into the port marked **LINK**.
+
+5. Plug the other end into your laptop.
 
 </Steps>
 
@@ -233,37 +234,47 @@ Then open the Systemcore's dashboard. That is a web page the Systemcore makes it
 
 7. Wait for the download to finish. Don't open the file.
 
-8. Go back to the dashboard. Next to **OS Update**, click **Select File**.
+8. Plug your laptop into its charger.
 
-9. Pick the file you downloaded.
+9. Go back to the dashboard, and read the battery's voltage in the top bar.
 
-10. Leave the checkboxes as they are. Don't click **Update Bootloader** below them.
+   **You should see:** 12 V or more. If it's lower:
 
-11. Plug your laptop into its charger.
+   1. Turn off the main breaker.
+   2. Unplug the battery.
+   3. Plug in a charged battery.
+   4. Turn on the main breaker.
+   5. Wait until the Systemcore's screen turns on, then open the dashboard again.
 
-12. Check that the USB-C cable is in firmly at both ends.
+10. Next to **OS Update**, click **Select File**.
+
+11. Pick the file you downloaded.
+
+12. Leave the checkboxes as they are. Don't click **Update Bootloader** below them.
+
+13. Check that the USB-C cable is in firmly at both ends.
 
     <Aside type="danger" title="Don't unplug anything during the update">
     Until the update is finished, don't turn off the power, unplug a cable, close the laptop or switch Wi-Fi networks. If you smell burning or see smoke, turn off the main breaker anyway.
     </Aside>
 
-13. Click **Flash Update**.
+14. Click **Flash Update**.
 
     **You should see:** a list of steps that get green ticks one by one. It takes a few minutes. Then it says "Rebooting automatically to apply the update". The restart takes about a minute.
 
-14. Wait for a message that the update worked. If there is none five minutes after the restart begins, carry on. The next steps check the update.
+15. Wait for a message that the update worked. If there is none five minutes after the restart begins, carry on. The next steps check the update.
 
     <Aside type="caution" title="Question for the owner">
     What does the message say? WPILib's guide says there is one over USB, but doesn't show it.
     </Aside>
 
-15. Open the dashboard again, the same way as before.
+16. Open the dashboard again, the same way as before.
 
-16. Click the gear icon.
+17. Click the gear icon.
 
-17. Scroll to the bottom.
+18. Scroll to the bottom.
 
-18. Read **Active OS Release**.
+19. Read **Active OS Release**.
 
     **You should see:** `limelightosr-2027.1.0-beta-release`. If it still shows the old one, the update didn't work, and the Systemcore went back to its old image. Try the update once more.
 
@@ -313,7 +324,7 @@ This project has no code for motors or sensors. It only prints a message.
 
 9. Click **Select Folder**.
 
-10. Pick a folder on your laptop. Don't use one inside OneDrive, because WPILib projects don't work there.
+10. Open your home folder, the one with your name on it. Make a folder there called `robot-projects`, and pick it. Don't use **Desktop** or **Documents**. They can be inside OneDrive or iCloud, and WPILib projects don't work in OneDrive.
 
 11. For **Project Name**, type `systemcore-test`.
 
@@ -361,36 +372,17 @@ This project has no code for motors or sensors. It only prints a message.
 
 Deploy means send our code to the robot. Keep the power on and the USB-C cable plugged in until it finishes.
 
-<Tabs syncKey="os">
-	<TabItem label="Windows">
-		<Steps>
+<Steps>
 
-		1. Check that no other robot is connected to your laptop, by cable or by Wi-Fi.
+1. Check that no other robot is connected to your laptop, by cable or by Wi-Fi.
 
-		2. In VS Code, click the WPILib icon.
+2. In VS Code, click the WPILib icon.
 
-		3. Pick **WPILib: Deploy Robot Code**.
+3. Pick **WPILib: Deploy Robot Code**. If a Mac asks about your local network, click **Allow**.
 
-		</Steps>
-	</TabItem>
-	<TabItem label="Mac">
-		<Steps>
+   **You should see:** `BUILD SUCCESSFUL` again. Then a tab called **RioLog** opens. It shows what the program prints. If the deploy fails, read [If it doesn't work](#if-it-doesnt-work). Macs have a setting that can block it.
 
-		1. Check that no other robot is connected to your laptop, by cable or by Wi-Fi.
-
-		2. In VS Code, click the WPILib icon.
-
-		3. Pick **WPILib: Deploy Robot Code**.
-
-		4. If your Mac asks about your local network, click **Allow**.
-
-		5. If the deploy fails, read [If it doesn't work](#if-it-doesnt-work). Macs have a setting that can block it.
-
-		</Steps>
-	</TabItem>
-</Tabs>
-
-**You should see:** `BUILD SUCCESSFUL` again. Then a tab called **RioLog** opens. It shows what the program prints.
+</Steps>
 
 <SectionHeading name="Run it from the Driver Station" />
 
@@ -402,46 +394,51 @@ Enable means let the robot's outputs run. Here there is nothing to move, and it 
 
 2. When it asks, press the spacebar.
 
-3. Check that it shows team 4405. If not, [set the team number](/procedures/set-up-your-laptop/#install-the-driver-station) there.
+3. Click the **Settings** tab, then **General**.
 
-4. Look at the column of dots in the middle.
+4. Check that **Team Number** says 4405. If it doesn't, type `4405` and press Enter.
+
+5. Look at the column of dots in the middle.
 
    **You should see:** the fourth, fifth and sixth dots are green. They are Robot Ping, Connection Status and Robot Code. The dots for FMS (the match system), the radio and the gamepad can stay red. You aren't using those.
 
-5. Click **Tele**.
+6. Click **Tele**.
 
    **You should see:** the words "TeleOperated Disabled", and a solid **MODE** light on the Systemcore.
 
-6. Look at the Systemcore again. Only the power cable and the USB-C cable should be plugged in. If anything else is, do this first:
+7. Look at the Systemcore again. Only the power cable and the USB-C cable should be plugged in. If anything else is, do this first:
 
    1. Turn off the main breaker.
-   2. Unplug the extra part.
-   3. Turn on the main breaker.
-   4. Wait until the same three dots are green again.
+   2. Unplug the battery.
+   3. Unplug the extra part.
+   4. Plug in the battery.
+   5. Turn on the main breaker.
+   6. Wait until the same three dots are green again.
 
-7. Know how to stop it. Enter disables the robot. The spacebar is the emergency stop.
+8. Know how to stop it. Enter disables the robot. The spacebar is the emergency stop.
 
-8. Click **Enable**.
+9. Click **Enable**.
 
    **You should see:** the words "TeleOperated Enabled". The **MODE** light blinks. In VS Code, **RioLog** shows "Hello from Systemcore!".
 
-   If nothing changes, plug a gamepad into your laptop and click **Enable** again. If that doesn't work, stop and ask the software mentor.
+   - **It still says "TeleOperated Disabled":** plug a gamepad into your laptop. Wait until the gamepad's dot is green, then click **Enable** again. If that doesn't work, stop and ask the software mentor.
+   - **It says "TeleOperated Enabled", but there is no message:** carry on, then read [If it doesn't work](#if-it-doesnt-work).
 
    <Aside type="caution" title="Question for the owner">
    Can you enable with no gamepad plugged in? The guides show one, but don't say you need it.
    </Aside>
 
-9. Click the Driver Station's window.
+10. Click the Driver Station's window.
 
-10. Press Enter.
+11. Press Enter.
 
     **You should see:** the words "TeleOperated Disabled" again. The **MODE** light stops blinking and stays on.
 
-11. Turn off the main breaker.
+12. Turn off the main breaker.
 
-12. Unplug the battery.
+13. Unplug the battery.
 
-13. Unplug the USB-C cable.
+14. Unplug the USB-C cable.
 
 </Steps>
 
@@ -456,7 +453,7 @@ Enable means let the robot's outputs run. Here there is nothing to move, and it 
 ## If it doesn't work
 
 - **The PWR light is off.** Turn off the main breaker and unplug the battery. Check that red goes to red and black to black, and that the breaker or fuse is pushed in.
-- **The STATUS light is red.** Solid red means a fault. Blinking red means low voltage or a CAN problem. Turn off the main breaker, put in a charged battery and turn the breaker back on. If the light is still red, ask the software mentor.
+- **The STATUS light is red.** Solid red means a fault. Blinking red can mean low voltage, a CAN problem or a problem with the screen. Write down whether it blinks slowly or fast. Turn off the main breaker, change to a charged battery and turn the breaker back on. If the light is still red, tell the software mentor what you wrote down.
 - **The dashboard doesn't load.** Check that the USB-C cable is in **LINK** and carries data. Turn off Wi-Fi on your laptop and try again. Then follow WPILib's [network steps](https://docs.wpilib.org/en/latest/docs/networking/networking-introduction/systemcore-network-troubleshooting.html).
 - **There is no OS Update section, or the update keeps failing.** The Systemcore may be too old to update from its web page. Another way uses the **CONF** button. Ask the software mentor to do it with you.
 - **The deploy says the Systemcore image is incompatible.** Do [Update the Systemcore](#update-the-systemcore) again, and check your WPILib version.

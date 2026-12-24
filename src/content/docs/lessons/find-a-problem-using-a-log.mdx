@@ -49,7 +49,7 @@ Only for the last section:
 
 - **Never click Deploy Robot Code in this lesson.** You will break the code on purpose, and it must stay on your laptop. Only the last section uses a real robot, and it doesn't change the robot's code.
 - **A real robot can move.** In the last section, disable it before anyone goes near it. Turn it off before you put in or take out the USB stick.
-- **Keep our robot's logs private.** They can show our robot values and our strategy. Don't post them in public, and don't upload them to a website. Logs from this lesson are fine to share, because they come from AdvantageKit's example.
+- **Keep our robot's logs private.** They can show our robot values and our strategy. Don't post them in public, and don't upload them to a website. Logs from the simulation have none of our robot's values, but they can hold your computer's network address, so don't post those either.
 
 ## Steps
 
@@ -59,7 +59,7 @@ On a real robot, the template saves a log file. In simulation, it only sends dat
 
 <Steps>
 
-1. [Open the project](/lessons/set-up-base-robot-code/#open-the-project).
+1. [Open the project](/lessons/set-up-base-robot-code/#open-the-project), then come back here.
 
 2. Open the **Go** menu and click **Go to File**.
 
@@ -89,7 +89,7 @@ You do this section three times, and each run gets its own file name. The first 
 
 <Steps>
 
-1. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation). Tick **Sim GUI** again.
+1. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation), with **Sim GUI** ticked again. Then come back here.
 
    **You should see:** the panel at the bottom of VS Code says `[AdvantageKit] Logging to`, then a file name.
 
@@ -97,7 +97,7 @@ You do this section three times, and each run gets its own file name. The first 
 
 3. In the **FMS** box, set **Alliance Station** to **Blue 1**.
 
-4. Check that your keyboard or controller is on **Joystick[0]**. If it isn't, [connect it as in Lesson 2](/lessons/set-up-base-robot-code/#drive-the-robot).
+4. Check that your keyboard or controller is on **Joystick[0]**. If it isn't, drag **Keyboard 0** or your controller's name there from **System Joysticks**.
 
 5. In **Robot State**, click **Teleoperated**.
 
@@ -133,7 +133,16 @@ You do this section three times, and each run gets its own file name. The first 
 
 <Steps>
 
-1. Open AdvantageScope, [as in Lesson 2](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope).
+1. Open AdvantageScope:
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+   Click **Start**, type `AdvantageScope`, and click **AdvantageScope (WPILib) 2027**.
+   </TabItem>
+   <TabItem label="Mac">
+   In **Applications**, double-click **AdvantageScope**.
+   </TabItem>
+   </Tabs>
 
 2. Open the **File** menu and click **Open Log(s)**.
 
@@ -168,7 +177,7 @@ You do this section three times, and each run gets its own file name. The first 
 
 12. Drag its `vx` to **Left Axis** too.
 
-13. Click the arrow beside `Drive`.
+13. Click the arrow beside `Drive`. It isn't inside `RealOutputs`. It is higher up the list.
 
 14. Click the arrow beside `Module0`, the front left wheel.
 
@@ -250,7 +259,7 @@ Don't look for the mistake in the code yet. Ask these questions first, in this o
 
 10. Find `driveFFVolts =`, inside `setDriveVelocity()`. It works out most of the volts by multiplying the wheel speed it was asked for by `driveSimKv`.
 
-11. Work out what `driveSimKv` should be. Take your two numbers from the good run, and divide the volts by the wheel speed.
+11. Work out what `driveSimKv` should be. Take your numbers from the good run, and divide `DriveAppliedVolts` by `DriveVelocityRadPerSec`.
 
 12. Open `DriveConstants.java`.
 
@@ -297,7 +306,15 @@ Leave the `WPILOGWriter` line in. Each simulation will save a log, so delete old
 
 <SectionHeading name="Get a log from a real robot" />
 
-This works for 2026 robots with a roboRIO and code based on AdvantageKit's template. The template [saves logs to a USB stick](https://docs.advantagekit.org/getting-started/template-projects/spark-swerve-template/) in one of the roboRIO's USB ports. Without a stick, you get no log.
+Skip this section while you do the lesson on your laptop. Come back when you need a log from a real robot.
+
+<Aside type="caution" title="Before you touch a real robot">
+	- **Ask the software mentor to be there** the first time.
+	- **An arm or a lift can drop** when the power goes off. Lower it first, and keep everyone out from under it.
+	- **Keep hands out of the robot while it is on,** even when it is disabled.
+</Aside>
+
+This works for 2026 robots with a roboRIO and code based on AdvantageKit's template. The template [saves logs to a USB stick](https://github.com/Mechanical-Advantage/AdvantageKit/blob/v26.0.2/docs/docs/getting-started/template-projects/spark-swerve-template.md) in one of the roboRIO's USB ports. Without a stick, you get no log.
 
 <Aside type="caution" title="Question for the owner">
 	We haven't tried this section on a robot. Does our 2026 robot carry a USB stick, and does its code save logs this way? Who tells students the robot's Wi-Fi name and password? Do Windows and a Mac show the stick's format as described? Where should students keep logs, so that the team can see them but the public can't?
@@ -324,9 +341,11 @@ This works for 2026 robots with a roboRIO and code based on AdvantageKit's templ
 
 3. Eject the stick.
 
-4. Check that the robot is turned off.
+4. Turn the robot off. Press the red button on its main breaker, then unplug the battery.
 
-5. Plug the stick into a USB port on the roboRIO.
+   **You should see:** every light on the robot is off.
+
+5. Plug the stick into a USB port on the roboRIO. If you aren't sure which box that is, ask.
 
 </Steps>
 
@@ -334,7 +353,9 @@ This works for 2026 robots with a roboRIO and code based on AdvantageKit's templ
 
 <Steps>
 
-1. Disable the robot, but leave it on. Do this before anyone goes near it.
+1. Ask the driver to disable the robot, but leave it on. Do this before anyone goes near it.
+
+   **You should see:** the Driver Station says the robot is disabled.
 
 2. Ask the software mentor which Wi-Fi network is our robot's, and for its password.
 
@@ -386,31 +407,33 @@ This works for 2026 robots with a roboRIO and code based on AdvantageKit's templ
 
 5. In **Robot Address**, type `10.44.5.2`. A roboRIO's address [comes from the team number](https://docs.wpilib.org/en/2026/docs/networking/networking-introduction/ip-configurations.html). The address that was there, `robot.local`, is for Systemcore, the 2027 robot controller.
 
-6. Check that **Robot Log Path** says `/U/logs`. That is the `logs` folder on the stick.
+6. Check that **Robot Log Path** says `/U/logs`. If it doesn't, type that. It is the `logs` folder on the stick.
 
 7. Click the check mark to save.
 
-8. Open the **File** menu and click **Download Logs**.
+8. Open the **File** menu. If **Use Systemcore USB Address** or **Use Systemcore Wi-Fi Address** has a tick, click it to take the tick off. With a tick there, AdvantageScope doesn't use the address you typed.
 
-   **You should see:** a list of files, with the newest at the top. Each name has a date and time. At an event, it also has the event and the match, such as `q12` for qualification match 12.
+9. Open the **File** menu and click **Download Logs**.
 
-9. Click the log you want.
+   **You should see:** a list of files. The newest one with a date and time in its name is near the top. At an event, the name may also have the event and the match, such as `q12` for qualification match 12. If the robot never learned the time, look near the bottom for a name with `akit_` and random letters and numbers.
 
-10. Click the down arrow.
+10. Click the log you want.
 
-11. Pick a folder that isn't shared, because our logs are private.
+11. Click the down arrow.
 
-12. Click **Save**.
+12. Pick a folder that isn't shared, because our logs are private.
 
-13. When it asks "Open log?", click **Open**.
+13. Click **Save**.
 
-14. Open the settings again.
+14. When it asks "Open log?", click **Open**.
 
-15. Set **Robot Address** back to `robot.local`.
+15. Open the settings again.
 
-16. Click the check mark to save.
+16. Set **Robot Address** back to `robot.local`.
 
-17. Join your usual Wi-Fi again. The robot's network may have no internet.
+17. Click the check mark to save.
+
+18. Join your usual Wi-Fi again. The robot's network may have no internet.
 
 </Steps>
 
@@ -422,11 +445,11 @@ A current limit caps how much electricity the motor can draw. Check two more nam
 - **`BatteryVoltage`**, under `SystemStats`: if it is much lower than in a normal run, look at the battery first.
 
 <Aside type="note" title="On Systemcore">
-	AdvantageKit's 2027 test version also saves to `/U/logs` on a USB stick. It has [extra rules about which sticks work](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/AdvantageKit.md).
+	AdvantageKit's 2027 beta [saves logs the same way](https://docs.advantagekit.org/features/log-receivers/#wpilogwriter-storage): to `/U/logs`, on a FAT32 stick in one of the Systemcore's USB ports. The file names end in `.wpilogxz`. In AdvantageScope, leave **Robot Address** at `robot.local`. Some early Systemcores have [trouble with USB 3](https://github.com/wpilibsuite/SystemcoreTesting#known-issues).
 </Aside>
 
 <Aside type="caution" title="Question for the owner">
-	AdvantageKit has no swerve template for 2027 yet, so we can't write or try the Systemcore steps. Once it does, does our Systemcore save a log to a USB stick, and can AdvantageScope download it?
+	We haven't tried this on a Systemcore. Does ours save a log to a USB stick, and can AdvantageScope download it?
 </Aside>
 
 ## Done when
@@ -445,6 +468,6 @@ A current limit caps how much electricity the motor can draw. Check two more nam
 - **There is no flat part.** You let go too soon. Record again and hold for two full seconds.
 - **The broken run looks like the good one.** Check that `driveSimKv` was changed, not `driveKv`, and that the file was saved.
 - **Download Logs says "Robot not found".** Check that the robot is on, your laptop is on its network, and the address is right.
-- **Download Logs says "Failed to open log folder".** The stick is missing, or it isn't FAT32.
+- **Download Logs says "Failed to open log folder".** The robot has no `logs` folder where AdvantageScope looked. Check **Robot Log Path** first. Then turn the robot off, and check that the stick is there and is FAT32. If both are right, ask whether the robot's code saves logs.
 - **The download still fails.** Turn the robot off, then move the stick to your laptop. The files are in its `logs` folder. Turn the robot off again before you put the stick back.
 - **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

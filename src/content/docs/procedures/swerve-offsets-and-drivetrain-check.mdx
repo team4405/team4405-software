@@ -22,9 +22,11 @@ status:
       state: not yet tested
     - name: Check the gyro
       state: not yet tested
+    - name: Put it in our code
+      state: not yet tested
 ---
 
-import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import SectionHeading from '../../../components/SectionHeading.astro';
 
 ## When to use this
@@ -63,7 +65,7 @@ On December 23, 2026, neither was ready. To see if REVLib is, check [WPILib's li
 - Three people, with one job each:
   - **Keyboard person:** enables the robot, and is ready to stop it.
   - **Gamepad person:** drives.
-  - **Robot person:** works on the modules, then watches the wheels from beside the main breaker.
+  - **Robot person:** works on the modules, then watches the wheels.
 
 **On Linux,** use the links on the [laptop page](/procedures/set-up-your-laptop/#what-you-need).
 
@@ -77,11 +79,12 @@ On December 23, 2026, neither was ready. To see if REVLib is, check [WPILib's li
 ## Safety
 
 - **Turn off the main breaker and unplug the battery before anyone touches a module.** [FIRST's safety manual](https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf) says to do both. A wheel or a gear can pinch a finger. Only the robot person turns the power back on.
+- **Know the main breaker.** To turn it off, press its red button. To turn it on, push its black lever in until it clicks.
 - **A wrong offset can make the robot spin or lurch.** The first time you enable it after a change, it must be on blocks, with no wheel touching anything.
 - **The wheels can swing the moment the robot is enabled,** before anyone moves a stick.
 - **Take the calibration tool off before you enable.** A moving wheel can throw it.
 - **Know how to stop.** Enter disables the robot. The spacebar is the emergency stop. On a Mac, both need the [Input Monitoring permission](/procedures/set-up-your-laptop/#install-the-driver-station).
-- **If the keys don't stop it on blocks,** the robot person presses the main breaker's red button.
+- **If the keys don't stop it on blocks,** the robot person presses the main breaker's red button, but only if they can reach it from behind the line on the floor. If they can't, nobody crosses the line, and the keyboard person keeps pressing the spacebar.
 - **If the keys don't stop it on the floor,** stay clear and keep pressing the spacebar. Don't chase the robot or reach for its breaker while it moves.
 - **If the robot slides off its blocks,** don't grab it. Press Enter.
 - **Get ready.** Wear safety glasses, tie back long hair, and take off anything that hangs.
@@ -122,7 +125,14 @@ After an emergency stop, find out what went wrong first. To enable the 2027 robo
 
 6. Write down which corners changed: front left, front right, back left or back right. Left and right are the robot's, as if you were sitting in it and facing its front.
 
-7. If a module has a new SPARK, do [New motor controller](/procedures/new-motor-controller/) for it first.
+7. Write "Do not enable: zero rotation not checked" on a note, and tape it beside the main breaker. It stays there until every wheel passes in [Check it on blocks](#check-it-on-blocks).
+
+8. If a module has a new SPARK, do [New motor controller](/procedures/new-motor-controller/) for it now. The robot is already on blocks, so don't lift it again. Stop before the robot is enabled:
+
+   - **2026 robot:** that page tells you where to stop for a swerve module.
+   - **2027 robot:** skip [Set the current limit in code](/procedures/new-motor-controller/#set-the-current-limit-in-code). In [Put it on the robot](/procedures/new-motor-controller/#put-it-on-the-robot), stop before you plug in the battery.
+
+9. Check that the main breaker is off and the battery is unplugged.
 
 </Steps>
 
@@ -131,7 +141,7 @@ After an emergency stop, find out what went wrong first. To enable the 2027 robo
 A SPARK can also save an offset of its own. The position our code reads already has that offset in it. If the SPARK's offset changes later, or goes away because someone puts in a new SPARK, our zero rotation is wrong. Keep the SPARK's at 0, so the only offset is the one in our code. [Restarting our code doesn't clear it](https://codedocs.revrobotics.com/java/com/revrobotics/spark/sparkbase), so look at it here.
 
 <Aside type="caution" title="Don't click Zero Encoder">
-	[REV's guide](https://docs.revrobotics.com/rev-hardware-client-2/guides/swerve-calibration) ends with that button. It saves an offset in the SPARK, and we don't want one there.
+	[REV's guide](https://docs.revrobotics.com/rev-hardware-client-2/guides/swerve-calibration) ends with that button, and also calls it **Set Zero Offset**. It saves an offset in the SPARK, and we don't want one there.
 </Aside>
 
 <Steps>
@@ -190,46 +200,48 @@ With 0 in the code, AdvantageScope shows the number to write down. With the old 
 
 1. In VS Code, open our robot project.
 
-2. Open `Constants.java`.
+2. Open the **Go** menu and click **Go to File**.
 
-3. Find the four zero rotations. In [AdvantageKit's 26.0.2 template](https://github.com/Mechanical-Advantage/AdvantageKit/blob/v26.0.2/docs/docs/getting-started/template-projects/spark-swerve-template.md), their names end in `ZeroRotation`, such as `frontLeftZeroRotation`.
+3. Type `Constants.java` and press Enter.
+
+4. Find the four zero rotations. In [AdvantageKit's 26.0.2 template](https://github.com/Mechanical-Advantage/AdvantageKit/blob/v26.0.2/docs/docs/getting-started/template-projects/spark-swerve-template.md), their names end in `ZeroRotation`, such as `frontLeftZeroRotation`.
 
    <Aside type="caution" title="Question for the owner">
    What are the four called in our code, and are they in radians? The rest of this page assumes our code works like that template.
    </Aside>
 
-4. For each changed module, set the number in the brackets to `0.0`. Leave the others alone.
+5. For each changed module, set the number in the brackets to `0.0`. Leave the others alone.
 
    ```java
    new Rotation2d(0.0)
    ```
 
-5. Save the file.
+6. Save the file.
 
-6. If the robot doesn't have one yet, tape a note beside its main breaker that says "Do not enable: zero rotation not checked".
+7. Check that the note beside the main breaker is still there. It says "Do not enable: zero rotation not checked".
 
-7. Check that everyone's hands are clear of the robot.
+8. Check that everyone's hands are clear of the robot.
 
-8. Plug in the battery.
+9. Plug in the battery.
 
-9. Turn on the main breaker.
+10. Turn on the main breaker.
 
-10. Connect your laptop to the robot.
+11. Connect your laptop to the robot.
 
     - **2027 robot:** plug the USB-C cable into the Systemcore's port marked **LINK**, and into your laptop. Keep the cable away from the wheels.
-    - **2026 robot:** use its Wi-Fi. Then set AdvantageScope's **Robot Address**, both as in [Get a log from a real robot](/lessons/find-a-problem-using-a-log/#get-a-log-from-a-real-robot).
+    - **2026 robot:** use its Wi-Fi. Do steps 2 to 5 of [After you drive](/lessons/find-a-problem-using-a-log/#after-you-drive), then step 7. They also set the robot's address in AdvantageScope.
 
-11. [Send the code to the robot](/procedures/set-up-a-systemcore/#send-it-to-the-systemcore). The steps are the same on the 2026 robot, in the VS Code from WPILib 2026.
+12. [Send the code to the robot](/procedures/set-up-a-systemcore/#send-it-to-the-systemcore). The steps are the same on the 2026 robot, in the VS Code from WPILib 2026.
 
     **You should see:** `BUILD SUCCESSFUL`.
 
     <Aside type="danger" title="Don't enable the robot now">
-    Its code has the wrong zero rotation. Leave the note on, even if you stop for the day. It comes off when every wheel passes in [Check it on blocks](#check-it-on-blocks).
+    Its code has the wrong zero rotation. Leave the note on, even if you stop for the day.
     </Aside>
 
-12. Turn off the main breaker.
+13. Turn off the main breaker.
 
-13. Unplug the battery.
+14. Unplug the battery.
 
 </Steps>
 
@@ -289,47 +301,55 @@ The robot stays disabled for this whole section, because the tool is on a wheel.
 
    **You should see:** the word "Disabled".
 
+   There is no 2026 Driver Station for a Mac. If you use a Mac with the 2026 robot, skip this step, and check that nobody else has a Driver Station open.
+
 6. Open AdvantageScope.
 
-7. Open the **File** menu and look at **Use Systemcore USB Address**. It needs a tick if you use the USB-C cable, and no tick if you use Wi-Fi. Click it if it's wrong.
+7. Open the **File** menu and look for ticks beside these two choices. If one is wrong, click it.
+
+   | Your robot | Use Systemcore USB Address | Use Systemcore Wi-Fi Address |
+   | --- | --- | --- |
+   | 2027 robot, by USB-C cable | Tick | No tick |
+   | 2026 robot, by Wi-Fi | No tick | No tick |
+
+   With a wrong tick, AdvantageScope looks for a different robot, even if you typed the right **Robot Address**.
 
 8. Open the **File** menu again and find **Connect to Robot**. Don't pick **Default** there, because it uses the last choice you made.
 
-   <Tabs syncKey="os">
-   <TabItem label="Windows">
-   Click **NetworkTables (AdvantageKit)**.
-   </TabItem>
-   <TabItem label="Mac">
-   Click **NetworkTables (AdvantageKit)**. If your Mac asks about your local network, click **Allow**.
-   </TabItem>
-   </Tabs>
+9. Click **NetworkTables (AdvantageKit)**. If a Mac asks about your local network, click **Allow**.
 
-9. In the list on the left, click the arrow beside `Drive`.
+10. Click the **Line Graph** tab. If there isn't one, click **+** at the top and pick **Line Graph**.
 
-10. Click the arrow beside your module:
+11. In the list on the left, click the arrow beside `Drive`.
+
+12. Click the arrow beside your module:
 
     - `Module0` is front left.
     - `Module1` is front right.
     - `Module2` is back left.
     - `Module3` is back right.
 
-11. Click the arrow beside `TurnPosition`.
+13. Drag `TurnConnected` to **Discrete Fields**, below the graph.
 
-12. Drag `value` to **Left Axis**, below the graph.
+    **You should see:** `true`. If it's `false`, our code can't hear from the SPARK or its encoder, so don't trust the position. Turn off the main breaker, unplug the battery and check the module's cables.
+
+14. Click the arrow beside `TurnPosition`.
+
+15. Drag `value` to **Left Axis**, below the graph.
 
     **You should see:** a number under **Left Axis**, between -3.142 and 3.142. It's in radians, another way to measure angles. Half a turn is about 3.14.
 
-13. Write down the corner and the number. If it has a minus sign, write that too.
+16. Write down the corner and the number. If it has a minus sign, write that too.
 
-14. Turn off the main breaker.
+17. Turn off the main breaker.
 
-15. Unplug the battery.
+18. Unplug the battery.
 
-16. Take off the tape.
+19. Take off the tape.
 
-17. Lift the tool off the wheel.
+20. Lift the tool off the wheel.
 
-18. If another module changed, do [Line up the wheel](#line-up-the-wheel) and this section again for it.
+21. If another module changed, do [Line up the wheel](#line-up-the-wheel) and this section again for it.
 
 </Steps>
 
@@ -386,7 +406,11 @@ The tool doesn't hold every wheel straight ahead. Each corner's module is mounte
 
     **You should see:** `BUILD SUCCESSFUL`.
 
-12. In AdvantageScope, read `TurnPosition` again for each changed module.
+12. In AdvantageScope, check `TurnConnected` again for each changed module. If the graph has stopped moving, connect to the robot again first.
+
+    **You should see:** `true`.
+
+13. Read `TurnPosition` again for each changed module.
 
     **You should see:** a number close to 0, between -0.2 and 0.2. If it isn't, don't enable the robot. Turn off the main breaker, unplug the battery, then find your number here:
 
@@ -397,9 +421,9 @@ The tool doesn't hold every wheel straight ahead. Each corner's module is mounte
 
     Fix the number in the code or turn the wheel, then go back to the step where you save the file.
 
-13. Turn off the main breaker.
+14. Turn off the main breaker.
 
-14. Unplug the battery.
+15. Unplug the battery.
 
 </Steps>
 
@@ -426,71 +450,88 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
 4. Check that nothing touches a wheel, cables included.
 
-5. Plug the gamepad into the laptop with the Driver Station.
+5. Tape a line on the floor around the robot, farther out than anything on it can reach. Everyone stays behind it while the robot is enabled.
 
-6. Check that everyone's hands are clear of the robot.
+   <Aside type="caution" title="Question for the owner">
+   How far back should the line be? [FIRST's safety manual](https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=14) says to stay in a marked-off area or behind a shield while a robot runs, but gives no distance. Can our main breaker be reached from behind the line?
+   </Aside>
 
-7. Plug in the battery.
+6. Put on safety glasses. Check that everyone near the robot has them on too.
 
-8. Robot person: turn on the main breaker. Stay beside it, back from the wheels.
+7. Plug the gamepad into the laptop with the Driver Station.
 
-9. Connect the laptop to the robot again.
+8. Check that everyone's hands are clear of the robot.
 
-10. In the Driver Station, set the team station to **Blue 1**. On a red one, AdvantageKit's 2026 template turns "forward" around.
+9. Plug in the battery.
+
+10. Robot person: turn on the main breaker, then step back behind the line.
+
+11. Connect the laptop to the robot again.
+
+12. Check the gamepad in the Driver Station.
+
+    - **2027 robot:** its dot in the middle column is green.
+    - **2026 robot:** click the tab with the USB symbol. Your gamepad is in slot 0. Press one of its buttons, and its name turns green.
+
+13. Check that nothing is pushing on the gamepad's sticks or buttons.
+
+14. In the Driver Station, set the team station to **Blue 1**. On a red one, AdvantageKit's 2026 template turns "forward" around. The team station is on the main screen in the 2027 app, and on the **Operation** tab in the 2026 one.
 
     <Aside type="caution" title="Question for the owner">
     Is it still Blue 1 in our 2027 code? WPILib 2027 [turned the field's directions around](https://docs.wpilib.org/en/latest/docs/software/basic-programming/coordinate-system.html#field-coordinate-systems), so blue may be the side that needs a flip now.
     </Aside>
 
-11. Pick the mode where a person drives. It's **Tele** in the 2027 app and **Teleoperated** in the 2026 one.
+15. Pick the mode where a person drives. It's **Tele** in the 2027 app and **Teleoperated** in the 2026 one.
 
-12. Gamepad person: press the button that resets the heading, which is the way our code thinks the robot faces. After that, forward on the stick means the way the robot's front points now.
+16. Gamepad person: press the button that resets the heading, which is the way our code thinks the robot faces. After that, forward on the stick means the way the robot's front points now.
 
     <Aside type="caution" title="Question for the owner">
     Which button resets the heading in our code? In AdvantageKit's template it is B. Do we have a slow mode for this check?
     </Aside>
 
-13. Keyboard person: put a finger over Enter.
+17. In AdvantageScope, connect as you did in [Read its position](#read-its-position), and check that `TurnConnected` is `true` for all four modules. If one isn't, don't enable. Turn off the main breaker, unplug the battery and check that module's cables.
 
-14. Say "enabling", so everyone knows.
+18. Keyboard person: put a finger over Enter.
+
+19. Say "enabling", so everyone knows.
 
     <Aside type="danger" title="The wheels can move now">
     From the next step on, keep hands, hair and sleeves away from the robot. If anything looks or sounds wrong, press Enter first and talk about it after.
     </Aside>
 
-15. Click **Enable**.
+20. Click **Enable**.
 
     **You should see:** the wheels may swing, then stop. All four are in line with the robot's sides.
 
-16. Gamepad person: push the left stick forward about a third of the way, and hold it.
+21. Gamepad person: push the left stick forward about a third of the way, and hold it.
 
     **You should see:** all four wheels point straight ahead. The bottom of every wheel moves toward the back of the robot, all at the same speed.
 
-17. Let go of the stick.
+22. Let go of the stick.
 
     **You should see:** the wheels stop.
 
-18. Push the right stick to the left about a third of the way, and hold it.
+23. Push the right stick to the left about a third of the way, and hold it.
 
     **You should see:** the wheels make a diamond, if you picture it from above. The front two point like `/ \` and the back two like `\ /`. The bottoms of the front wheels move toward the robot's right, and the bottoms of the back wheels toward its left.
 
-19. Let go of the stick.
+24. Let go of the stick.
 
-20. Keyboard person: press Enter.
+25. Keyboard person: press Enter.
 
     **You should see:** the word "Disabled".
 
-21. Turn off the main breaker.
+26. Turn off the main breaker.
 
-22. Unplug the battery.
+27. Unplug the battery.
 
-23. If anything was wrong, leave the robot on the blocks with its note on, and find what you saw here:
+28. If anything was wrong, leave the robot on the blocks with its note on, and find what you saw here:
 
     - **A wheel shook or never settled, or all four were wrong the same way:** it probably isn't an offset. Go to [If it doesn't work](#if-it-doesnt-work).
     - **One wheel pointed the wrong way or spun backward:** do this page again for that module, from [Set the old zero rotation to 0](#set-the-old-zero-rotation-to-0).
     - **It's still wrong after that:** stop, and tell the software mentor.
 
-24. If every wheel passed, take the "Do not enable" note off the robot.
+29. If every wheel passed, take the "Do not enable" note off the robot.
 
 </Steps>
 
@@ -516,55 +557,61 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
 6. Put a long strip of tape on the floor beside the robot, in line with its side.
 
-7. Move everyone else behind the gamepad person.
+7. Tape a line on the floor between the clear space and the people. Everyone stays behind it while the robot is enabled, all three of you too.
 
-8. Plug in the battery.
+8. Check that everyone has safety glasses on.
 
-9. Robot person: turn on the main breaker.
+9. Plug in the battery.
 
-10. Step back with the others.
+10. Robot person: turn on the main breaker.
 
-11. Connect the laptop to the robot without a cable.
+11. Step back behind the line with the others.
+
+12. Connect the laptop to the robot without a cable.
 
     <Aside type="caution" title="Question for the owner">
-    How do we connect to the 2027 robot without a cable? The 2026 robot's Wi-Fi steps are in [Get a log from a real robot](/lessons/find-a-problem-using-a-log/#get-a-log-from-a-real-robot).
+    How do we connect to the 2027 robot without a cable? The 2026 robot's Wi-Fi steps are in [After you drive](/lessons/find-a-problem-using-a-log/#after-you-drive).
     </Aside>
 
-12. In the Driver Station, check the mode and the team station, as you did on blocks.
+13. In the Driver Station, check the gamepad, the mode and the team station, as you did on blocks.
 
-13. Gamepad person: press the button that resets the heading.
+14. Gamepad person: press the button that resets the heading.
 
-14. Tell everyone the robot is about to move.
+15. Tell everyone the robot is about to move.
 
-15. Check that nobody is in the space.
+16. Check that nobody is in the space.
 
-16. Keyboard person: put a finger over Enter.
+17. Keyboard person: put a finger over Enter.
 
     <Aside type="danger" title="The robot can move now">
     If anything looks or sounds wrong, press Enter first.
     </Aside>
 
-17. Click **Enable**.
+18. Click **Enable**.
 
-18. Gamepad person: push the left stick forward about a third of the way for one second, then let go.
+19. Gamepad person: push the left stick forward about a third of the way for one second, then let go.
 
     **You should see:** the robot moves straight ahead, in line with the tape. Its front keeps pointing the same way.
 
-19. Pull the stick back the same way.
+20. Pull the stick back the same way.
 
     **You should see:** the robot comes straight back.
 
-20. Push the stick a little to the left, then let go.
+21. Push the stick a little to the left, then let go.
 
     **You should see:** the robot slides left without turning.
 
-21. Keyboard person: press Enter.
+22. Keyboard person: press Enter.
 
     **You should see:** the word "Disabled".
 
-22. If the robot didn't drive straight, stop here. Once it isn't moving and is disabled, turn off the main breaker. Then go to [If it doesn't work](#if-it-doesnt-work). Any new zero rotation starts on blocks again.
+23. If the robot didn't drive straight, stop here. Once it isn't moving and is disabled, turn off the main breaker and unplug the battery. Then go to [If it doesn't work](#if-it-doesnt-work). Before you change a zero rotation, put the robot back on blocks and put the note back on.
 
-23. If you can't do the gyro section yet, do only its last six steps. They turn the robot off and put your new number in our code.
+24. If you can't do the gyro section yet:
+
+    1. Turn off the main breaker.
+    2. Unplug the battery.
+    3. Go to [Put it in our code](#put-it-in-our-code).
 
 </Steps>
 
@@ -578,7 +625,7 @@ The gyro is the sensor that knows which way the robot faces. In our code, turnin
 
 1. Check that the robot is disabled, on the floor, with the same space clear around it.
 
-2. In AdvantageScope, connect as you did in [Read its position](#read-its-position). There is no USB cable now, so **Use Systemcore USB Address** has no tick.
+2. In AdvantageScope, connect as you did in [Read its position](#read-its-position). There is no USB cable now. On the 2026 robot, neither Systemcore address has a tick.
 
 3. In the list on the left, click the arrow beside `Drive`.
 
@@ -592,7 +639,7 @@ The gyro is the sensor that knows which way the robot faces. In our code, turnin
 
 8. Tell everyone the robot is about to turn.
 
-9. Check that nobody is near it.
+9. Check that everyone is behind the line.
 
 10. Keyboard person: put a finger over Enter.
 
@@ -604,11 +651,11 @@ The gyro is the sensor that knows which way the robot faces. In our code, turnin
 
 12. Gamepad person: push the right stick a little to the left, and hold it. The robot person watches the graph. The keyboard person watches the robot.
 
-    **You should see:** the line goes up as the robot turns left. A quarter turn is about 1.57.
+    **You should see:** the line goes up as the robot turns left. A quarter turn adds about 1.57 to the number you started with.
 
-    - **The line suddenly drops from about 3.14 to -3.14, then goes up again:** that's fine. Both numbers mean half a turn, so the count starts again from the other end.
+    - **The line suddenly drops by about 6.28, then goes up again:** that's fine. It's one full turn. Some gyro code starts the count again there, and some keeps going.
     - **The line goes down as the robot turns:** the gyro reads backward. Don't drive the robot. Tell the software mentor.
-    - **The line stays flat:** our code isn't getting the gyro's number. Tell the software mentor.
+    - **The line stays flat:** our code isn't getting the gyro's number. Check that the graph is moving and that you dragged the right `value`. If they're fine, tell the software mentor.
 
 13. After about a quarter turn, let go of the stick.
 
@@ -620,13 +667,27 @@ The gyro is the sensor that knows which way the robot faces. In our code, turnin
 
 16. Unplug the battery.
 
-17. If the wheels passed on blocks and on the floor, make a branch. [Add a new file](/lessons/work-together-in-git/#add-a-new-file) shows how to do this and the next two steps.
+</Steps>
 
-18. Commit `Constants.java` to the branch.
+<SectionHeading name="Put it in our code" />
 
-19. Publish the branch.
+**2027 robot:** this waits for [REVLib and AdvantageKit's template](#what-you-can-do-now). Do it only if the wheels passed on blocks and on the floor.
 
-20. [Open a pull request](/lessons/work-together-in-git/#open-a-pull-request) in our private robot code.
+<Steps>
+
+1. Join your usual Wi-Fi again if you used the robot's. The robot's network may have no internet.
+
+2. If you changed AdvantageScope's **Robot Address** for the 2026 robot, set it back to `robot.local`.
+
+3. In VS Code, make a branch called `swerve-offsets`. [Add a new file](/lessons/work-together-in-git/#add-a-new-file) shows how to do this and the next two steps. Skip its steps about the new file.
+
+4. Commit `Constants.java` to the branch. If you also changed a motor's current limit, its file goes in too. Check that no other file is in the list.
+
+5. Publish the branch.
+
+6. Open our robot repository on GitHub. It's private, so the new number stays private too.
+
+7. [Open a pull request](/lessons/work-together-in-git/#open-a-pull-request) for your branch. Ask for a review. You're done when it's merged.
 
 </Steps>
 
@@ -634,7 +695,7 @@ The gyro is the sensor that knows which way the robot faces. In our code, turnin
 
 - The **Duty Cycle Offset** is 0 in the SPARK for each changed module.
 - On blocks, all four wheels point ahead and spin the same way, then make the diamond when the robot turns.
-- On the floor, the robot drives straight. The gyro's number goes up when it turns left.
+- On the floor, the robot drives straight. The gyro's number goes up when it turns left. If the gyro section can't be done yet, write down that this check is still open.
 - The pull request with the new zero rotation is merged.
 
 ## If it doesn't work
@@ -644,5 +705,5 @@ The gyro is the sensor that knows which way the robot faces. In our code, turnin
 - **All four wheels are wrong the same way.** The offsets are probably fine. Check the team station, then reset the heading again.
 - **One wheel shakes, or keeps turning and never settles.** Press Enter. That isn't an offset problem. Ask the software mentor to check the encoder's direction in our code.
 - **A wheel was right, then went wrong after someone changed its SPARK.** Do [Check the SPARK's own offset](#check-the-spark-s-own-offset) for it.
-- **The robot pulls to one side or slowly turns on the floor.** One wheel may be a few degrees off. Look for a worn wheel. Then do this page again for the changed modules, from [Set the old zero rotation to 0](#set-the-old-zero-rotation-to-0), and check that the tool sits flat.
+- **The robot pulls to one side or slowly turns on the floor.** One wheel may be a few degrees off. Look for a worn wheel. Then do this page again for the changed modules, from [Get the robot ready](#get-the-robot-ready). The robot goes back on blocks, with its note on. Skip the step about a new SPARK, and check that the tool sits flat.
 - **Still stuck?** Ask the software mentor. Say which corner and which section you are on, and what you see.

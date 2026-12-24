@@ -21,7 +21,7 @@ status:
       state: not yet tested
 ---
 
-import { Aside, Code, Steps } from '@astrojs/starlight/components';
+import { Aside, Code, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import snippets from '../../../assets/make-a-new-subsystem/subsystem.code-snippets?raw';
 
@@ -29,7 +29,7 @@ import snippets from '../../../assets/make-a-new-subsystem/subsystem.code-snippe
 
 Do this lesson once, after [Lesson 2](/lessons/set-up-base-robot-code/). It uses the same project.
 
-The snippets here are for 2026 robot code. They won't build in WPILib 2027, which [renamed its packages](https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html). Come back to this page when you add a mechanism to 2026 code.
+The snippets here are for 2026 robot code. They won't build in WPILib 2027. Come back to this page when you add a mechanism to 2026 code.
 
 A subsystem is one part of the robot and the code that controls it, such as the drive. In this lesson, you make one for a conveyor with one motor.
 
@@ -56,7 +56,7 @@ You do this once for each project.
 
 <Steps>
 
-1. [Open the project](/lessons/set-up-base-robot-code/#open-the-project).
+1. [Open the project](/lessons/set-up-base-robot-code/#open-the-project), then come back here.
 
 2. Open the **View** menu and click **Command Palette**.
 
@@ -108,16 +108,16 @@ You do this once for each project.
 First, the name. Follow these rules for any subsystem:
 
 - Start each word with a capital letter, with no spaces: `Conveyor` or `ConveyorBelt`.
-- Use only letters, and don't end the name in `IO`.
+- Use only letters, and don't end the name in `IO`, `IOSim` or `IOSpark`.
 - Name the folder the same, but all lowercase: `conveyor` or `conveyorbelt`.
 
 Use `Conveyor` for this lesson.
 
 <Steps>
 
-1. In the list of files on the left, find the line that has both `src` and `main`. If it isn't open, click it.
+1. In the list of files on the left, find `src` and `main`. They may be on one line or two. If they aren't open, click them.
 
-2. Under it, find the line that has `java`, `frc` and `robot`.
+2. Under them, find `java`, `frc` and `robot`. These may be on one line too.
 
 3. Right-click the word `robot` and click **New File**.
 
@@ -191,7 +191,7 @@ Use `Conveyor` for this lesson.
 
 8. Find `CAN_ID`. A CAN ID is a device's number on the robot's network. Leave this one at 0. It is only a stand-in for a missing ID. A motor shouldn't run with ID 0, but don't count on that. Not deploying is what keeps you safe.
 
-9. Find `CURRENT_LIMIT_AMPS`. It is 20, [our usual limit](/procedures/new-motor-controller/#set-the-current-limit-in-code) for a light load, or for a NEO 550, which is a small motor. A current limit keeps the motor from burning out.
+9. Find `CURRENT_LIMIT_AMPS`. It is 20, [our usual limit](/procedures/new-motor-controller/#set-the-current-limit-in-code) for a light load, or for a NEO 550, which is a small motor. A current limit helps keep the motor from overheating, but a motor that is stuck can still be ruined.
 
 </Steps>
 
@@ -299,7 +299,7 @@ The conveyor exists, but nothing makes one yet. `RobotContainer.java` is where t
     controller.y().whileTrue(conveyor.runVolts(6.0));
     ```
 
-    The template already uses A, B and X, so this uses Y. 6 volts is about half power.
+    The template already uses A, B and X, so this uses Y. A motor runs on up to 12 volts, so 6 is half.
 
 15. Open the **File** menu and click **Save**.
 
@@ -311,9 +311,18 @@ The conveyor exists, but nothing makes one yet. `RobotContainer.java` is where t
 
 <Steps>
 
-1. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation). Tick **Sim GUI** again.
+1. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation), with **Sim GUI** ticked again. Then come back here.
 
-2. Open AdvantageScope, [as in Lesson 2](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope).
+2. Open AdvantageScope:
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+   Click **Start**, type `AdvantageScope`, and click **AdvantageScope (WPILib) 2027**.
+   </TabItem>
+   <TabItem label="Mac">
+   In **Applications**, double-click **AdvantageScope**.
+   </TabItem>
+   </Tabs>
 
 3. Open the **File** menu, then **Connect to Simulator**, and click **NetworkTables (AdvantageKit)**.
 
@@ -329,7 +338,7 @@ The conveyor exists, but nothing makes one yet. `RobotContainer.java` is where t
 
 8. Put the simulation window and AdvantageScope side by side.
 
-9. In the simulation window, check that your keyboard or controller is on **Joystick[0]**. If it isn't, [connect it as in Lesson 2](/lessons/set-up-base-robot-code/#drive-the-robot).
+9. In the simulation window, check that your keyboard or controller is on **Joystick[0]**. If it isn't, drag **Keyboard 0** or your controller's name there from **System Joysticks**.
 
 10. In the **Robot State** box, click **Teleoperated**.
 
@@ -341,7 +350,7 @@ The conveyor exists, but nothing makes one yet. `RobotContainer.java` is where t
 
 13. Let go.
 
-    **You should see:** the volts drop to 0 at once. The speed takes a second or two to fall to 0, because the motor coasts.
+    **You should see:** the volts drop to 0 at once. The speed takes about two seconds to fall close to 0, because a motor can't stop at once.
 
 14. In **Robot State**, click **Disabled**.
 

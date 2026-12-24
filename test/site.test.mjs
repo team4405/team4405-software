@@ -230,9 +230,9 @@ test('the Systemcore page fixes a blocked deploy on a Mac by allowing every copy
 	assert.ok(fixes.some((fix) => /deploy/i.test(fix) && /local network/i.test(fix) && /\b(every|all|both|each)\b.*Visual Studio Code/i.test(fix)));
 });
 
-const lessons = ['work-together-in-git', 'set-up-base-robot-code', 'make-a-new-subsystem', 'find-a-problem-using-a-log'];
+const lessons = ['work-together-in-git', 'set-up-base-robot-code', 'make-a-new-subsystem', 'find-a-problem-using-a-log', 'build-a-driver-dashboard', 'connect-the-dashboard-to-our-code'];
 
-test('the four lessons are in the menu in order, after the procedures and before Learn Java', async () => {
+test('the six lessons are in the menu in order, after the procedures and before Learn Java', async () => {
 	await assertMenuOrder('learn-java/index.html', ['/procedures/new-motor-controller/', ...lessons.map((name) => `/lessons/${name}/`), '/learn-java/']);
 });
 
@@ -348,6 +348,42 @@ test('the log lesson folds away the cause of the broken run', async () => {
 	assert.match(text(page('main details')), cause);
 	page('main details').remove();
 	assert.doesNotMatch(text(page('main')), cause);
+});
+
+const dashboardLesson = 'lessons/build-a-driver-dashboard/index.html';
+
+test('the dashboard lesson says how to change the address back for a real robot, before it goes on', async () => {
+	const main = text((await readPage(dashboardLesson))('main'));
+	const steps = [main.indexOf('pick localhost (127.0.0.1)'), main.indexOf('Change IP Address Mode back to Driver Station'), main.indexOf('Click Add Widget')];
+	assertInOrder(steps, `missing a step: ${steps}`);
+});
+
+const dashboardCodeLesson = 'lessons/connect-the-dashboard-to-our-code/index.html';
+
+test('the dashboard code lesson says never to deploy, and to keep our layout private, before its first step', async () => {
+	const firstStep = /Go to File/;
+	await assertWarnsBefore(dashboardCodeLesson, [/\bnever\b/i, /\bdeploy\b/i], firstStep);
+	await assertWarnsBefore(dashboardCodeLesson, [/\blayout\b/i, /\bprivate\b/i], firstStep);
+});
+
+test('the dashboard code lesson switches only to tabs that the dashboard lesson has', async () => {
+	const code = (await readPage(dashboardCodeLesson))('main pre').text();
+	const names = [...code.matchAll(/selectTab\("([^"]+)"\)/g)].map((match) => match[1]);
+	assert.deepEqual(names, ['Autonomous', 'Teleoperated']);
+	const lesson = text((await readPage(dashboardLesson))('main'));
+	for (const name of names) assert.ok(lesson.includes(`click the ${name} tab`), name);
+});
+
+test('the dashboard code lesson puts the pretend motor back after it unplugs it', async () => {
+	const steps = text((await readPage(dashboardCodeLesson))('main'));
+	assertInOrder([steps.indexOf('inputs.connected = false;'), steps.indexOf('change false back to true')], 'never unplugged, or never put back');
+});
+
+test('the dashboard code lesson keeps the robot disabled in the section that uses a real one', async () => {
+	const page = await readPage(dashboardCodeLesson);
+	const section = text(page('#use-it-with-the-2026-robot').parent().nextUntil('.sl-heading-wrapper'));
+	assert.match(section, /Keep the robot disabled/);
+	assert.match(section, /Don't deploy/);
 });
 
 const benchExercises = ['read-the-onboard-gyro', 'run-a-motor-from-our-code', 'hold-a-set-speed'];

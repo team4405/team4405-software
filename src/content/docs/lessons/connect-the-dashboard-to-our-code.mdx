@@ -1,0 +1,603 @@
+---
+title: "Lesson 6: Connect the dashboard to our code"
+description: Add code that warns the drivers about an unplugged motor, runs a mechanism from the dashboard, switches tabs and stores the layout.
+learn: how to make robot code send warnings, buttons and the layout itself to the drivers' dashboard
+status:
+  owner: Software mentor
+  sections:
+    - name: Notice an unplugged motor
+      state: not yet tested
+    - name: Test the warning
+      state: not yet tested
+    - name: Add a button for testing
+      state: not yet tested
+    - name: Switch tabs automatically
+      state: not yet tested
+    - name: Keep the layout with the code
+      state: not yet tested
+    - name: Use it with the 2026 robot
+      state: not yet tested
+---
+
+import { Image } from 'astro:assets';
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import alert from '../../../assets/connect-the-dashboard-to-our-code/alert.png';
+
+## When to use this
+
+Do this lesson once, after [Lesson 3](/lessons/make-a-new-subsystem/) and [Lesson 5](/lessons/build-a-driver-dashboard/). It uses the same project, the conveyor from Lesson 3 and the tabs from Lesson 5.
+
+In Lesson 5, you showed what the code already shares. Here, you change the code so that it shares more. Our 2026 robot code does all of these things, but the code in this lesson is new and is only for the conveyor.
+
+The code here is for WPILib 2026. It won't build in WPILib 2027, where many of the names are different.
+
+## What you need
+
+- The project from Lesson 3, with a conveyor that works in simulation
+- The dashboard from Lesson 5
+- [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026), which includes Elastic 2026.1.1
+
+Only for the last section:
+
+- The software mentor
+- The 2026 robot, already running our real robot code
+- The drivers' laptop, a Lenovo ThinkPad, with the [2026 Driver Station](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/frc-game-tools.html)
+
+**On Linux,** the code is the same. Use [Elastic's own guide](https://frc-elastic.gitbook.io/docs) for the app.
+
+## Safety
+
+- **Never click Deploy Robot Code in this lesson.** This project's settings don't match any of our robots. Only the last section uses a real robot, and it doesn't change the robot's code.
+- **A button on a dashboard can move a real robot.** On a robot, press one only when everyone is clear, and the driver knows you are about to.
+- **Keep our real layout private.** It shows how we play. Leave it in our private robot code, and don't put it in this project or post it.
+
+## Steps
+
+<SectionHeading name="Notice an unplugged motor" />
+
+Wires come loose. If the code notices, the drivers can see it when they check the robot before a match, while there may still be time to fix it.
+
+First, add the new value to the list of what a conveyor reports:
+
+<Steps>
+
+1. [Open the project](/lessons/set-up-base-robot-code/#open-the-project), then come back here.
+
+2. Open the **Go** menu and click **Go to File**.
+
+3. Type `ConveyorIO.java` and press Enter.
+
+4. Find `public double appliedVolts = 0.0;`.
+
+5. Add this line above it:
+
+   ```java
+   public boolean connected = false;
+   ```
+
+   A boolean is a value that is either true or false.
+
+6. Open the **File** menu and click **Save**.
+
+</Steps>
+
+Next, the simulation version. A pretend motor is always connected.
+
+<Steps>
+
+1. Use **Go to File** to open `ConveyorIOSim.java`.
+
+2. Find `inputs.appliedVolts = appliedVolts;`.
+
+3. Add this line above it:
+
+   ```java
+   inputs.connected = true;
+   ```
+
+4. Save the file.
+
+</Steps>
+
+Then the real motor. The simulation doesn't use this file, but the code has to be ready for a robot.
+
+<Steps>
+
+1. Open `ConveyorIOSpark.java`.
+
+2. Near the top, find the line that starts with `import static`. Change it to this, so you can use everything in the template's `SparkUtil.java`:
+
+   ```java
+   import static frc.robot.util.SparkUtil.*;
+   ```
+
+3. Find `import edu.wpi.first.math.util.Units;`.
+
+4. Add this line above it:
+
+   ```java
+   import edu.wpi.first.math.filter.Debouncer;
+   ```
+
+5. Add this line below it:
+
+   ```java
+   import java.util.function.DoubleSupplier;
+   ```
+
+6. Find `private final RelativeEncoder encoder = motor.getEncoder();`.
+
+7. Add this line below it:
+
+   ```java
+   private final Debouncer connectedDebounce = new Debouncer(0.5, Debouncer.DebounceType.kFalling);
+   ```
+
+   A debouncer ignores quick changes. This one waits until the motor has been gone for half a second, so one missed message doesn't set off the warning.
+
+8. Find `updateInputs`. Replace the three lines inside it that start with `inputs.` with these:
+
+   ```java
+   sparkStickyFault = false;
+   ifOk(
+       motor,
+       new DoubleSupplier[] {motor::getAppliedOutput, motor::getBusVoltage},
+       (values) -> inputs.appliedVolts = values[0] * values[1]);
+   ifOk(
+       motor,
+       encoder::getVelocity,
+       (value) -> inputs.velocityRadPerSec = Units.rotationsPerMinuteToRadiansPerSecond(value));
+   ifOk(motor, motor::getOutputCurrent, (value) -> inputs.currentAmps = value);
+   inputs.connected = connectedDebounce.calculate(!sparkStickyFault);
+   ```
+
+   `ifOk` asks the motor controller for a number, and uses it only if there was no error. If there was one, it sets `sparkStickyFault` to true. The template checks its swerve motors the same way, in `ModuleIOSpark.java`.
+
+9. Save the file.
+
+</Steps>
+
+Last, the warning itself. It goes in the subsystem, so it works with the real motor and the pretend one.
+
+<Steps>
+
+1. Open `Conveyor.java`.
+
+2. Near the top, find the first line that starts with `import`.
+
+3. Add these lines above it:
+
+   ```java
+   import edu.wpi.first.wpilibj.Alert;
+   import edu.wpi.first.wpilibj.Alert.AlertType;
+   ```
+
+4. Find the line that starts with `private final ConveyorIOInputsAutoLogged inputs`.
+
+5. Add these lines below it:
+
+   ```java
+   private final Alert disconnectedAlert =
+       new Alert("Conveyor motor is disconnected", AlertType.kError);
+   ```
+
+6. Find `Logger.processInputs("Conveyor", inputs);`.
+
+7. Add this line below it:
+
+   ```java
+   disconnectedAlert.set(!inputs.connected);
+   ```
+
+   The `!` means "not". The warning shows when the motor is not connected.
+
+8. Save the file.
+
+9. Open the **View** menu and click **Command Palette**.
+
+10. Type `WPILib: Build Robot Code` and press Enter.
+
+    **You should see:** `BUILD SUCCESSFUL` in the panel at the bottom.
+
+</Steps>
+
+<SectionHeading name="Test the warning" />
+
+A warning you have never seen work isn't worth much. You can't unplug a pretend motor, so change the code to say it is unplugged.
+
+<Steps>
+
+1. In `ConveyorIOSim.java`, change `inputs.connected = true;` to this:
+
+   ```java
+   inputs.connected = false;
+   ```
+
+2. Save the file.
+
+3. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation), with **Sim GUI** ticked again. Then come back here.
+
+4. Open Elastic, [the way you did in Lesson 5](/lessons/build-a-driver-dashboard/#connect-elastic-to-the-simulation).
+
+   **You should see:** `Connected (127.0.0.1)` in green at the bottom left.
+
+5. Open the **Edit** menu and click **Unlock Layout**.
+
+6. Click the **Teleoperated** tab.
+
+7. Click **Add Widget**.
+
+8. Clear the **Search** box and type `Alerts`.
+
+9. Click `SmartDashboard` to open it, unless it is open already.
+
+10. Drag `Alerts` onto an empty part of the grid.
+
+11. Click **Close**.
+
+    **You should see:** a large widget that says "Conveyor motor is disconnected", with a red X.
+
+    <Image src={alert} alt="The Teleoperated tab, with a large Alerts widget under Time left and Battery. It has a red X and says: Conveyor motor is disconnected." />
+
+12. Close the simulation window. Leave Elastic open.
+
+13. In `ConveyorIOSim.java`, change `false` back to `true`.
+
+14. Save the file.
+
+15. Start the simulation again.
+
+    **You should see:** Elastic connects by itself, and the **Alerts** widget is empty. An empty one means nothing is wrong.
+
+16. In Elastic, open the **File** menu and click **Save**.
+
+</Steps>
+
+<Aside type="caution" title="Question for the owner">
+	We haven't done the steps on this page in VS Code, the desktop app or the simulation window. On a Mac, we built this code and ran it from the command line, and did the Elastic steps in the web version of the same Elastic. The picture comes from that. Do the steps before [Use it with the 2026 robot](#use-it-with-the-2026-robot) work as written in the apps, on Windows and on a Mac? Does the warning show up when you unplug a real SPARK MAX?
+</Aside>
+
+<SectionHeading name="Add a button for testing" />
+
+In the pit, you often want to run one mechanism to see if it works. A button on the dashboard does that without using up one on the driver's controller.
+
+First, the code:
+
+<Steps>
+
+1. Close the simulation window.
+
+2. In VS Code, open `RobotContainer.java`.
+
+3. Near the top, find `import edu.wpi.first.wpilibj.XboxController;`.
+
+4. Add this line below it:
+
+   ```java
+   import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+   ```
+
+5. Find `// Configure the button bindings`.
+
+6. Add these lines above it:
+
+   ```java
+   // Run the conveyor for 3 seconds from the dashboard
+   SmartDashboard.putData("Run Conveyor", conveyor.runVolts(6.0).withTimeout(3.0));
+   ```
+
+   On a controller, the conveyor stops when you let go. You can't hold down a dashboard button, so `withTimeout` stops it after three seconds.
+
+7. Save the file.
+
+8. Start the simulation again.
+
+</Steps>
+
+Then the tab. It is only for testing, so keep it away from what the driver sees.
+
+<Steps>
+
+1. In Elastic, click **+** at the top right.
+
+   **You should see:** a new tab named "Tab 3".
+
+2. Right-click **Tab 3** and click **Rename**.
+
+3. Type `Conveyor` over the old name and click **Save**.
+
+4. Click the **Conveyor** tab.
+
+5. Click **Add Widget**.
+
+6. Clear the **Search** box and type `Run Conveyor`.
+
+7. Click `SmartDashboard` to open it, unless it is open already.
+
+8. Drag `Run Conveyor` onto the grid.
+
+9. Clear the **Search** box and type `Conveyor/AppliedVolts`.
+
+10. Click `AdvantageKit`, then `Conveyor`, to open them. Skip any that are already open.
+
+11. Drag `AppliedVolts` onto the grid.
+
+12. Click **Close**.
+
+13. Right-click the bar that says **AppliedVolts** and click **Edit Properties**.
+
+14. Under **Widget Type**, pick **Graph**.
+
+15. Click **Close**.
+
+16. Drag the edges of both widgets to make them bigger.
+
+</Steps>
+
+Now try it:
+
+<Steps>
+
+1. In the simulation window, check that **Robot State** is on **Disabled**.
+
+2. In Elastic, click the **Run Conveyor** button.
+
+   **You should see:** the volts stay at 0. A disabled robot doesn't run commands like this one.
+
+3. In **Robot State**, click **Teleoperated**.
+
+4. In Elastic, click the **Run Conveyor** button once.
+
+   **You should see:** the volts go up to 6, stay there for three seconds, then drop to 0 by themselves.
+
+5. In **Robot State**, click **Disabled**.
+
+6. In Elastic, open the **File** menu and click **Save**.
+
+</Steps>
+
+<SectionHeading name="Switch tabs automatically" />
+
+Nobody has a free hand to click a tab when autonomous ends. The robot knows which mode it is in, so it can switch the tab.
+
+This needs one file from the people who make Elastic. Its [license](https://github.com/Gold872/elastic_dashboard/blob/v2026.1.1/LICENSE) lets you use it for free. Keep the notes at the top of the file.
+
+<Steps>
+
+1. Close the simulation window.
+
+2. Open [Elastic.java for version 2026.1.1](https://github.com/Gold872/elastic_dashboard/blob/v2026.1.1/elasticlib/Elastic.java) on GitHub.
+
+3. At the top right of the code, click the **Copy raw file** button. Its icon is two squares.
+
+4. In VS Code, open the **View** menu and click **Explorer**.
+
+5. In the list of files, find the `util` folder. It is in `src/main/java/frc/robot`, and `SparkUtil.java` is in it.
+
+6. Right-click the `util` folder and click **New File**.
+
+7. Type `Elastic.java` and press Enter.
+
+8. Click in the new file.
+
+9. Open the **Selection** menu and click **Select All**.
+
+10. Open the **Edit** menu and click **Paste**.
+
+11. Save the file.
+
+    **You should see:** `package frc.robot.util;` near the top, with no red underline.
+
+12. Open `Robot.java`.
+
+13. Near the top, find `import edu.wpi.first.wpilibj2.command.CommandScheduler;`.
+
+14. Add this line below it:
+
+    ```java
+    import frc.robot.util.Elastic;
+    ```
+
+15. Find `public void autonomousInit() {`. This runs once, each time autonomous starts.
+
+16. Add this line below it:
+
+    ```java
+    Elastic.selectTab("Autonomous");
+    ```
+
+17. Find `public void teleopInit() {`. It does the same job for teleoperated.
+
+18. Add this line below it:
+
+    ```java
+    Elastic.selectTab("Teleoperated");
+    ```
+
+    The names must match the tabs exactly, with the same capital letters.
+
+19. Save the file.
+
+20. Start the simulation again.
+
+21. In Elastic, click the **Conveyor** tab.
+
+22. In the simulation window's **Robot State** box, click **Autonomous**.
+
+    **You should see:** Elastic switches to the **Autonomous** tab.
+
+23. Click **Teleoperated**.
+
+    **You should see:** Elastic switches to the **Teleoperated** tab.
+
+24. Click **Disabled**.
+
+</Steps>
+
+<SectionHeading name="Keep the layout with the code" />
+
+Right now, your layout is only on your laptop. If that laptop breaks at a competition, the dashboard goes with it. So we keep the layout in the robot code. Any laptop can then get it from the robot.
+
+First, tell the robot to share its files:
+
+<Steps>
+
+1. Close the simulation window.
+
+2. In `Robot.java`, find `import com.revrobotics.util.StatusLogger;`.
+
+3. Add these lines below it:
+
+   ```java
+   import edu.wpi.first.net.WebServer;
+   import edu.wpi.first.wpilibj.Filesystem;
+   ```
+
+4. Find `robotContainer = new RobotContainer();`.
+
+5. Add these lines below it:
+
+   ```java
+   // Let dashboards download the layout from the deploy folder
+   WebServer.start(5800, Filesystem.getDeployDirectory().getPath());
+   ```
+
+   The files in the `deploy` folder get copied to a robot along with the code. Elastic looks for them at port 5800, so don't change that number.
+
+6. Save the file.
+
+</Steps>
+
+Next, put a copy of the layout in that folder:
+
+<Steps>
+
+1. In Elastic, open the **File** menu and click **Save As**.
+
+2. Go to your own folder on the computer:
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+   Click **This PC**, then open **Local Disk (C:)**, **Users**, and the folder with your username.
+   </TabItem>
+   <TabItem label="Mac">
+   Press Shift+Command+H. If you can't see a list of folders, first click the small arrow beside **Where**.
+   </TabItem>
+   </Tabs>
+
+3. Open `robot-lessons`, then `AdvantageKit_SparkSwerveTemplate`, `src`, `main` and `deploy`.
+
+4. Leave the name as `elastic-layout.json` and click **Save**.
+
+   **You should see:** in VS Code, `elastic-layout.json` in the `deploy` folder. It must be right inside `deploy`, not in `pathplanner`.
+
+</Steps>
+
+Now pretend you are on a new laptop, and get the layout from the robot:
+
+<Steps>
+
+1. Start the simulation again.
+
+2. In Elastic, click the **Teleoperated** tab.
+
+3. Right-click the bar that says **Battery** and click **Remove**.
+
+4. Open the **File** menu and click **Download From Robot**. If it is gray, unlock the layout first.
+
+5. Under **Layout File**, pick **elastic-layout**.
+
+6. Under **Download Mode**, leave **Overwrite**. It replaces any tab that has the same name as one in the file.
+
+7. Click **Download**.
+
+   **You should see:** "Successfully Downloaded Layout", and **Battery** is back.
+
+8. Open the **File** menu and click **Save**. If you skip this, Elastic goes back to your old layout the next time you open it.
+
+9. Open the **Edit** menu and click **Lock Layout**.
+
+10. Close the simulation window.
+
+</Steps>
+
+Elastic doesn't update the file in `deploy` for you. Each time you change the layout, use **Save As** again and replace the file. On a real team project, you then commit it like any other change.
+
+<SectionHeading name="Use it with the 2026 robot" />
+
+Skip this section while you do the lesson on your laptop. Come back with the software mentor when you set up a laptop for the drivers.
+
+<Aside type="caution" title="Before you touch a real robot">
+	- **Do this only with the software mentor there.**
+	- **Keep the robot disabled** the whole time. You don't need to enable it to set up the dashboard.
+	- **Don't deploy anything.** The robot keeps the code it has.
+	- **Don't press any buttons on the dashboard.**
+</Aside>
+
+<Steps>
+
+1. Ask the software mentor to turn on the robot and connect the laptop to it.
+
+2. Open the 2026 Driver Station.
+
+   **You should see:** the robot is connected and disabled.
+
+3. Click the gear on the left side. This is the **Setup** tab.
+
+4. Under **Dashboard Type**, pick **Elastic**.
+
+   **You should see:** Elastic opens. From now on, it opens along with the Driver Station.
+
+5. In Elastic, click **Settings**, then the **Network** tab.
+
+6. Under **IP Address Mode**, pick **Driver Station**. Elastic then gets the robot's address from the Driver Station.
+
+7. Click **Close**.
+
+   **You should see:** "Connected" in green at the bottom left, with an address that isn't 127.0.0.1.
+
+8. Open the **Edit** menu. If it says **Unlock Layout**, click that.
+
+9. Open the **File** menu and click **Download From Robot**.
+
+10. Under **Layout File**, pick our layout. Ask the software mentor if there is more than one.
+
+11. Click **Download**.
+
+    **You should see:** our real tabs.
+
+12. Open the **File** menu and click **Save**.
+
+13. Open the **Edit** menu and click **Lock Layout**.
+
+</Steps>
+
+<Aside type="caution" title="Question for the owner">
+	We haven't tried this section on a robot. Does **Elastic** show up under **Dashboard Type** on the drivers' laptop, and does it open the 2026 version?
+</Aside>
+
+<Aside type="note" title="On the 2027 robot">
+	The new Driver Station [has Elastic in its list of dashboards](https://github.com/Gold872/elastic_dashboard/releases/tag/v2027.0.0-beta1) too. The app looks different, so these steps will change. We will write them once we have a Systemcore and code to run on it.
+</Aside>
+
+## Done when
+
+- The warning shows when the code says the motor is disconnected, and goes away when you change it back.
+- The **Run Conveyor** button runs the conveyor for three seconds, and does nothing while the robot is disabled.
+- Elastic switches tabs when you change modes.
+- You can remove a widget and get it back with **Download From Robot**.
+- `ConveyorIOSim.java` says `inputs.connected = true;` again.
+
+## If it doesn't work
+
+- **The build says "cannot find symbol".** Read the name after `symbol:`. An `import` line for it is probably missing, or a file isn't saved.
+- **The build says "package frc.robot.util does not exist" or can't find `Elastic`.** Check that `Elastic.java` is in the same folder as `SparkUtil.java`.
+- **Search doesn't find `Alerts` or `Run Conveyor`.** The simulation may be running your old code. Check that every file is saved, then close the simulation and start it again.
+- **The warning never goes away.** Check that `ConveyorIOSim.java` says `true`, and that you started the simulation again after you saved it.
+- **The conveyor doesn't run when you click the button.** Check that **Robot State** is on **Teleoperated**.
+- **The tab doesn't switch.** Compare the tab's name with the one in `Robot.java`, letter by letter.
+- **Elastic says "Failed to Retrieve Layout List".** Check that `elastic-layout.json` is right inside `deploy`. Then check the `WebServer` line in `Robot.java`, and start the simulation again.
+- **Download From Robot or Add Widget is gray.** The layout is locked. Open the **Edit** menu and click **Unlock Layout**.
+- **With a real robot, Elastic says "Disconnected".** Check that **IP Address Mode** is **Driver Station**, not **localhost (127.0.0.1)**.
+- **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

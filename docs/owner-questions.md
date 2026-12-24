@@ -1,6 +1,6 @@
 # Questions for the owner
 
-Every "Question for the owner" note on the site, grouped by page, as of December 23, 2026. When you answer one, put the answer in the page, take the note out, and delete it here.
+Every "Question for the owner" note on the site, grouped by page, as of December 24, 2026. When you answer one, put the answer in the page, take the note out, and delete it here.
 
 - **Answer now:** you can answer these from what you know about the team and the 2026 robot.
 - **Has to wait:** these need the Systemcore, the 2027 rules, new libraries or a student test.
@@ -144,6 +144,20 @@ Has to wait:
 - **Record a run:** do the steps up to "Put the code back" work as written, on Windows and on a Mac?
 - **Get a log from a real robot:** do Windows and a Mac show the stick's format as described?
 - **Get a log from a real robot:** does a Systemcore save a log to a USB stick, and can AdvantageScope download it?
+
+### Build a driver dashboard
+
+Has to wait for a student to try it:
+
+- **Connect Elastic to the simulation:** do the steps work as written in the apps, on Windows and on a Mac?
+
+### Connect the dashboard to our code
+
+Has to wait:
+
+- **Test the warning:** do the steps before "Use it with the 2026 robot" work as written in the apps, on Windows and on a Mac?
+- **Test the warning:** does the warning show up when you unplug a real SPARK MAX?
+- **Use it with the 2026 robot:** does Elastic show up under Dashboard Type on the drivers' laptop, and does it open the 2026 version?
 
 ## Other pages
 

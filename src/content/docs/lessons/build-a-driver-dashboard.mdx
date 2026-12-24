@@ -1,0 +1,299 @@
+---
+title: "Lesson 5: Build a driver dashboard"
+description: Use Elastic to build the screen the drivers use before and during a match, and try it on a simulated robot.
+learn: how to build a dashboard for the drivers, without writing any code
+status:
+  owner: Software mentor
+  sections:
+    - name: Connect Elastic to the simulation
+      state: not yet tested
+    - name: Build the Autonomous tab
+      state: not yet tested
+    - name: Build the Teleoperated tab
+      state: not yet tested
+    - name: Save and lock the layout
+      state: not yet tested
+    - name: Check it like a driver
+      state: not yet tested
+---
+
+import { Image } from 'astro:assets';
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import addWidget from '../../../assets/build-a-driver-dashboard/add-widget.png';
+import teleoperatedTab from '../../../assets/build-a-driver-dashboard/teleoperated-tab.png';
+
+## When to use this
+
+Do this lesson once, after [Lesson 2](/lessons/set-up-base-robot-code/). It uses the same project. There is no code to write.
+
+A dashboard is a screen for the drivers. It shows a few things from the robot, such as the time left. It can also send things back, such as which autonomous routine to run. Autonomous is the part of a match where the robot drives itself.
+
+In 2026, our drivers used the dashboard mostly before a match. They checked that the cameras and every subsystem were ready. If they needed to, they zeroed the gyro, which tells the robot which way it is facing. During the match, they didn't look at it much. That could change with the game and the driver, so this lesson builds a screen that works for both.
+
+We use [Elastic](https://frc-elastic.gitbook.io/docs), a free dashboard app that comes with WPILib. The drivers don't use AdvantageScope for this. That app is for finding problems, so it shows everything.
+
+This lesson uses the Elastic that comes with WPILib 2026. WPILib 2027 has a newer one, and [the older dashboards, Shuffleboard and SmartDashboard, are gone](https://docs.wpilib.org/en/latest/docs/yearly-overview/removed-features.html).
+
+## What you need
+
+- The project from Lesson 2, working in simulation
+- [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026), which includes Elastic 2026.1.1
+- [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- A partner for the last section, if you can
+
+**On Linux,** use WPILib's [guide to simulation](https://docs.wpilib.org/en/2026/docs/software/wpilib-tools/robot-simulation/introduction.html), then [Elastic's own guide](https://frc-elastic.gitbook.io/docs).
+
+## Safety
+
+- **Stay disconnected from robots.** This lesson runs only on your laptop, so nothing real should move.
+- **Never click Deploy Robot Code in this lesson.** The project's settings don't match any of our robots.
+
+## Steps
+
+<SectionHeading name="Connect Elastic to the simulation" />
+
+<Steps>
+
+1. [Open the project](/lessons/set-up-base-robot-code/#open-the-project), then come back here.
+
+2. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation), with **Sim GUI** ticked again. Then come back here.
+
+3. In VS Code, open the **View** menu and click **Command Palette**.
+
+4. Type `WPILib: Start Tool` and press Enter.
+
+5. Click **Elastic** in the list.
+
+   **You should see:** a dark window named "Elastic", with an empty grid and two tabs, **Teleoperated** and **Autonomous**.
+
+6. Click **Settings** at the top.
+
+7. Click the **Network** tab.
+
+8. Under **IP Address Mode**, pick **localhost (127.0.0.1)**. That address always means "this computer", which is where your simulated robot is.
+
+9. Click **Close**.
+
+   **You should see:** at the bottom left, `Network Tables: Connected (127.0.0.1)` in green. Network Tables is how a robot and a dashboard share their data.
+
+</Steps>
+
+<Aside type="caution" title="Before you use this laptop with a real robot">
+	Change **IP Address Mode** back to **Driver Station**. Until you do, Elastic looks for the robot inside your laptop and can't find the real one.
+</Aside>
+
+<Aside type="caution" title="Question for the owner">
+	We haven't done the steps on this page in the desktop app or the simulation window. On a Mac, we did every Elastic step in the web version of the same Elastic, with the simulation running from the command line. The pictures come from that. Do the steps work as written in the apps, on Windows and on a Mac?
+</Aside>
+
+<SectionHeading name="Build the Autonomous tab" />
+
+Before a match, the drivers pick what the robot does by itself. They need one box for that. Elastic calls each box a widget.
+
+<Steps>
+
+1. In Elastic, click the **Autonomous** tab.
+
+2. Click **Add Widget** at the top.
+
+   **You should see:** a list of everything the robot is sharing, in folders.
+
+3. Click the **Search** box under the list and type `Auto Choices`.
+
+4. Click `SmartDashboard` to open it. If `Auto Choices` already shows under it, leave it open.
+
+   <Image src={addWidget} alt="Elastic's Add Widget box. SmartDashboard is open in the list, with Auto Choices under it. The Search box and the Close button are at the bottom." />
+
+5. Drag `Auto Choices` onto an empty part of the grid.
+
+6. Click **Close**.
+
+   **You should see:** a widget named "Auto Choices", with a menu in it.
+
+7. Drag the widget's right edge to make it wider. To move a widget, drag the bar with its name.
+
+8. Click the menu and pick **Example Auto**. The other choices are tests for a real robot, so don't pick those.
+
+   **You should see:** a green check beside the menu. It means the robot got your choice. A red exclamation mark means it hasn't.
+
+</Steps>
+
+Now check that the choice works.
+
+<Steps>
+
+1. [Show the robot in AdvantageScope](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope), on the **2D Field** tab. Then come back here.
+
+2. In the simulation window's **Robot State** box, click **Disconnected**.
+
+3. In the **FMS** box, set **Alliance Station** to **Blue 1**.
+
+4. Put the simulation window and AdvantageScope side by side.
+
+5. In **Robot State**, click **Autonomous**.
+
+   **You should see:** in AdvantageScope, the robot jumps to its starting place, then drives by itself for about five seconds.
+
+6. Click **Disabled**.
+
+</Steps>
+
+<SectionHeading name="Build the Teleoperated tab" />
+
+Teleoperated is the part of a match where people drive. This tab gets two widgets: the time left and the battery.
+
+First, the time:
+
+<Steps>
+
+1. In Elastic, click the **Teleoperated** tab.
+
+2. Click **Add Widget**.
+
+3. Clear the **Search** box and type `MatchTime`.
+
+4. Click `AdvantageKit`, then `DriverStation`, to open them. Skip any that are already open.
+
+5. Drag `MatchTime` onto the grid.
+
+6. Click **Close**.
+
+7. Right-click the bar with the widget's name and click **Edit Properties**.
+
+8. In the **Title** box, replace the name with `Time left` and press Enter.
+
+9. Under **Widget Type**, pick **Match Time**.
+
+10. Click **Close**.
+
+    **You should see:** a red `-1`. The robot shares that number when no time is running.
+
+</Steps>
+
+Next, the battery:
+
+<Steps>
+
+1. Click **Add Widget**.
+
+2. Clear the **Search** box and type `BatteryVoltage`.
+
+3. Click `AdvantageKit`, then `SystemStats`, to open them. Skip any that are already open.
+
+4. Drag `BatteryVoltage` onto the grid.
+
+5. Click **Close**.
+
+6. Right-click the bar with the widget's name and click **Edit Properties**.
+
+7. In the **Title** box, replace the name with `Battery` and press Enter.
+
+8. Under **Widget Type**, pick **Voltage View**.
+
+9. Click **Close**.
+
+   **You should see:** a yellow bar that says about 12 V. A real battery drops when the motors work hard, and that is what the drivers watch for.
+
+</Steps>
+
+Now run the clock:
+
+<Steps>
+
+1. In the simulation window, check that **Robot State** is on **Disabled**. The next button works only then.
+
+2. In the **FMS** box, click **Teleop** beside **Match Time**. This sets the clock.
+
+3. In **Robot State**, click **Teleoperated**.
+
+   **You should see:** in Elastic, **Time left** counts down. It is blue at first, turns yellow for the last 30 seconds, and red for the last 20.
+
+   <Image src={teleoperatedTab} alt="The finished Teleoperated tab. Time left says 0:26 in yellow. Battery says 12.00 V, with a yellow bar." />
+
+4. Click **Disabled**.
+
+</Steps>
+
+<SectionHeading name="Save and lock the layout" />
+
+A layout is your tabs, your widgets and where they are.
+
+<Steps>
+
+1. In Elastic, open the **File** menu and click **Save**.
+
+   **You should see:** "Layout saved successfully" at the bottom right.
+
+2. Open the **Edit** menu and click **Lock Layout**.
+
+   **You should see:** a small lock at the top. Now nobody can move a widget by accident in a match.
+
+3. Try to drag a widget.
+
+   **You should see:** it stays where it is. The menu in **Auto Choices** still works.
+
+4. Close Elastic.
+
+5. Open it again from VS Code, with `WPILib: Start Tool`.
+
+   **You should see:** both of your tabs, just as you left them.
+
+</Steps>
+
+To change the layout later, open the **Edit** menu and click **Unlock Layout**.
+
+<SectionHeading name="Check it like a driver" />
+
+Before a match, there is time to read the screen. During one, a driver watches the robot. If they look down at all, it is for a second, so a good dashboard follows three rules:
+
+- **Show only what the driver acts on.** If a number wouldn't change what they do, leave it out.
+- **Make it big.** They stand back from the laptop.
+- **Keep the same thing in the same place.** Then they don't have to search for it.
+
+Numbers for testing are useful too, but they go on their own tab.
+
+<Steps>
+
+1. Start the clock again, the way you did above.
+
+2. Ask your partner to stand two big steps back from the laptop. If you are on your own, step back yourself.
+
+3. Ask them to look at the screen for one second, then look away.
+
+4. Ask them how much time is left, and whether the battery is OK.
+
+5. If they couldn't tell, unlock the layout and make that widget bigger.
+
+6. Try again until one look is enough.
+
+7. Save and lock the layout again.
+
+8. In the simulation window, click **Disabled**.
+
+9. Close the simulation window. That stops the program.
+
+</Steps>
+
+<Aside type="note" title="In our real robot code">
+	Our 2026 dashboard also has a tab for each mode, and a tab for testing each mechanism. The robot switches the tabs by itself, and the layout is kept with the code. You do all of that in [Lesson 6](/lessons/connect-the-dashboard-to-our-code/).
+</Aside>
+
+## Done when
+
+- The robot drove the routine you picked in Elastic.
+- **Time left** counts down on the Teleoperated tab.
+- Your layout is still there after you close Elastic and open it again.
+- Someone two steps away can read the time and the battery in one look.
+
+## If it doesn't work
+
+- **The bottom left says "Disconnected" in red.** Check that the simulation is running. Then check that **IP Address Mode** is **localhost (127.0.0.1)**.
+- **Elastic isn't in the list of tools.** You may be in the 2027 VS Code. Open the 2026 one, as in [Open the project](/lessons/set-up-base-robot-code/#open-the-project).
+- **Search finds nothing.** The list has only what the robot is sharing now. Check that Elastic says "Connected", and that you spelled the name as it is here.
+- **Add Widget is gray.** The layout is locked. Open the **Edit** menu and click **Unlock Layout**.
+- **You added the wrong widget.** Right-click the bar with its name and click **Remove**.
+- **The robot doesn't move in Autonomous.** Check for the green check beside **Example Auto**. Then click **Disabled** and **Autonomous** again.
+- **The clock doesn't start.** Click **Disabled** first, then **Teleop** beside **Match Time**, then **Teleoperated**.
+- **The clock stays at -1 while the robot is enabled.** Save the layout, close Elastic and open it again. This happened to us once.
+- **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

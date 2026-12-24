@@ -17,7 +17,7 @@ A longer activity done once, in order, to learn how our robot code is built. It 
 _Avoid_: Tutorial, course, bench exercise
 
 **Bench rig**:
-A Systemcore and a motor on a mount, wired up on a table so students can work without a robot.
+A Systemcore, sometimes with a motor on a mount, wired up so students can work without a robot.
 _Avoid_: Test bot, test board
 
 **Owner**:

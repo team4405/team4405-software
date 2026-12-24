@@ -1,0 +1,446 @@
+---
+title: Read the onboard gyro
+description: Read the gyro inside the Systemcore from our own code, then test it on the bench by leaving it still and by turning it by hand.
+learn: how to read the gyro inside the Systemcore from code, and how to test if a gyro can be trusted
+status:
+  owner: Software mentor
+  sections:
+    - name: Write the code
+      state: not yet tested
+    - name: Put everything on one base
+      state: not yet tested
+    - name: Send it and find the heading
+      state: not yet tested
+    - name: Line it up with a wall
+      state: not yet tested
+    - name: Do the still test
+      state: not yet tested
+    - name: Do the turning test
+      state: not yet tested
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+
+## When to use this
+
+Do this exercise once, after you finish [Set up a Systemcore](/procedures/set-up-a-systemcore/). It needs no robot and no motor.
+
+We wrote it from WPILib's guides and code, before we had a Systemcore. We built the code below and ran it in simulation with pretend headings. We haven't run it on a real one.
+
+### What a gyro does
+
+The robot's **heading** is the direction it points, in degrees. A gyro measures how fast the robot turns. The Systemcore adds that up to get the heading. Tiny errors add up too, so [the heading slowly goes wrong](https://docs.wpilib.org/en/latest/docs/software/hardware-apis/sensors/gyros-software.html). That is called **drift**.
+
+The Systemcore has a gyro inside. It is part of the IMU, a sensor that measures how the Systemcore moves and tilts. In code, it's called `OnboardIMU`.
+
+### Why we are testing it
+
+We used a separate gyro, the navX, through 2026. It isn't officially supported on the Systemcore. On December 23, 2026, [WPILib's list of add-on libraries](https://github.com/wpilibsuite/vendor-json-repo/tree/main/2027.1-1) for our version had none for it. We haven't decided which gyro to use in 2027.
+
+<Aside type="caution" title="Question for the owner">
+	Which navX do we have? Studica, the company behind it, has [an early library](https://dev.studica.com/maven/release/APIDocs/Java/com/studica/frc/Navx.html) for its navX3, over CAN or a Systemcore's USB port. That library was made for [an older WPILib test version](https://github.com/wpilibsuite/vendor-json-repo/blob/main/2027_alpha7/StudicaLib-2027.0.0-alpha-1.json). Is "isn't officially supported" still what we want to say?
+</Aside>
+
+<Aside type="caution" title="A pass here doesn't prove the gyro on a moving robot">
+	A robot shakes, turns faster and bumps into things. This exercise has none of that. We'll write a driving version of the test when we have a robot.
+</Aside>
+
+## What you need
+
+- A Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), still wired to the Power Distribution Hub (PDH) and the main breaker, with the battery unplugged. Leave motors off.
+- A charged 12 V battery
+- One base that holds everything, laptop included. Use a cart that rolls easily or a stiff, flat board. It needs one straight side at least 2 feet long, and a top made of wood or plastic. If the top is metal, cover it with a sheet of plywood or plastic, and fasten the sheet so it can't slide.
+- A strap for the battery, and zip ties or hook-and-loop tape for the rest
+- Tape for marking the floor
+- A straight, bare piece of wall, with clear, level floor in front of it
+- A USB-C cable that carries data
+- A charged laptop with [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- A timer, paper and a pencil
+- Two people: one to turn the base, and one to watch the wires
+
+**On Linux,** use the Linux links on the [Systemcore page](/procedures/set-up-a-systemcore/#what-you-need), and AdvantageScope's guide to [live data](https://docs.advantagescope.org/overview/live-sources/).
+
+## Safety
+
+- **Nothing leaves the base.** The battery and the laptop ride on it, so no wire can wrap around or get pulled out when it turns.
+- **Strap the battery down.** It is heavy, and it can hurt someone or pull wires loose if it slides.
+- **Keep metal away from the battery and the PDH.** Metal that touches both of the battery's terminals can make sparks and burn you. Never set the parts on bare metal.
+- **Turn it slowly.** Take at least 10 seconds for a whole turn. If anything slides or tips, stop.
+- **Watch feet and fingers.** Clear the floor first. Keep fingers out from between the base and the wall.
+- **Don't lift the base with the battery on it.**
+- **The wire watcher stays near the main breaker.** If you smell burning, see smoke or see a loose wire, press its red button. That turns off the power.
+- **Keep the Driver Station closed.** Nothing here needs the robot enabled.
+
+## Steps
+
+<SectionHeading name="Write the code" />
+
+You can do this part at a desk, with no Systemcore. The code uses only WPILib.
+
+<Steps>
+
+1. Do [Make a plain project](/procedures/set-up-a-systemcore/#make-a-plain-project), but name it `gyro-test`. Stop before you open `Robot.java`.
+
+2. On the left side of VS Code, open `src/main/java/first/robot/Robot.java`.
+
+3. Delete everything in the file.
+
+4. Paste this in:
+
+   ```java
+   package first.robot;
+
+   import org.wpilib.framework.TimedRobot;
+   import org.wpilib.hardware.imu.OnboardIMU;
+   import org.wpilib.hardware.imu.OnboardIMU.MountOrientation;
+   import org.wpilib.telemetry.Telemetry;
+
+   public class Robot extends TimedRobot {
+     // FLAT means the Systemcore lies flat. Its screen faces up.
+     private final OnboardIMU imu = new OnboardIMU(MountOrientation.FLAT);
+
+     // This runs about 50 times a second, even while the robot is disabled.
+     @Override
+     public void robotPeriodic() {
+       double headingDegrees = Math.toDegrees(imu.getYawRadians());
+       Telemetry.log("Heading degrees", headingDegrees);
+     }
+   }
+   ```
+
+5. Save the file.
+
+6. Click the WPILib icon.
+
+7. Pick **WPILib: Build Robot Code**.
+
+   **You should see:** `BUILD SUCCESSFUL`.
+
+</Steps>
+
+What the code does:
+
+- **`getYawRadians()`** reads the heading. Yaw means turning left or right. The number comes in radians, another way to measure angles, so `Math.toDegrees` changes it to degrees.
+- **The number doesn't start over at 360.** Two whole turns to the left add 720.
+- **`Telemetry.log`** sends the number to AdvantageScope.
+
+<SectionHeading name="Put everything on one base" />
+
+<Steps>
+
+1. Turn off the main breaker.
+
+2. Unplug the battery.
+
+3. Unplug the USB-C cable.
+
+4. Put the base on the floor, near the wall. If it's a cart, lock its wheels.
+
+   <Aside type="caution" title="Question for the owner">
+   What do we use as the base: a cart, or a board on the floor? How do we strap the battery to it?
+   </Aside>
+
+5. Put a piece of tape on the base's straight side. This is the side that will touch the wall. Nothing on the base can stick out past it.
+
+6. Put the Systemcore flat on the base, with its screen facing up.
+
+7. Fasten the Systemcore so it can't slide or twist.
+
+8. Fasten the PDH and the main breaker. Leave the breaker's red button easy to reach.
+
+9. Strap the battery down near the middle.
+
+10. Tape down any wire that hangs over the edge.
+
+11. Put the laptop on the base, where it can't slide.
+
+12. If you locked the wheels, unlock them.
+
+13. Turn the base slowly by hand, a quarter turn each way.
+
+    **You should see:** nothing slides, and no wire goes tight.
+
+</Steps>
+
+<SectionHeading name="Send it and find the heading" />
+
+<Steps>
+
+1. Close the Driver Station if it's open.
+
+2. If it's a cart, lock its wheels.
+
+3. Plug in the battery.
+
+4. Turn on the main breaker. Don't move the base while the Systemcore starts.
+
+   **You should see:** the **PWR** light turns solid green.
+
+5. [Connect your laptop](/procedures/set-up-a-systemcore/#connect-your-laptop) to the Systemcore.
+
+6. Tape down any part of the USB-C cable that hangs over the edge.
+
+7. [Send the code to the Systemcore](/procedures/set-up-a-systemcore/#send-it-to-the-systemcore).
+
+8. Open AdvantageScope.
+
+9. Open the **File** menu, and check that **Use Systemcore USB Address** has a tick. If it doesn't, click it.
+
+</Steps>
+
+Then connect AdvantageScope to our code. Don't pick **Default**. It uses the last choice you made, which may be a different one from a lesson.
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Open the **File** menu again.
+
+		2. Under **Connect to Robot**, click **NetworkTables**.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Open the **File** menu again.
+
+		2. Under **Connect to Robot**, click **NetworkTables**.
+
+		3. If your Mac asks about your local network, click **Allow**.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+Next, find the number:
+
+<Steps>
+
+1. In the list on the left, open **Telemetry**.
+
+2. Drag **Heading degrees** to **Left Axis**, below the graph.
+
+   **You should see:** a number beside **Heading degrees**, under **Left Axis**. This is the number you read in every test. It may not be 0, and that's fine.
+
+</Steps>
+
+Last, keep the laptop from going to sleep during a test:
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Click **Start**, then **Settings**.
+
+		2. Click **System**, then **Power & battery**.
+
+		3. Click **Screen, sleep & hibernate timeouts**.
+
+		4. Write down the two settings for battery power: when the screen turns off, and when the device sleeps.
+
+		5. Set the screen to turn off after at least 20 minutes.
+
+		6. Set the device to sleep after at least 20 minutes too.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. Open the Apple menu and click **System Settings**.
+
+		2. Click **Lock Screen**. If the next setting isn't there, click **Battery**.
+
+		3. Write down the setting for **Turn display off on battery when inactive**.
+
+		4. Set it to at least 20 minutes.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+<SectionHeading name="Line it up with a wall" />
+
+The wall is how you know where the base really points. If a 2-foot side has a gap of 1/4 inch (6 mm) at just one end, that is already more than half a degree.
+
+<Steps>
+
+1. Clear the floor around the base.
+
+2. If you locked the wheels, unlock them.
+
+3. Push the taped side against the wall until both ends of it touch.
+
+4. Put tape on the floor at both ends of that side. These are your marks.
+
+5. Write down the heading. Round it to one number after the decimal point.
+
+6. Wire watcher: stay close enough to press the main breaker's red button.
+
+7. Pull the base straight back until it has room to turn.
+
+8. Turn it slowly to the left, a quarter turn.
+
+   **You should see:** the heading goes up by about 90. If it changes some other way, read [If it doesn't work](#if-it-doesnt-work).
+
+9. Turn it back.
+
+10. Push the taped side against the wall again, at your marks, until both ends touch.
+
+11. Read the heading.
+
+    **You should see:** it is within 1 degree of the number you wrote down.
+
+12. If it's further off, do this section again and line it up more carefully.
+
+</Steps>
+
+<SectionHeading name="Do the still test" />
+
+Both tests use this table:
+
+| | Still test | Turning test |
+| --- | --- | --- |
+| Start heading | | |
+| End heading | | |
+| Change | | |
+| Real turn, in degrees | 0 | |
+| Error | | |
+| Under 3 degrees? | | |
+
+<Steps>
+
+1. Copy the table onto paper.
+
+2. Under it, write the date.
+
+3. Write the WPILib version, 2027.1-1.0-beta.
+
+4. Open the Systemcore's dashboard in your web browser again.
+
+5. Click the gear icon on the left. You are only reading on this page, so don't change anything.
+
+6. Scroll to the bottom.
+
+7. Write down the **Active OS Release**.
+
+8. Go back to AdvantageScope.
+
+9. Check that the base is against the wall, at your marks.
+
+10. If it's a cart, lock its wheels.
+
+11. Write down the **Start heading**. Round every heading to one number after the decimal point.
+
+12. Start a 5-minute timer.
+
+13. Leave the base and the laptop alone until the timer ends.
+
+14. Write down the **End heading**.
+
+15. Take the End heading minus the Start heading. If the answer has a minus sign, leave the sign off. This is the **Change**.
+
+16. Write the same number for the **Error**. The base didn't turn, so any change is drift.
+
+    **You should see:** an error under 3 degrees.
+
+    <Aside type="caution" title="Question for the owner">
+    Is 3 degrees the limit for each test, or for both added together? This page uses it for each. Where do we keep the results?
+    </Aside>
+
+</Steps>
+
+<SectionHeading name="Do the turning test" />
+
+The gyro can't check itself, so one of you counts the real turns. All 5 whole turns go left on purpose. Turning right can cancel out an error from turning left, so the same number of turns each way could hide it.
+
+<Steps>
+
+1. Check that the base is against the wall, at your marks.
+
+2. Write down the **Start heading**.
+
+3. Check that the floor is clear, nothing on the base is loose, and no wire hangs off it.
+
+4. If you locked the wheels, unlock them.
+
+5. Wire watcher: get close to the red button again, and move with the base.
+
+6. Pull the base straight back until it has room to turn.
+
+7. Start a 2-minute timer.
+
+8. Turn the base slowly to the left, 5 whole turns. The wire watcher counts out loud each time the taped side faces the wall again.
+
+   <Aside type="caution" title="Question for the owner">
+   Is 5 whole turns a fair test? More turns to one side make the test harder, because some gyro errors grow with every turn.
+   </Aside>
+
+9. On "five", stop with the taped side facing the wall. If you went past five, stop at the next whole turn. If the timer ends first, finish the five turns anyway.
+
+10. Write down how many whole turns you counted.
+
+11. If there is time left, swing the base left and right until the timer ends. Always turn back before you are half a turn away from facing the wall, so the count stays the same.
+
+12. Turn the taped side back to face the wall, the short way.
+
+13. Push it against the wall, at your marks, until both ends touch.
+
+14. Write down the **End heading**.
+
+15. Work out the **Change** the same way as before.
+
+16. Multiply the turns you counted by 360. This is the **Real turn, in degrees**. For 5 turns, it's 1,800.
+
+17. Find the gap between the Change and the Real turn. This is the **Error**.
+
+    Here is an example with made-up numbers. You counted 5 turns, and the heading went from 12.4 to 1,811.0. The Change is 1,798.6, and the Real turn is 1,800. The Error is 1.4 degrees, which passes.
+
+    **You should see:** an error under 3 degrees. If it's about 360 or more, someone miscounted or the heading jumped. Read [If it doesn't work](#if-it-doesnt-work).
+
+18. If the Error is under 3, or this was your second try, skip to the step that turns off the main breaker.
+
+19. Add a column to your table for a second try. Keep the first result.
+
+20. Do this test once more, from the first step.
+
+21. Turn off the main breaker.
+
+22. Unplug the battery.
+
+23. Unplug the USB-C cable.
+
+24. Take the battery off before you lift the base.
+
+25. Put the laptop's sleep settings back to what you wrote down.
+
+</Steps>
+
+## Done when
+
+- Your table has a start, an end and an error for both tests.
+- You can say if each error is under 3 degrees. A fail is a real result too, so don't leave it out.
+- You can say why this doesn't prove the gyro on a moving robot.
+- The software mentor has your results.
+- The power is off and the battery is unplugged.
+
+## If it doesn't work
+
+- **There is no Heading degrees in the list.** Check that the deploy said `BUILD SUCCESSFUL`. Then connect again and pick **NetworkTables**, not **Default** or **NetworkTables (AdvantageKit)**.
+- **It's still missing, and you have a Mac.** The Mac may be blocking AdvantageScope.
+
+  1. Open **System Settings**.
+  2. Click **Privacy & Security**, then **Local Network**.
+  3. Turn on the switch beside AdvantageScope.
+  4. Go back to AdvantageScope and connect again.
+
+- **The number stopped changing.** Click the red arrow button near the top of AdvantageScope to go back to live data. If the laptop went to sleep, wake it and wait for it to connect again. The Systemcore keeps counting as long as it has power.
+- **The heading stays the same when you turn the base.** Turn off the main breaker, wait 10 seconds and turn it back on. If that doesn't help, stop and ask the software mentor.
+- **The heading goes down when you turn left.** WPILib [counts left as positive](https://docs.wpilib.org/en/latest/docs/software/basic-programming/coordinate-system.html). Check that the Systemcore's screen faces up. Upside down, [it may count backward](https://github.com/wpilibsuite/allwpilib/issues/8942).
+- **The heading jumps by about 360, or the turning error is that big.** You may have miscounted, so do the test again and count carefully. If it's still that big, look at the **Active OS Release** you wrote down. If it doesn't start with `limelightosr-2027.1.`, it's too old. On some older ones, [the heading starts over at 180](https://github.com/wpilibsuite/SystemcoreTesting/issues/126). Do [Update the Systemcore](/procedures/set-up-a-systemcore/#update-the-systemcore).
+- **The still test fails.** Check that nobody bumped the base and that the floor isn't shaking. Then do it once more.
+- **The turning test fails, but the still test passes.** Check your count and your marks first. If they're good, the gyro may be off by a little on every turn. WPILib has [a setting for that](https://github.com/wpilibsuite/allwpilib/pull/9839), called yaw trim. Show the software mentor your results before you change anything. The trim is a robot value, so never post it.
+- **The power went off during a test.** Start that test again.
+- **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

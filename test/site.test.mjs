@@ -350,12 +350,45 @@ test('the log lesson folds away the cause of the broken run', async () => {
 	assert.doesNotMatch(text(page('main')), cause);
 });
 
-const benchExercises = ['run-a-motor-from-our-code', 'hold-a-set-speed'];
+const benchExercises = ['read-the-onboard-gyro', 'run-a-motor-from-our-code', 'hold-a-set-speed'];
 const benchAddress = (name) => `/bench-exercises/${name}/`;
-const [runMotor, holdSpeed] = benchExercises.map((name) => `bench-exercises/${name}/index.html`);
+const [readGyro, runMotor, holdSpeed] = benchExercises.map((name) => `bench-exercises/${name}/index.html`);
 
 test('the bench exercises are in the menu in order, after the procedures and before the lessons', async () => {
 	await assertMenuOrder(runMotor, ['/procedures/new-motor-controller/', ...benchExercises.map(benchAddress), `/lessons/${lessons[0]}/`]);
+});
+
+test('the gyro exercise has code that reads the yaw in degrees and uses only WPILib', async () => {
+	const page = await readPage(readGyro);
+	const code = page('main pre').text();
+	const packages = [...code.matchAll(/\bimport (?:static )?(\w+\.\w+)/g)].map((match) => match[1]);
+	assert.match(code, /\.getYaw\w*\(/);
+	assert.match(code, /\b(toDegrees|radiansToDegrees|getDegrees)\(/);
+	assert.ok(packages.includes('org.wpilib'), 'no WPILib code');
+	assert.deepEqual(packages.filter((name) => name !== 'org.wpilib' && !name.startsWith('java.')), []);
+});
+
+test('the gyro exercise has a table for the start, end and error of the still and the turning tests', async () => {
+	const page = await readPage(readGyro);
+	const ideas = [/still/i, /turning/i, /start/i, /end/i, /error/i];
+	const headings = page('main table').get().map((table) => {
+		const rows = page(table).find('tbody tr').get().map((row) => text(page(row).children().first()));
+		return [text(page(table).find('thead')), ...rows].join('\n');
+	});
+	assert.ok(headings.some((names) => ideas.every((idea) => idea.test(names))), `${headings}`);
+});
+
+test("the gyro exercise says a pass doesn't prove the gyro on a moving robot, before the Steps section", async () => {
+	const page = await readPage(readGyro);
+	const intro = text(page('#steps').parent().prevAll());
+	assert.match(intro, /\bpass\b[^.]*\b(doesn't|does not|can't|cannot|never) prove\b[^.]*\bmoving robot/i);
+});
+
+test('the gyro exercise straps the battery down before it plugs it in', async () => {
+	const page = await readPage(readGyro);
+	const steps = page('main ol > li').get().map((step) => text(page(step)));
+	const [strap, plug] = [/^Strap the battery/i, /^Plug in the battery/i].map((action) => steps.findIndex((step) => action.test(step)));
+	assertInOrder([strap, plug], 'no strap, or no battery');
 });
 
 test('each motor exercise says at the top that it is waiting on REVLib, and links to the table that shows when it is ready', async () => {

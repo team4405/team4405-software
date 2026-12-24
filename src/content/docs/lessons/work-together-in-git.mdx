@@ -1,0 +1,503 @@
+---
+title: "Lesson 1: Work together in Git"
+description: Two students share a practice repository, open pull requests, and fix a conflict on the same line.
+learn: how two people can change the same file without losing each other's work
+status:
+  owner: Software mentor
+  sections:
+    - name: Pick your parts
+      state: not yet tested
+    - name: Copy the repository to your laptop
+      state: not yet tested
+    - name: Add a new file
+      state: not yet tested
+    - name: Open a pull request
+      state: not yet tested
+    - name: Review a pull request
+      state: not yet tested
+    - name: Merge a pull request
+      state: not yet tested
+    - name: Change the same line
+      state: not yet tested
+    - name: Merge the first change
+      state: not yet tested
+    - name: Fix the conflict
+      state: not yet tested
+    - name: Merge the second change
+      state: not yet tested
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import SectionHeading from '../../../components/SectionHeading.astro';
+
+## When to use this
+
+Do this lesson once, after you [set up your laptop](/procedures/set-up-your-laptop/) and before you change our robot code. You need a partner. You both follow this page at the same time, each on your own laptop. If you don't have a partner, ask the software mentor to be the other student.
+
+You work in a practice repository, so you can't break any robot code.
+
+### Words to know
+
+- **Repository:** a project's folder on GitHub, with its whole history
+- **Commit:** a set of changes saved in that history, with a short message
+- **Branch:** your own copy of the project to work in, so half-finished changes don't affect anyone else
+- **`main`:** the branch that everyone starts from
+- **Pull request:** a page on GitHub that asks to add your branch's changes to `main`
+- **Merge:** to add one branch's changes to another branch
+- **Conflict:** what you get when two people change the same line, and Git can't tell which one to keep
+
+### Why we use pull requests
+
+Don't commit to `main`, here or in our robot code. Put every change on a branch, then open a pull request:
+
+- Someone else checks the change before it counts.
+- The code on `main` always works, so anyone can start from it.
+- Months later, you can still see why a change was made.
+
+Nothing stops you from committing to `main` in the practice repository. Check which branch you are on before you commit.
+
+<Aside type="caution" title="Question for the owner">
+	In our robot code, who reviews and merges pull requests, and how should we name branches?
+</Aside>
+
+## What you need
+
+- A partner with their own laptop
+- [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026). It comes with VS Code 1.105.1. All our lessons use this copy.
+- [Git](/procedures/set-up-your-laptop/#install-git), any version, with [your username and private email address set](/procedures/set-up-your-laptop/#hide-your-email-address)
+- [A GitHub account](/procedures/set-up-your-laptop/#create-a-github-account)
+- The link to the practice repository, and permission to use it. Ask the software mentor for both. If GitHub emails you an invitation, accept it first. Don't post the link anywhere.
+
+**On Linux,** use VS Code's guides to [branches](https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees) and [merge conflicts](https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts).
+
+## Safety
+
+There are no hardware hazards. You don't need a robot.
+
+### What never to commit
+
+Git keeps old versions of everything. Never commit these to any repository, even a private one:
+
+- **Passwords, logins and keys.** A key is a secret code that lets a program sign in.
+- **Other people's personal details,** such as full names, phone numbers, email addresses and photos.
+- **Build output,** such as the `build` folder in a robot project. Your laptop makes it again each time.
+
+Never put our robot code, robot values or strategy in a public repository. Robot values are numbers for one robot, such as swerve offsets.
+
+**If it happens, tell the software mentor at once.** Deleting it in a new commit doesn't fix it, because [the old commit still has it](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository). A password or key has to be changed.
+
+## Steps
+
+<SectionHeading name="Pick your parts" />
+
+**Who:** both students
+
+<Steps>
+
+1. Decide who is Student A and who is Student B.
+
+2. Swap initials. This page uses `ab` for Student A and `cd` for Student B. Wherever you see them, type your own, in lowercase. Don't use full names.
+
+3. If you both have the same initials, add a number to one of them, such as `ab2`.
+
+</Steps>
+
+<SectionHeading name="Copy the repository to your laptop" />
+
+**Who:** both students, at the same time
+
+Open the 2026 copy of VS Code:
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+
+		1. Double-click **2026 WPILib VS Code** on your desktop.
+
+		</Steps>
+	</TabItem>
+	<TabItem label="Mac">
+		<Steps>
+
+		1. In Finder, open the **Go** menu and click **Home**.
+
+		2. Open `wpilib`, then `2026`, then `vscode`.
+
+		3. Double-click Visual Studio Code.
+
+		</Steps>
+	</TabItem>
+</Tabs>
+
+Then, on Windows or Mac:
+
+<Steps>
+
+1. Open the **View** menu and click **Command Palette**. This is a search box for everything VS Code can do.
+
+2. Type `Git: Clone` and press Enter. To clone is to copy a repository to your laptop.
+
+3. Paste the link from the software mentor and press Enter.
+
+4. A window asks where to put the copy. It starts in your home folder. Click **Select as Repository Destination**.
+
+5. If VS Code says that GitHub "wants to sign in", click **Allow**.
+
+6. If a different window asks you to sign in to GitHub, choose to sign in with your browser.
+
+7. If your web browser opens, sign in to GitHub and approve the request.
+
+8. If the browser asks to open VS Code, say yes.
+
+9. When VS Code asks if you want to open the repository, click **Open**.
+
+10. If VS Code asks whether you trust the authors, say yes. This is our own repository.
+
+11. Open the **View** menu and click **Explorer**.
+
+    **You should see:** `README.md` in the list of files on the left. Files from other pairs may be there too. The bottom left corner of the window says `main`, the branch you are on.
+
+</Steps>
+
+Later, VS Code may ask to "periodically run git fetch". Click **No**. In this lesson, you get new changes yourself.
+
+<Aside type="caution" title="Question for the owner">
+	We haven't done this lesson in VS Code or on GitHub. On a Mac, we ran the Git commands behind the buttons, as both students, with a stand-in for GitHub on the same laptop. The conflict came up where this page says, and both students ended with the same file. Do the buttons work as written, on Windows and on a Mac?
+</Aside>
+
+<SectionHeading name="Add a new file" />
+
+**Who:** Student A. Student B watches.
+
+<Steps>
+
+1. In the bottom left corner of VS Code, click `main`. A list opens at the top.
+
+2. Click **Create new branch...**.
+
+3. Type `ab-add-snacks` and press Enter.
+
+   **You should see:** `ab-add-snacks` in the bottom left corner.
+
+4. In the list of files, right-click the empty space under the last file and click **New File...**.
+
+5. Type `snacks-ab-cd.txt` and press Enter.
+
+6. Type these three lines in the new file:
+
+   ```txt
+   Snacks for our next competition
+   Fruit: pick one
+   Drink: water
+   ```
+
+7. Open the **File** menu and click **Save**.
+
+8. Open the **View** menu and click **Source Control**. This is where you work with Git.
+
+   **You should see:** `snacks-ab-cd.txt` under **Changes**.
+
+9. In the message box, type `Add a snack list`. A good message says what changed.
+
+10. Click **Commit**.
+
+11. VS Code says there are no staged changes. To stage a file is to pick it for the commit. Click **Yes** to stage everything and commit it.
+
+    **You should see:** the **Commit** button is now **Publish Branch**.
+
+12. Click **Publish Branch**. So far, your branch is only on your laptop. This sends it to GitHub.
+
+</Steps>
+
+<SectionHeading name="Open a pull request" />
+
+**Who:** the first time, Student A. Student B waits to hear that it's ready to review. Later, whoever the step names.
+
+<Steps>
+
+1. In your web browser, open the link from the software mentor.
+
+2. Look for a yellow banner with your branch's name in it. Click **Compare & pull request** in that banner.
+
+3. Near the top, check that **base** is `main`. That is where your changes will go.
+
+4. In the title box, say what you changed.
+
+5. In the description box, say why, in a sentence.
+
+6. Click **Create pull request**.
+
+   **You should see:** a page with your title at the top.
+
+7. Tell your partner it's ready to review.
+
+</Steps>
+
+<SectionHeading name="Review a pull request" />
+
+**Who:** the first time, Student B. Student A waits to hear that it's approved, because you can't approve your own. Later, whoever the step names.
+
+<Steps>
+
+1. In your web browser, open the link from the software mentor.
+
+2. Click **Pull requests**.
+
+3. Click your partner's pull request.
+
+4. Read the description. If you can't tell why they made the change, ask.
+
+5. Click **Files changed**.
+
+   **You should see:** the lines your partner changed. Green lines are new. Red lines are gone.
+
+6. Read every line. If something is wrong, ask your partner to fix it before you go on.
+
+7. Click **Review changes**.
+
+   <Aside type="caution" title="Question for the owner">
+   GitHub's guide uses the name "Review changes", but GitHub changed this page in January 2026. Does the button still say that?
+   </Aside>
+
+8. Pick **Approve**.
+
+9. Click **Submit review**.
+
+10. Tell your partner you approved it.
+
+</Steps>
+
+<SectionHeading name="Merge a pull request" />
+
+**Who:** the first time, Student A. Student B waits to hear that it's merged. Later, whoever the step names.
+
+<Steps>
+
+1. Go to your own pull request on GitHub and refresh the page.
+
+   **You should see:** your partner approved your changes.
+
+2. Near the bottom, click **Merge pull request**.
+
+3. Click **Confirm merge**.
+
+   **You should see:** the word **Merged** near the title.
+
+4. Click **Delete branch**. This removes the branch from GitHub. Your changes are safe in `main`.
+
+5. Tell your partner it's merged.
+
+</Steps>
+
+<SectionHeading name="Change the same line" />
+
+**Who:** both students, at the same time. Start after Student A has merged the new file.
+
+Now you cause a conflict on purpose. You both change line 2 of the file, each in your own way:
+
+| | Student A | Student B |
+| --- | --- | --- |
+| Branch | `ab-oranges` | `cd-bananas` |
+| Line 2 | `Fruit: oranges` | `Fruit: bananas` |
+| Message | `Pick oranges` | `Pick bananas` |
+
+<Steps>
+
+1. In VS Code, click the branch name in the bottom left corner.
+
+2. Click `main` in the list, not `origin/main`, which is GitHub's copy. If you are already on `main`, that's fine.
+
+3. Open the **View** menu and click **Command Palette**.
+
+4. Type `Git: Pull` and press Enter. To pull is to get the newest changes from GitHub.
+
+5. Open the **View** menu and click **Explorer**.
+
+   **You should see:** `snacks-ab-cd.txt` in the list of files.
+
+6. Wait until you both see the file. You have to start from the same version.
+
+7. Click `main` in the bottom left corner.
+
+8. Click **Create new branch...**.
+
+9. Type your branch name from the table and press Enter.
+
+10. In the list of files, click `snacks-ab-cd.txt`.
+
+11. Change line 2 to yours from the table. Leave the other lines alone.
+
+12. Open the **File** menu and click **Save**.
+
+13. Open the **View** menu and click **Source Control**.
+
+14. In the message box, type your message from the table.
+
+15. Click **Commit**. If VS Code says there are no staged changes, click **Yes**.
+
+16. Click **Publish Branch**.
+
+17. [Open a pull request](#open-a-pull-request) for your branch, then come back here.
+
+18. Wait until you both have a pull request open. Don't merge yet.
+
+</Steps>
+
+<SectionHeading name="Merge the first change" />
+
+**Who:** Student B starts, once both pull requests are open. Student A waits to hear that it's approved.
+
+<Steps>
+
+1. **Student B:** [review Student A's pull request](#review-a-pull-request), then come back here.
+
+   **You should see:** on **Files changed**, `Fruit: pick one` in red and `Fruit: oranges` in green.
+
+2. **Student A:** [merge your pull request](#merge-a-pull-request), then come back here.
+
+3. **Student B:** when you hear that it's merged, open your own pull request on GitHub and refresh the page.
+
+   **You should see:** near the bottom, a message that your branch has a conflict. GitHub won't let you merge it.
+
+</Steps>
+
+This is the conflict. Nothing is broken. A person has to choose what the line should say.
+
+<SectionHeading name="Fix the conflict" />
+
+**Who:** Student B starts, once your pull request shows the conflict. Student A sits beside you, so that you can decide together.
+
+Don't use the **Resolve conflicts** button on GitHub. Fix it in VS Code, because that's where you can test robot code before you send it.
+
+First, get Student A's change onto your laptop.
+
+<Steps>
+
+1. In VS Code, click `cd-bananas` in the bottom left corner.
+
+2. Click `main` in the list, not `origin/main`.
+
+3. Open the **View** menu and click **Command Palette**.
+
+4. Type `Git: Pull` and press Enter.
+
+5. Click `main` in the bottom left corner.
+
+6. Click `cd-bananas` in the list, not `origin/cd-bananas`. You are back on your own branch.
+
+</Steps>
+
+Next, merge `main` into your branch. The conflict shows up on your laptop, where you can fix it.
+
+<Steps>
+
+1. Open the **View** menu and click **Command Palette**.
+
+2. Type `Git: Merge` and click **Git: Merge...**.
+
+3. Click `main` in the list.
+
+   **You should see:** a message that there are merge conflicts.
+
+4. Open the **View** menu and click **Source Control**.
+
+5. Under **Merge Changes**, click `snacks-ab-cd.txt`.
+
+   **You should see:** both versions of line 2, with markers around them:
+
+   ```txt
+   Snacks for our next competition
+   <<<<<<< HEAD (Current Change)
+   Fruit: bananas
+   =======
+   Fruit: oranges
+   >>>>>>> main (Incoming Change)
+   Drink: water
+   ```
+
+   `HEAD` and **Current** mean the branch you are on, so that's your line. **Incoming** is the branch you are merging in, so that's Student A's line from `main`.
+
+   You don't need the **Resolve in Merge Editor** button. It does the same job for bigger conflicts.
+
+6. In the small row of links just above the markers, click **Accept Both Changes**.
+
+   **You should see:** four lines, with no markers left:
+
+   ```txt
+   Snacks for our next competition
+   Fruit: bananas
+   Fruit: oranges
+   Drink: water
+   ```
+
+7. Open the **File** menu and click **Save**.
+
+8. In Source Control, move the mouse over `snacks-ab-cd.txt` under **Merge Changes** and click its **+**. This tells Git that you fixed the file.
+
+   **You should see:** the file move to **Staged Changes**.
+
+9. Click **Continue**. Keep the message that is already in the box.
+
+10. Click **Sync Changes**. This sends your fix to GitHub.
+
+11. If VS Code says it will pull and push commits, click **OK**.
+
+</Steps>
+
+In robot code, keeping both lines is often wrong. If you both changed the same number, only one can stay. Talk to the person who wrote the other line, then use **Accept Current Change** or **Accept Incoming Change**, or delete the markers and type the right line yourself.
+
+<SectionHeading name="Merge the second change" />
+
+**Who:** Student B starts, once the fix is on GitHub. Student A waits to hear that it's ready to review.
+
+<Steps>
+
+1. **Student B:** on GitHub, refresh your pull request.
+
+   **You should see:** the message about the conflict is gone.
+
+2. **Student B:** tell Student A it's ready to review.
+
+3. **Student A:** [review Student B's pull request](#review-a-pull-request), then come back here.
+
+   **You should see:** on **Files changed**, `Fruit: bananas` in green. Your oranges are still there.
+
+4. **Student B:** [merge your pull request](#merge-a-pull-request), then come back here.
+
+5. **Both students:** once it's merged, in VS Code, click the branch name in the bottom left corner.
+
+6. **Both students:** click `main` in the list, not `origin/main`.
+
+7. **Both students:** open the **View** menu and click **Command Palette**.
+
+8. **Both students:** type `Git: Pull` and press Enter.
+
+9. **Both students:** open the **View** menu and click **Explorer**.
+
+10. **Both students:** click `snacks-ab-cd.txt`.
+
+    **You should see:** the same four lines on both laptops, with bananas and oranges.
+
+</Steps>
+
+## Done when
+
+- Both laptops are on `main`, and `snacks-ab-cd.txt` has the same four lines on each.
+- All three of your pull requests say **Merged** on GitHub.
+- You can each explain why there was a conflict.
+
+Leave the file in the repository. The next pair makes their own.
+
+## If it doesn't work
+
+- **VS Code can't find the repository when you clone it.** Check that you accepted the invitation. Then click the person icon at the bottom left, and check that you are signed in to the right GitHub account.
+- **VS Code says a file or branch already exists.** Someone with your initials did this lesson before. Add a number, such as `ab2`, and tell your partner.
+- **VS Code says "Can't push refs to remote" when you click Publish Branch.** GitHub already has a branch with that name. Don't pull, even though the message suggests it. In the Command Palette, type `Git: Rename Branch` and press Enter. Add a number to the name and press Enter. Then click **Publish Branch** again. If it still fails, stop and ask the software mentor. GitHub may be blocking a private email address in your commit.
+- **You changed a file while on `main`, but haven't committed.** Make your new branch now. Your changes come with you.
+- **You committed to `main`.** Don't click **Sync Changes**. Ask the software mentor.
+- **VS Code tells you to configure your "user.name" and "user.email".** Do [Hide your email address](/procedures/set-up-your-laptop/#hide-your-email-address), then commit again.
+- **There is no yellow banner on GitHub.** On the repository's main page, open the branch menu above the list of files and pick your branch. The banner should appear.
+- **The merge button on GitHub says something else, such as "Squash and merge".** Click the arrow beside it and pick **Create a merge commit**.
+- **There is no conflict.** One of you started from a different version, or changed a different line. Do [Change the same line](#change-the-same-line) again, with new branch names and different fruit.
+- **You made a mess while fixing the conflict, and haven't clicked Continue.** In the Command Palette, type `Git: Abort Merge` and press Enter. That undoes the merge. Then start again from `Git: Merge`.
+- **Still stuck?** Ask the software mentor. Say which student you are, which step you are on, and what you see.

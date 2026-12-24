@@ -29,6 +29,9 @@ const sentencesOf = async (file) => {
 	return blocks.flatMap((block) => text(page(block)).split(/(?<=[.!?:]) /));
 };
 
+/** The first list after a heading, such as the steps of a section. */
+const listAfter = (page, heading) => page(heading).parent().nextAll('ol, ul, .sl-steps').first();
+
 /** Each position was found (not -1), and they go up. */
 const assertInOrder = (positions, missing) => {
 	assert.ok(!positions.includes(-1), missing);
@@ -173,11 +176,40 @@ test('the new motor controller page gives 20 A for a NEO 550 and 50 A for the dr
 	}
 });
 
-const baseCode = 'lessons/set-up-base-robot-code/index.html';
+const lessons = ['work-together-in-git', 'set-up-base-robot-code', 'make-a-new-subsystem', 'find-a-problem-using-a-log'];
 
-test('the base code lesson is in the menu, after the procedures and before Learn Java', async () => {
-	await assertMenuOrder(baseCode, ['/procedures/new-motor-controller/', '/lessons/set-up-base-robot-code/', '/learn-java/']);
+test('the four lessons are in the menu in order, after the procedures and before Learn Java', async () => {
+	await assertMenuOrder('learn-java/index.html', ['/procedures/new-motor-controller/', ...lessons.map((name) => `/lessons/${name}/`), '/learn-java/']);
 });
+
+const gitLesson = 'lessons/work-together-in-git/index.html';
+
+test('the Git lesson says what never goes in a public repository, and who to tell, before the first commit', async () => {
+	const firstCommit = /^Click Commit\.$/;
+	await assertWarnsBefore(gitLesson, [/\bnever\b/i, /robot code/i, /robot values/i, /strategy/i, /public repository/i], firstCommit);
+	await assertWarnsBefore(gitLesson, [/tell the software mentor/i, /at once|right away|immediately/i], firstCommit);
+});
+
+test('the Git lesson lists what never to commit to any repository', async () => {
+	const list = text(listAfter(await readPage(gitLesson), '#what-never-to-commit'));
+	for (const idea of [/password/i, /login/i, /\bkeys?\b/i, /personal/i, /build output/i]) assert.match(list, idea);
+});
+
+test('the Git lesson has a part for each student in both the sections that merge a change', async () => {
+	const page = await readPage(gitLesson);
+	for (const section of ['#merge-the-first-change', '#merge-the-second-change']) {
+		const steps = text(listAfter(page, section));
+		for (const student of ['Student A:', 'Student B:']) assert.ok(steps.includes(student), `${section} ${student}`);
+	}
+});
+
+test('the Git lesson never gives the address of a repository, because the practice one is private', async () => {
+	// The HTML has the links, the text and what the copy buttons copy.
+	const html = (await readPage(gitLesson))('main').html();
+	assert.doesNotMatch(html.replaceAll('docs.github.com', ''), /github\.com|git@/i);
+});
+
+const baseCode = 'lessons/set-up-base-robot-code/index.html';
 
 test("the base code lesson links to AdvantageKit's template and to the laptop page for WPILib 2026", async () => {
 	const page = await readPage(baseCode);
@@ -191,18 +223,13 @@ test('the base code lesson says not to deploy the template before it opens the p
 
 test('the base code lesson follows the joystick through each file in order', async () => {
 	const page = await readPage(baseCode);
-	const steps = text(page('#follow-a-joystick-movement').parent().nextAll('ol, .sl-steps').first());
+	const steps = text(listAfter(page, '#follow-a-joystick-movement'));
 	const files = ['Robot', 'RobotContainer', 'DriveCommands', 'Drive', 'Module', 'ModuleIO', 'ModuleIOSim'];
 	const positions = files.map((file) => steps.search(new RegExp(`\\b${file}\\.java`)));
 	assertInOrder(positions, `missing a file: ${positions}`);
 });
 
 const subsystemLesson = 'lessons/make-a-new-subsystem/index.html';
-
-test('the subsystem lesson is in the menu, between the base code lesson and the log lesson', async () => {
-	const lessons = ['set-up-base-robot-code', 'make-a-new-subsystem', 'find-a-problem-using-a-log'];
-	await assertMenuOrder(subsystemLesson, lessons.map((name) => `/lessons/${name}/`));
-});
 
 /** The snippet file, the way a student gets it from the copy button. */
 const readSnippets = async () => {
@@ -256,10 +283,6 @@ test('the subsystem lesson says never to deploy before it makes the SPARK versio
 });
 
 const logLesson = 'lessons/find-a-problem-using-a-log/index.html';
-
-test('the log lesson is in the menu, after the base code lesson and before Learn Java', async () => {
-	await assertMenuOrder(logLesson, ['/lessons/set-up-base-robot-code/', '/lessons/find-a-problem-using-a-log/', '/learn-java/']);
-});
 
 test('the log lesson says to keep our logs private before it downloads one from a robot', async () => {
 	await assertWarnsBefore(logLesson, [/\b(don't|do not|never|keep)\b/i, /\blogs?\b/i, /\b(public|private|post)/i], /Download Logs/);

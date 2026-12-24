@@ -14,7 +14,11 @@ status:
       state: not yet tested
     - name: Set the CAN ID and a test limit
       state: not yet tested
-    - name: Wire the motor and power
+    - name: Connect a SPARK MAX to its motor
+      state: not yet tested
+    - name: Connect a SPARK Flex to its motor
+      state: not yet tested
+    - name: Wire the power
       state: not yet tested
     - name: Spin the motor
       state: not yet tested
@@ -335,9 +339,11 @@ A new controller has ID 0, and this app won't run its motor until you change it.
 
 </Steps>
 
-<SectionHeading name="Wire the motor and power" />
+<SectionHeading name="Connect a SPARK MAX to its motor" />
 
-Do this on a table, not on the robot. Leave the CAN wires unconnected until after the first spin.
+Do this section for a SPARK MAX with a NEO or NEO 550. For a SPARK Flex, skip to [Connect a SPARK Flex to its motor](#connect-a-spark-flex-to-its-motor).
+
+Work on a table, not on the robot.
 
 <Steps>
 
@@ -347,59 +353,83 @@ Do this on a table, not on the robot. Leave the CAN wires unconnected until afte
 
 3. Take everything off the motor's shaft.
 
-4. Do the steps for your controller.
+4. Look at the ends of the three thick wires on the motor and on the controller. If they don't have connectors that fit together, stop and ask the software mentor.
 
-   <Tabs>
-   <TabItem label="SPARK MAX">
+5. Push the red connectors together. The controller's red wire comes out next to the letter **A**.
 
-   1. Look at the ends of the three thick wires on the motor and on the controller. If they don't have connectors that fit together, stop and ask the software mentor.
-   2. Push the red connectors together. The controller's red wire comes out next to the letter **A**.
-   3. Push the black connectors together. The controller's black wire comes out next to the letter **B**.
-   4. Push the white connectors together. The controller's white wire comes out next to the letter **C**.
-   5. Plug the motor's small encoder cable into the port marked **ENCODER**. The motor won't spin without it.
+6. Push the black connectors together. The controller's black wire comes out next to the letter **B**.
 
-   </TabItem>
-   <TabItem label="SPARK Flex">
+7. Push the white connectors together. The controller's white wire comes out next to the letter **C**.
 
-   1. Line up the round metal contacts and the small data connector on the SPARK Flex and the NEO Vortex.
-   2. Press them together by hand until the two bodies meet. A small gap on the side away from the contacts is normal.
-   3. Put in all four screws. Never run the motor without them, and don't use them to pull the two bodies together.
-   4. Tighten them a little at a time, in a crisscross pattern, until they are tight.
+8. Plug the motor's small encoder cable into the port marked **ENCODER**. The motor won't spin without it.
 
-   This page doesn't cover a NEO or NEO 550 on a SPARK Flex. That needs a part called the SPARK Flex Dock.
+9. Skip to [Wire the power](#wire-the-power).
 
-   </TabItem>
-   </Tabs>
+</Steps>
 
-   <Aside type="caution" title="Question for the owner">
-   Which connectors do we use on motor wires and power wires? REV says [Anderson Powerpoles](https://docs.revrobotics.com/brushless/tips/anderson-connectors) are a popular choice.
-   </Aside>
+<SectionHeading name="Connect a SPARK Flex to its motor" />
 
-5. Find the controller's power wires. They are the thick red wire next to **+** or **V+**, and the thick black wire next to **-** or **V-**.
+Do this section for a SPARK Flex with a NEO Vortex. If you just connected a SPARK MAX, skip to [Wire the power](#wire-the-power).
 
-6. Look at their ends. If they already have connectors on them, stop and ask the software mentor. If not, each wire needs about 0.5 inch (12 mm) of bare metal.
+This page doesn't cover a NEO or NEO 550 on a SPARK Flex. That needs a part called the [SPARK Flex Dock](https://docs.revrobotics.com/brushless/spark-flex/overview/dock).
 
-7. If the metal isn't bare, take off that much of the plastic with the wire stripper. Use the notch marked with the wire's size, so you don't cut the metal. REV's power wires are 12 AWG. Don't cut the wires short. They can't be replaced.
+Work on a table, not on the robot.
 
-8. Find an empty pair of large terminals on the PDH, one red and one black, with levers on them.
+<Steps>
 
-9. Lift the red terminal's lever.
+1. Turn off the main breaker.
 
-10. Push the red wire all the way in.
+2. Unplug the battery.
 
-11. Push the lever down.
+3. Take everything off the motor's shaft.
 
-12. Do the same with the black wire and the black terminal.
+4. Line up the round metal contacts and the small data connector on the SPARK Flex and the NEO Vortex.
 
-13. Tug each wire gently.
+5. Press them together by hand until the two bodies meet. A small gap on the side away from the contacts is normal.
+
+6. Put in all four screws. Never run the motor without them, and don't use them to pull the two bodies together.
+
+7. Tighten them a little at a time, in a crisscross pattern, until they are tight.
+
+</Steps>
+
+<SectionHeading name="Wire the power" />
+
+Do this section for both controllers. Leave the CAN wires unconnected until after the first spin.
+
+<Aside type="caution" title="Question for the owner">
+	Which connectors do we use on motor wires and power wires? REV says [Anderson Powerpoles](https://docs.revrobotics.com/brushless/tips/anderson-connectors) are a popular choice.
+</Aside>
+
+<Steps>
+
+1. Check that the main breaker is off and the battery is unplugged.
+
+2. Find the controller's power wires. They are the thick red wire next to **+** or **V+**, and the thick black wire next to **-** or **V-**.
+
+3. Look at their ends. If they already have connectors on them, stop and ask the software mentor. If not, each wire needs about 0.5 inch (12 mm) of bare metal.
+
+4. If the metal isn't bare, take off that much of the plastic with the wire stripper. Use the notch marked with the wire's size, so you don't cut the metal. REV's power wires are 12 AWG. Don't cut the wires short. They can't be replaced.
+
+5. Find an empty pair of large terminals on the PDH, one red and one black, with levers on them.
+
+6. Lift the red terminal's lever.
+
+7. Push the red wire all the way in.
+
+8. Push the lever down.
+
+9. Do the same with the black wire and the black terminal.
+
+10. Tug each wire gently.
 
     **You should see:** no wire moves, and no loose strands stick out. If one does, take that wire out and put it in again.
 
-14. Look at the breaker beside that pair of terminals. Check that it says 40, and that it is pushed all the way in.
+11. Look at the breaker beside that pair of terminals. Check that it says 40, and that it is pushed all the way in.
 
-15. Clamp or bolt the motor down by its mount or its front face. Keep clamps and wires off the part that spins. If you put bolts into the front of a SPARK Flex, they must go in no more than 0.25 inch, or they will damage it.
+12. Clamp or bolt the motor down by its mount or its front face. Keep clamps and wires off the part that spins. If you put bolts into the front of a SPARK Flex, they must go in no more than 0.25 inch, or they will damage it.
 
-16. Ask someone who didn't do the wiring to follow each wire from end to end.
+13. Ask someone who didn't do the wiring to follow each wire from end to end.
 
     **You should see:** **+** goes to the red PDH terminal, and **-** goes to the black one. On a SPARK MAX, **A**, **B** and **C** go to the motor's red, black and white wires. Read the letters too, because the power wires and the motor wires share two colors.
 
@@ -506,7 +536,7 @@ If your motor or job isn't here, ask the software mentor.
 	Is 50 A also right for a NEO Vortex? REV suggests 80 A for it. What counts as a light load? What limit do we use for a NEO on an arm or a lift? Is "the part that holds game pieces" right for the magazine?
 </Aside>
 
-Don't skip this. With no limit in our code, the controller goes back to 80 A, and a NEO 550 held still at 80 A failed in about 2 seconds in REV's test.
+Don't skip this. With no limit in our code, the controller goes back to 80 A, and a NEO 550 held still at 80 A failed in about 2 seconds in REV's test. The breaker won't save the motor. It trips too slowly, because its job is to prevent electrical fires.
 
 <Steps>
 
@@ -553,6 +583,8 @@ Don't skip this. With no limit in our code, the controller goes back to 80 A, an
 3. If the robot has air tanks, springs or stretched tubing, ask a mentor to release them. Every air gauge has to read 0.
 
 4. Put the motor and controller in place. If you used a spare motor on the table, use the real one now.
+
+   - **SPARK Flex:** the motor and controller go on as one piece. If they aren't joined yet, do steps 4 to 7 of [Connect a SPARK Flex to its motor](#connect-a-spark-flex-to-its-motor) first. Bolts into its front must go in no more than 0.25 inch, or they will damage it.
 
 5. Connect the motor and power the same way you did on the table.
 
@@ -701,11 +733,38 @@ Don't do this section for a swerve module. The swerve page has its own first run
 
 ## If it doesn't work
 
+### What the light means
+
+Before you touch a wire or a screw, turn off the main breaker, then unplug the battery and the USB cable.
+
+| Light | What it means | What to do |
+| --- | --- | --- |
+| Slow blink, magenta or cyan | Nothing is wrong. The controller has power and is waiting. | Carry on. |
+| Slow blink, yellow or blue | The motor type is wrong. | Don't run the motor. Turn off the main breaker and unplug the battery. Then do [Set the CAN ID and a test limit](#set-the-can-id-and-a-test-limit) again. |
+| Blue and orange, in turns | There is no main power. | If only the USB cable is plugged in, this is normal. If the main breaker is on, check the power wires and the breaker. |
+| Orange and magenta, in turns | The controller can't read the motor's sensor. | On a SPARK MAX, check the encoder cable. On a SPARK Flex, check the four screws. |
+| Red and yellow, in turns | There is a problem on the CAN bus. | Check the CAN wires and their colors. |
+| Orange and cyan, in turns | There may be a short circuit or too much current. | Turn off the main breaker right away. Check every wire before you try again. |
+| Orange and red, in turns, on a SPARK Flex | The firmware isn't made for this controller. | Ask the software mentor before you do [Use recovery mode](#use-recovery-mode), because it erases every setting. Afterward, set the CAN ID and the test limit again. |
+| Dark or dim, with the USB cable plugged in | A firmware update didn't finish. | Do [Use recovery mode](#use-recovery-mode). |
+
+### Problems with the app
+
 - **The app doesn't show the controller.** Unplug the USB cable and plug it back in. Turn the USB-C plug over. Try a USB-A to USB-C cable that carries data. Check that you have internet, and close the older REV Hardware Client.
+- **The app doesn't show a controller in recovery mode, on a Mac.** Check that the app is in your **Applications** folder. It can't see the controller from any other folder.
+- **The app says "No DFU Drivers Found", on Windows.** Click **Install Drivers**. You need an administrator account on the computer.
+- **The app says "Outdated REV Device".** The firmware is too old for this app. Do [Use recovery mode](#use-recovery-mode).
+- **The app says it is read-only.** Click **Take Control**.
+- **The app says "Robot Heartbeat Detected".** A robot is still sending the controller messages over its CAN wires. Don't run the motor from the app. Turn off the main breaker, and unplug the battery and the USB cable. Unplug the controller's CAN wires, then start [Spin the motor](#spin-the-motor) again from the top.
+
+### Problems with the CAN ID
+
 - **You typed the wrong CAN ID.** Type the right one, press Enter and save again. The app's **Undo** does not undo a CAN ID.
 - **You changed the wrong controller.** Set that one back to the number on its label, and save.
-- **The app says "CAN ID already in use for this device type".** Another controller that is connected right now has that number. Check the labels and `CANIds`. The app can't warn you about a controller that isn't connected.
+- **The app says "CAN ID already in use for this device type".** Another controller that is connected right now has that number. A SPARK MAX and a SPARK Flex can't share a number either. Check the labels and `CANIds`. The app can't warn you about a controller that isn't connected.
 - **The ID went back to the old number.** It wasn't saved. Do [Set the CAN ID and a test limit](#set-the-can-id-and-a-test-limit) again, and don't skip the round orange button.
+### Problems with the motor
+
 - **The motor won't spin on the table.** Click **Stop Motor**. Check that the CAN ID isn't 0. The app says "No 12V Detected" if main power is off. If both are fine:
 
   1. Turn off the main breaker.
@@ -715,12 +774,8 @@ Don't do this section for a swerve module. The swerve page has its own first run
   5. Start [Spin the motor](#spin-the-motor) again from the top.
 
 - **The motor turns the wrong way on the robot.** Disable the robot. Turn off the main breaker and unplug the battery. With the software mentor, find `inverted` for this controller in the code and change it. Two motors that move one mechanism, or a sensor, may need a different fix. Then do [Put it on the robot](#put-it-on-the-robot) again, from the step where you plug the USB cable into the controller. Never swap motor wires to fix it.
-- **The light changes between two colors.** Find it here. Before you touch a wire or a screw, turn off the main breaker, then unplug the battery and the USB cable.
+- **The Driver Station warns about the controller's type.** The code has the wrong name for it. Do [Set the current limit in code](#set-the-current-limit-in-code) again, and check the type on the line that creates the controller.
 
-  - **Blue and orange:** there is no main power. That is normal when only the USB cable is plugged in. If the main breaker is on, check the power wires and the breaker.
-  - **Orange and magenta:** the controller can't read the motor's sensor. On a SPARK MAX, check the encoder cable. On a SPARK Flex, check the four screws.
-  - **Red and yellow:** there is a problem on the CAN bus. Check the CAN wires and their colors.
-  - **Orange and cyan:** there may be a short circuit or too much current. Check every wire before you try again.
-  - **Orange and red, on a SPARK Flex:** the firmware isn't made for this controller. Ask the software mentor before you do [Use recovery mode](#use-recovery-mode), because it erases every setting. Afterward, set the CAN ID and the test limit again.
+### Still stuck?
 
-- **Still stuck?** Ask the software mentor. Say which step you are on and what you see.
+Ask the software mentor. Say which step you are on and what you see.

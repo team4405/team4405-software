@@ -55,7 +55,7 @@ Answer now:
 - **Pick a CAN ID:** will `CANIds` say which bus a controller is on? Two buses can use the same ID. Do we want that, or a different ID for every controller?
 - **Pick a CAN ID:** what do we make labels with?
 - **Take out the old controller:** how do we hold up an arm or a lift while its motor is out?
-- **Wire the motor and power:** which connectors do we use on motor wires and power wires?
+- **Wire the power:** which connectors do we use on motor wires and power wires?
 - **Spin the motor:** is 0.1 right for the first spin? With nothing on the shaft, a NEO 550 could turn at about 1,100 RPM.
 - **Set the current limit in code:** is 50 A also right for a NEO Vortex? REV suggests 80 A.
 - **Set the current limit in code:** what counts as a light load? What limit do we use for a NEO on an arm or a lift?

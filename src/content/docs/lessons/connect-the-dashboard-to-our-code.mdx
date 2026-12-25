@@ -1,6 +1,6 @@
 ---
 title: "Lesson 6: Connect the dashboard to our code"
-description: Add code that warns the drivers about an unplugged motor, runs a mechanism from the dashboard, switches tabs and stores the layout.
+description: Add code that warns the drivers about an unplugged motor, zeroes the gyro, runs a mechanism from the dashboard, switches tabs and stores the layout.
 learn: how to make robot code send warnings, buttons and the layout itself to the drivers' dashboard
 status:
   owner: Software mentor
@@ -8,6 +8,8 @@ status:
     - name: Notice an unplugged motor
       state: not yet tested
     - name: Test the warning
+      state: not yet tested
+    - name: Zero the gyro from the dashboard
       state: not yet tested
     - name: Add a button for testing
       state: not yet tested
@@ -37,6 +39,8 @@ The code here is for WPILib 2026. It won't build in WPILib 2027, where many of t
 - The project from Lesson 3, with a conveyor that works in simulation
 - The dashboard from Lesson 5
 - [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026), which includes Elastic 2026.1.1
+- [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- A keyboard or game controller
 
 Only for the last section:
 
@@ -240,17 +244,53 @@ A warning you have never seen work isn't worth much. You can't unplug a pretend 
 
     <Image src={alert} alt="The Teleoperated tab, with a large Alerts widget under Time left and Battery. It has a red X and says: Conveyor motor is disconnected." />
 
-12. Close the simulation window. Leave Elastic open.
+</Steps>
 
-13. In `ConveyorIOSim.java`, change `false` back to `true`.
+The warning says what is wrong. The pre-match check on the **Autonomous** tab should show it too:
 
-14. Save the file.
+<Steps>
 
-15. Start the simulation again.
+1. Click the **Autonomous** tab.
 
-    **You should see:** Elastic connects by itself, and the **Alerts** widget is empty. An empty one means nothing is wrong.
+2. Click **Add Widget**.
 
-16. In Elastic, open the **File** menu and click **Save**.
+3. Clear the **Search** box and type `Conveyor/Connected`.
+
+4. Click `AdvantageKit`, then `Conveyor`, to open them. Skip any that are already open.
+
+5. Drag `Connected` onto an empty part of the grid.
+
+6. Click **Close**.
+
+7. Right-click the bar of the new widget and click **Edit Properties**.
+
+8. In the **Title** box, replace the name with `Conveyor` and press Enter.
+
+9. Click **Close**.
+
+   **You should see:** a red box named "Conveyor".
+
+</Steps>
+
+Now plug the motor back in:
+
+<Steps>
+
+1. Close the simulation window. Leave Elastic open.
+
+2. In `ConveyorIOSim.java`, change `false` back to `true`.
+
+3. Save the file.
+
+4. Start the simulation again.
+
+   **You should see:** Elastic connects by itself, and the **Conveyor** box turns green.
+
+5. Click the **Teleoperated** tab.
+
+   **You should see:** the **Alerts** widget is empty. An empty one means nothing is wrong.
+
+6. Open the **File** menu and click **Save**.
 
 </Steps>
 
@@ -258,9 +298,11 @@ A warning you have never seen work isn't worth much. You can't unplug a pretend 
 	We haven't done the steps on this page in VS Code, the desktop app or the simulation window. On a Mac, we built this code and ran it from the command line, and did the Elastic steps in the web version of the same Elastic. The picture comes from that. Do the steps before [Use it with the 2026 robot](#use-it-with-the-2026-robot) work as written in the apps, on Windows and on a Mac? Does the warning show up when you unplug a real SPARK MAX?
 </Aside>
 
-<SectionHeading name="Add a button for testing" />
+<SectionHeading name="Zero the gyro from the dashboard" />
 
-In the pit, you often want to run one mechanism to see if it works. A button on the dashboard does that without using up one on the driver's controller.
+The gyro knows how far the robot has turned, but not which way it was facing at the start. If that is wrong, pushing the stick forward sends the robot the wrong way. To zero the gyro is to tell the robot that it is facing 0 degrees right now.
+
+The drivers do this before a match, if they need to. So the button goes on the **Autonomous** tab, beside the other checks.
 
 First, the code:
 
@@ -283,15 +325,97 @@ First, the code:
 6. Add these lines above it:
 
    ```java
+   // Zero the gyro from the dashboard, even while disabled
+   SmartDashboard.putData(
+       "Zero Gyro",
+       Commands.runOnce(
+               () -> drive.setPose(new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
+               drive)
+           .ignoringDisable(true));
+   ```
+
+   It keeps the robot's place on the field, and changes only the way it faces. The B button on the controller already does the same thing. A robot is disabled before a match, and a disabled robot ignores most commands. `ignoringDisable(true)` lets this one run anyway. That is safe here, because it doesn't move anything.
+
+7. Save the file.
+
+8. Start the simulation again.
+
+</Steps>
+
+Then the button:
+
+<Steps>
+
+1. In Elastic, click the **Autonomous** tab.
+
+2. Click **Add Widget**.
+
+3. Clear the **Search** box and type `Zero Gyro`.
+
+4. Click `SmartDashboard` to open it, unless it is open already.
+
+5. Drag `Zero Gyro` onto an empty part of the grid.
+
+6. Click **Close**.
+
+7. Open the **File** menu and click **Save**.
+
+</Steps>
+
+Now try it:
+
+<Steps>
+
+1. [Show the robot in AdvantageScope](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope), on the **2D Field** tab. Then come back here.
+
+2. In the simulation window, [set up your alliance and your keyboard or controller](/lessons/set-up-base-robot-code/#drive-the-robot) again. Then come back here.
+
+3. In **Robot State**, click **Teleoperated**.
+
+4. Click an empty part of the simulation window.
+
+5. Hold E, or push the right stick to the side, for about half a second.
+
+   **You should see:** in AdvantageScope, the robot turns.
+
+6. In **Robot State**, click **Disabled**.
+
+7. In Elastic, click the **Zero Gyro** button.
+
+   **You should see:** in AdvantageScope, the robot faces right again, even though it is disabled.
+
+</Steps>
+
+<Aside type="caution" title="On a real robot, point it the right way first">
+	The button believes you. If the robot is turned when you press it, forward will be wrong until someone zeroes it again. With this code, 0 degrees means facing straight away from the **blue** alliance's wall. That is true even when you are on the red alliance.
+</Aside>
+
+<SectionHeading name="Add a button for testing" />
+
+In the pit, you often want to run one mechanism to see if it works. A button on the dashboard does that without using up one on the driver's controller.
+
+First, the code:
+
+<Steps>
+
+1. Close the simulation window.
+
+2. In VS Code, open `RobotContainer.java`.
+
+3. Find `// Configure the button bindings`.
+
+4. Add these lines above it:
+
+   ```java
    // Run the conveyor for 3 seconds from the dashboard
    SmartDashboard.putData("Run Conveyor", conveyor.runVolts(6.0).withTimeout(3.0));
    ```
 
    On a controller, the conveyor stops when you let go. You can't hold down a dashboard button, so `withTimeout` stops it after three seconds.
 
-7. Save the file.
+5. Save the file.
 
-8. Start the simulation again.
+6. Start the simulation again.
 
 </Steps>
 
@@ -583,7 +707,8 @@ Skip this section while you do the lesson on your laptop. Come back with the sof
 
 ## Done when
 
-- The warning shows when the code says the motor is disconnected, and goes away when you change it back.
+- When the code says the motor is disconnected, the warning shows and the **Conveyor** box is red. When you change it back, the warning goes away and the box is green.
+- The **Zero Gyro** button turns the robot back to 0 degrees while it is disabled.
 - The **Run Conveyor** button runs the conveyor for three seconds, and does nothing while the robot is disabled.
 - Elastic switches tabs when you change modes.
 - You can remove a widget and get it back with **Download From Robot**.
@@ -593,7 +718,7 @@ Skip this section while you do the lesson on your laptop. Come back with the sof
 
 - **The build says "cannot find symbol".** Read the name after `symbol:`. An `import` line for it is probably missing, or a file isn't saved.
 - **The build says "package frc.robot.util does not exist" or can't find `Elastic`.** Check that `Elastic.java` is in the same folder as `SparkUtil.java`.
-- **Search doesn't find `Alerts` or `Run Conveyor`.** The simulation may be running your old code. Check that every file is saved, then close the simulation and start it again.
+- **Search doesn't find `Alerts`, `Zero Gyro` or `Run Conveyor`.** The simulation may be running your old code. Check that every file is saved, then close the simulation and start it again.
 - **The warning never goes away.** Check that `ConveyorIOSim.java` says `true`, and that you started the simulation again after you saved it.
 - **The conveyor doesn't run when you click the button.** Check that **Robot State** is on **Teleoperated**.
 - **The tab doesn't switch.** Compare the tab's name with the one in `Robot.java`, letter by letter.

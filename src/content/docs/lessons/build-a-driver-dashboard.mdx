@@ -9,6 +9,8 @@ status:
       state: not yet tested
     - name: Build the Autonomous tab
       state: not yet tested
+    - name: Add the pre-match check
+      state: not yet tested
     - name: Build the Teleoperated tab
       state: not yet tested
     - name: Save and lock the layout
@@ -21,6 +23,7 @@ import { Image } from 'astro:assets';
 import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import addWidget from '../../../assets/build-a-driver-dashboard/add-widget.png';
+import preMatchCheck from '../../../assets/build-a-driver-dashboard/pre-match-check.png';
 import teleoperatedTab from '../../../assets/build-a-driver-dashboard/teleoperated-tab.png';
 
 ## When to use this
@@ -89,7 +92,7 @@ This lesson uses the Elastic that comes with WPILib 2026. WPILib 2027 has a newe
 
 <SectionHeading name="Build the Autonomous tab" />
 
-Before a match, the drivers pick what the robot does by itself. They need one box for that. Elastic calls each box a widget.
+The robot sits on the field for a few minutes before a match starts. In that time, this is the tab the drivers look at. First, they pick what the robot does by itself. They need one box for that. Elastic calls each box a widget.
 
 <Steps>
 
@@ -138,6 +141,81 @@ Now check that the choice works.
 6. Click **Disabled**.
 
 </Steps>
+
+<SectionHeading name="Add the pre-match check" />
+
+Before a match, the drivers also need to know that every motor is ready. A swerve robot has two motors for each wheel: one drives it, and one turns it. The template already reports whether the robot can reach each one, so you only have to show it.
+
+First, make a list for each wheel:
+
+<Steps>
+
+1. In Elastic, on the **Autonomous** tab, click **Add Widget**.
+
+2. Click the **Layouts** tab in that box.
+
+3. Drag **List Layout** onto the right side of the grid.
+
+   **You should see:** an empty box named "List Layout".
+
+4. Drag three more onto the grid, so that the four make a square. If one disappears when you let go, it was on top of another. Try again with more space.
+
+5. Click **Close**.
+
+6. Right-click the bar of the top left one and click **Edit Properties**.
+
+7. In the **Title** box, replace the name with `Front Left` and press Enter.
+
+8. Click **Close**.
+
+9. Name the other three the same way: `Front Right`, `Back Left` and `Back Right`. Now they are laid out like the wheels, seen from above.
+
+</Steps>
+
+Next, fill the lists. The code calls each wheel a module, and gives it a number:
+
+| In the code | Your list |
+| --- | --- |
+| `Module0` | Front Left |
+| `Module1` | Front Right |
+| `Module2` | Back Left |
+| `Module3` | Back Right |
+
+<Steps>
+
+1. Click **Add Widget**.
+
+2. Click the **Search** box and type `Connected`.
+
+3. Click `AdvantageKit`, then `Drive`, then `Module0`, to open them. Skip any that are already open.
+
+4. Drag `DriveConnected` into the **Front Left** list.
+
+5. Drag `TurnConnected` into the same list.
+
+   **You should see:** two green boxes in the list. Green means the robot can reach that motor's controller.
+
+6. Do the same for the other three wheels. Use the table to match each module to its list. Scroll down if you can't see them all.
+
+7. Click `Gyro` to open it. It is under `Drive` too.
+
+8. Drag its `Connected` onto an empty part of the grid, not into a list.
+
+9. Click **Close**.
+
+10. Right-click the bar of that last widget and click **Edit Properties**.
+
+11. In the **Title** box, replace the name with `Gyro` and press Enter.
+
+12. Click **Close**.
+
+    **You should see:** eight green boxes, and a red one for the gyro. This simulation has no pretend gyro, so red is right here. On a real robot, it would mean the gyro has a problem.
+
+    <Image src={preMatchCheck} alt="The Autonomous tab. Auto Choices is at the top left, with a red Gyro box under it. On the right, four lists named Front Left, Front Right, Back Left and Back Right each have two green boxes." />
+
+</Steps>
+
+Green doesn't prove that a motor works. It only means the robot can reach its controller. A wheel can still be jammed or loose, so the drivers test the robot too.
 
 <SectionHeading name="Build the Teleoperated tab" />
 
@@ -245,43 +323,54 @@ To change the layout later, open the **Edit** menu and click **Unlock Layout**.
 
 <SectionHeading name="Check it like a driver" />
 
-Before a match, there is time to read the screen. During one, a driver watches the robot. If they look down at all, it is for a second, so a good dashboard follows three rules:
+Before a match, there is time to read the screen. During one, a driver watches the robot. If they look down at all, it is for a second, so a good dashboard follows four rules:
 
 - **Show only what the driver acts on.** If a number wouldn't change what they do, leave it out.
 - **Make it big.** They stand back from the laptop.
 - **Keep the same thing in the same place.** Then they don't have to search for it.
 
+- **Don't use only color.** Some people can't tell red from green. In a box's **Edit Properties**, set **True Icon** to **Checkmark** and **False Icon** to **X**. For a box in a list, open the list's properties and click the arrow beside the box's name first.
+
 Numbers for testing are useful too, but they go on their own tab.
 
 <Steps>
 
-1. Start the clock again, the way you did above.
+1. Click the **Autonomous** tab.
 
 2. Ask your partner to stand two big steps back from the laptop. If you are on your own, step back yourself.
 
 3. Ask them to look at the screen for one second, then look away.
 
-4. Ask them how much time is left, and whether the battery is OK.
+4. Ask them what isn't ready. The answer is the gyro.
 
-5. If they couldn't tell, unlock the layout and make that widget bigger.
+5. Click the **Teleoperated** tab.
 
-6. Try again until one look is enough.
+6. Start the clock again, the way you did above.
 
-7. Save and lock the layout again.
+7. Ask them to look for one second again.
 
-8. In the simulation window, click **Disabled**.
+8. Ask them how much time is left, and whether the battery is OK.
 
-9. Close the simulation window. That stops the program.
+9. If they couldn't tell, unlock the layout and make that widget bigger.
+
+10. Try again until one look is enough.
+
+11. Save and lock the layout again.
+
+12. In the simulation window, click **Disabled**.
+
+13. Close the simulation window. That stops the program.
 
 </Steps>
 
 <Aside type="note" title="In our real robot code">
-	Our 2026 dashboard also has a tab for each mode, and a tab for testing each mechanism. The robot switches the tabs by itself, and the layout is kept with the code. You do all of that in [Lesson 6](/lessons/connect-the-dashboard-to-our-code/).
+	Our 2026 dashboard has these two tabs, and more for testing each mechanism. Its Autonomous tab shows whether every motor and camera is connected. The robot switches the tabs by itself, and the layout is kept with the code. You do that in [Lesson 6](/lessons/connect-the-dashboard-to-our-code/).
 </Aside>
 
 ## Done when
 
 - The robot drove the routine you picked in Elastic.
+- The Autonomous tab has two green boxes for each wheel, and one box for the gyro.
 - **Time left** counts down on the Teleoperated tab.
 - Your layout is still there after you close Elastic and open it again.
 - Someone two steps away can read the time and the battery in one look.
@@ -293,6 +382,8 @@ Numbers for testing are useful too, but they go on their own tab.
 - **Search finds nothing.** The list has only what the robot is sharing now. Check that Elastic says "Connected", and that you spelled the name as it is here.
 - **Add Widget is gray.** The layout is locked. Open the **Edit** menu and click **Unlock Layout**.
 - **You added the wrong widget.** Right-click the bar with its name and click **Remove**.
+- **A list is empty after you drag something to it.** Let go only when the mouse is over the dark part of the list, not its name.
+- **A wheel's box is red.** Check that Elastic says "Connected" at the bottom left. Then remove that list and make it again. You may have dragged the wrong item.
 - **The robot doesn't move in Autonomous.** Check for the green check beside **Example Auto**. Then click **Disabled** and **Autonomous** again.
 - **The clock doesn't start.** Click **Disabled** first, then **Teleop** beside **Match Time**, then **Teleoperated**.
 - **The clock stays at -1 while the robot is enabled.** Save the layout, close Elastic and open it again. This happened to us once.

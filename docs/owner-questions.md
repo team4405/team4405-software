@@ -149,15 +149,15 @@ Has to wait:
 
 Has to wait for a student to try it:
 
-- **Connect Elastic to the simulation:** do the steps work as written in the apps, on Windows and on a Mac?
+- **Connect Elastic to the simulation:** do the steps work as written in the apps? Try Windows first.
 
 ### Connect the dashboard to our code
 
 Has to wait:
 
-- **Test the warning:** do the steps before "Use it with the 2026 robot" work as written in the apps, on Windows and on a Mac?
+- **Test the warning:** do the steps before "Use it with the 2026 robot" work as written in the apps? Try Windows first.
 - **Test the warning:** does the warning show up when you unplug a real SPARK MAX?
-- **Use it with the 2026 robot:** does Elastic show up under Dashboard Type on the drivers' laptop, and does it open the 2026 version?
+- **Use it with the 2026 robot:** is Elastic under Dashboard Type on the drivers' laptop, and which copy opens? **Help**, then **About**, should say 2026.1.1.
 
 ## Other pages
 

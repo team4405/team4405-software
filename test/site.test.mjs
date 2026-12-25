@@ -368,6 +368,14 @@ test("the dashboard lesson says a green box doesn't prove a motor works", async 
 	assert.match(text((await readPage(dashboardLesson))('main')), /Green (doesn't|does not) prove/);
 });
 
+// The simulation shows the Teleop clock button only while Robot State is Disconnected.
+test('the dashboard lesson clicks Disconnected each time, just before it sets the match clock', async () => {
+	const main = text((await readPage(dashboardLesson))('main'));
+	const clicks = [...main.matchAll(/(Disconnected|Disabled|Autonomous|Teleoperated)(?:(?!Disconnected|Disabled|Autonomous|Teleoperated).)*?Teleop\*? beside Match Time/g)];
+	assert.equal(clicks.length, 3);
+	for (const [words, state] of clicks) assert.equal(state, 'Disconnected', words);
+});
+
 const dashboardCodeLesson = 'lessons/connect-the-dashboard-to-our-code/index.html';
 
 test('the dashboard code lesson says never to deploy, and to keep our layout private, before its first step', async () => {
@@ -401,6 +409,16 @@ test('the dashboard code lesson keeps the robot disabled in the section that use
 	const section = text(page('#use-it-with-the-2026-robot').parent().nextUntil('.sl-heading-wrapper'));
 	assert.match(section, /Keep the robot disabled/);
 	assert.match(section, /Don't deploy/);
+});
+
+test("the dashboard code lesson keeps a copy of the laptop's layout before it downloads over it", async () => {
+	const page = await readPage(dashboardCodeLesson);
+	const section = text(page('#use-it-with-the-2026-robot').parent().nextUntil('.sl-heading-wrapper'));
+	assertInOrder([section.indexOf('Save As'), section.indexOf('Download From Robot'), section.indexOf('Full Reload')], 'no copy, or no download');
+});
+
+test('the dashboard code lesson says to zero the gyro only while disabled, before its first step', async () => {
+	await assertWarnsBefore(dashboardCodeLesson, [/\bZero Gyro\b/, /\bonly while\b/i, /\bdisabled\b/i], /Go to File/);
 });
 
 const benchExercises = ['read-the-onboard-gyro', 'run-a-motor-from-our-code', 'hold-a-set-speed'];

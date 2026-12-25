@@ -117,7 +117,7 @@ The words in `[ ]` describe the image for someone who can't see it. The check fa
 - Write a page only if we have our own way of doing the job.
 - Write out every step in order, even the ordinary ones. Link out for background, other options, downloads, and long vendor instructions that change often.
 - Write for the 2027 robot. Where a step differs, add a short note titled "On the 2026 robot". Lessons use AdvantageKit's 2026 template until it has a swerve template for 2027.
-- Give full steps for Windows and Mac. For Linux, link to the official docs.
+- Give full steps for Windows and Mac. Nearly all of our students use Windows, so put its tab first and test those steps first. For Linux, link to the official docs.
 - Open and read a source before you state a fact from it. If you can't confirm something, add a "Question for the owner" note where it comes up.
 - Use short, plain sentences. Readers are high school students, and some are new to this.
 

@@ -36,7 +36,7 @@ In 2026, our drivers used the dashboard mostly before a match. They checked that
 
 We use [Elastic](https://frc-elastic.gitbook.io/docs), a free dashboard app that comes with WPILib. The drivers don't use AdvantageScope for this. That app is for finding problems, so it shows everything.
 
-This lesson uses the Elastic that comes with WPILib 2026. WPILib 2027 has a newer one, and [the older dashboards, Shuffleboard and SmartDashboard, are gone](https://docs.wpilib.org/en/latest/docs/yearly-overview/removed-features.html).
+This lesson uses the Elastic that comes with WPILib 2026. WPILib 2027 has a newer one.
 
 ## What you need
 
@@ -68,17 +68,17 @@ This lesson uses the Elastic that comes with WPILib 2026. WPILib 2027 has a newe
 
 5. Click **Elastic** in the list.
 
-   **You should see:** a dark window named "Elastic", with an empty grid and two tabs, **Teleoperated** and **Autonomous**.
+   **You should see:** a dark window named "Elastic (WPILib)", with an empty grid and two tabs, **Teleoperated** and **Autonomous**.
 
 6. Click **Settings** at the top.
 
 7. Click the **Network** tab.
 
-8. Under **IP Address Mode**, pick **localhost (127.0.0.1)**. That address always means "this computer", which is where your simulated robot is.
+8. Under **IP Address Mode**, pick **localhost (127.0.0.1)**. Localhost always means "this computer", which is where your simulated robot is.
 
 9. Click **Close**.
 
-   **You should see:** at the bottom left, `Network Tables: Connected (127.0.0.1)` in green. Network Tables is how a robot and a dashboard share their data.
+   **You should see:** at the bottom left, `Network Tables: Connected (localhost)` in green. Network Tables is how a robot and a dashboard share their data.
 
 </Steps>
 
@@ -87,7 +87,7 @@ This lesson uses the Elastic that comes with WPILib 2026. WPILib 2027 has a newe
 </Aside>
 
 <Aside type="caution" title="Question for the owner">
-	We haven't done the steps on this page in the desktop app or the simulation window. On a Mac, we did every Elastic step in the web version of the same Elastic, with the simulation running from the command line. The pictures come from that. Do the steps work as written in the apps, on Windows and on a Mac?
+	We haven't done the steps on this page in the desktop app or the simulation window. On a Mac, we did every Elastic step in the web version of the same Elastic, with the simulation running from the command line. The pictures come from that. Do the steps work as written in the apps? Most of our students use Windows, so we need that answer first.
 </Aside>
 
 <SectionHeading name="Build the Autonomous tab" />
@@ -100,7 +100,7 @@ The robot sits on the field for a few minutes before a match starts. In that tim
 
 2. Click **Add Widget** at the top.
 
-   **You should see:** a list of everything the robot is sharing, in folders.
+   **You should see:** a list of everything the robot is sharing, in folders. If the box is in your way, drag the two short lines at its top to move it.
 
 3. Click the **Search** box under the list and type `Auto Choices`.
 
@@ -126,7 +126,7 @@ Now check that the choice works.
 
 <Steps>
 
-1. [Show the robot in AdvantageScope](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope), on the **2D Field** tab. Then come back here.
+1. [Show the robot in AdvantageScope](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope). Stop when you see the robot in the middle of the field, and come back here. You don't need the **Swerve** tab.
 
 2. In the simulation window's **Robot State** box, click **Disconnected**.
 
@@ -158,7 +158,7 @@ First, make a list for each wheel:
 
    **You should see:** an empty box named "List Layout".
 
-4. Drag three more onto the grid, so that the four make a square. If one disappears when you let go, it was on top of another. Try again with more space.
+4. Drag three more onto the grid, so that the four make a square. If one disappears when you let go, it was on top of another, or partly off the grid. Make the window bigger and try again.
 
 5. Click **Close**.
 
@@ -217,6 +217,8 @@ Next, fill the lists. The code calls each wheel a module, and gives it a number:
 
 Green doesn't prove that a motor works. It only means the robot can reach its controller. A wheel can still be jammed or loose, so the drivers test the robot too.
 
+If the boxes look faded, Elastic has lost the robot and is showing old colors. Check that the bottom left says "Connected" before you trust them.
+
 <SectionHeading name="Build the Teleoperated tab" />
 
 Teleoperated is the part of a match where people drive. This tab gets two widgets: the time left and the battery.
@@ -229,7 +231,7 @@ First, the time:
 
 2. Click **Add Widget**.
 
-3. Clear the **Search** box and type `MatchTime`.
+3. Click the **Search** box and type `MatchTime`.
 
 4. Click `AdvantageKit`, then `DriverStation`, to open them. Skip any that are already open.
 
@@ -255,7 +257,7 @@ Next, the battery:
 
 1. Click **Add Widget**.
 
-2. Clear the **Search** box and type `BatteryVoltage`.
+2. Click the **Search** box and type `BatteryVoltage`.
 
 3. Click `AdvantageKit`, then `SystemStats`, to open them. Skip any that are already open.
 
@@ -279,13 +281,13 @@ Now run the clock:
 
 <Steps>
 
-1. In the simulation window, check that **Robot State** is on **Disabled**. The next button works only then.
+1. In the simulation window's **Robot State** box, click **Disconnected**. The next button shows only then.
 
 2. In the **FMS** box, click **Teleop** beside **Match Time**. This sets the clock.
 
 3. In **Robot State**, click **Teleoperated**.
 
-   **You should see:** in Elastic, **Time left** counts down. It is blue at first, turns yellow for the last 30 seconds, and red for the last 20.
+   **You should see:** in Elastic, **Time left** counts down from 2:15. It is blue at first, then green for the last minute, yellow for the last 30 seconds, and red for the last 20.
 
    <Image src={teleoperatedTab} alt="The finished Teleoperated tab. Time left says 0:26 in yellow. Battery says 12.00 V, with a yellow bar." />
 
@@ -307,7 +309,7 @@ A layout is your tabs, your widgets and where they are.
 
    **You should see:** a small lock at the top. Now nobody can move a widget by accident in a match.
 
-3. Try to drag a widget.
+3. Click the **Autonomous** tab and try to drag a widget.
 
    **You should see:** it stays where it is. The menu in **Auto Choices** still works.
 
@@ -328,8 +330,7 @@ Before a match, there is time to read the screen. During one, a driver watches t
 - **Show only what the driver acts on.** If a number wouldn't change what they do, leave it out.
 - **Make it big.** They stand back from the laptop.
 - **Keep the same thing in the same place.** Then they don't have to search for it.
-
-- **Don't use only color.** Some people can't tell red from green. In a box's **Edit Properties**, set **True Icon** to **Checkmark** and **False Icon** to **X**. For a box in a list, open the list's properties and click the arrow beside the box's name first.
+- **Don't use only color.** Some people can't tell red from green. The steps after this test add a check or an X to a box.
 
 Numbers for testing are useful too, but they go on their own tab.
 
@@ -345,7 +346,7 @@ Numbers for testing are useful too, but they go on their own tab.
 
 5. Click the **Teleoperated** tab.
 
-6. Start the clock again, the way you did above.
+6. Start the clock again. In the simulation window, click **Disconnected**, then **Teleop** beside **Match Time**, then **Teleoperated**.
 
 7. Ask them to look for one second again.
 
@@ -359,7 +360,29 @@ Numbers for testing are useful too, but they go on their own tab.
 
 12. In the simulation window, click **Disabled**.
 
-13. Close the simulation window. That stops the program.
+</Steps>
+
+Last, add shapes to the boxes, so that nobody has to rely on the color:
+
+<Steps>
+
+1. In Elastic, open the **Edit** menu and click **Unlock Layout**.
+
+2. Click the **Autonomous** tab.
+
+3. Right-click the bar that says **Gyro** and click **Edit Properties**.
+
+4. Set **True Icon** to **Checkmark** and **False Icon** to **X**.
+
+5. Click **Close**.
+
+   **You should see:** an X in the red box.
+
+6. Do the same for the boxes in the four lists. Open a list's properties, then click the arrow beside a box's name to find its icons.
+
+7. Save and lock the layout again.
+
+8. Close the simulation window. That stops the program.
 
 </Steps>
 
@@ -370,7 +393,7 @@ Numbers for testing are useful too, but they go on their own tab.
 ## Done when
 
 - The robot drove the routine you picked in Elastic.
-- The Autonomous tab has two green boxes for each wheel, and one box for the gyro.
+- The Autonomous tab has two green boxes for each wheel, and one box for the gyro. Each one has a check or an X.
 - **Time left** counts down on the Teleoperated tab.
 - Your layout is still there after you close Elastic and open it again.
 - Someone two steps away can read the time and the battery in one look.
@@ -380,11 +403,11 @@ Numbers for testing are useful too, but they go on their own tab.
 - **The bottom left says "Disconnected" in red.** Check that the simulation is running. Then check that **IP Address Mode** is **localhost (127.0.0.1)**.
 - **Elastic isn't in the list of tools.** You may be in the 2027 VS Code. Open the 2026 one, as in [Open the project](/lessons/set-up-base-robot-code/#open-the-project).
 - **Search finds nothing.** The list has only what the robot is sharing now. Check that Elastic says "Connected", and that you spelled the name as it is here.
-- **Add Widget is gray.** The layout is locked. Open the **Edit** menu and click **Unlock Layout**.
+- **Add Widget is gray, or nothing happens when you right-click a widget.** The layout is locked. Open the **Edit** menu and click **Unlock Layout**.
 - **You added the wrong widget.** Right-click the bar with its name and click **Remove**.
 - **A list is empty after you drag something to it.** Let go only when the mouse is over the dark part of the list, not its name.
 - **A wheel's box is red.** Check that Elastic says "Connected" at the bottom left. Then remove that list and make it again. You may have dragged the wrong item.
 - **The robot doesn't move in Autonomous.** Check for the green check beside **Example Auto**. Then click **Disabled** and **Autonomous** again.
-- **The clock doesn't start.** Click **Disabled** first, then **Teleop** beside **Match Time**, then **Teleoperated**.
-- **The clock stays at -1 while the robot is enabled.** Save the layout, close Elastic and open it again. This happened to us once.
+- **There is no Teleop button beside Match Time, or the clock doesn't start.** Click **Disconnected** first, then **Teleop** beside **Match Time**, then **Teleoperated**.
+- **The clock still stays at -1 while the robot is enabled.** Save the layout, close Elastic and open it again. This happened to us once.
 - **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

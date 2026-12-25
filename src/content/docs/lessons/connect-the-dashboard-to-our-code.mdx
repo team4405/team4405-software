@@ -54,6 +54,7 @@ Only for the last section:
 
 - **Never click Deploy Robot Code in this lesson.** This project's settings don't match any of our robots. Only the last section uses a real robot, and it doesn't change the robot's code.
 - **A button on a dashboard can move a real robot.** On a robot, press one only when everyone is clear, and the driver knows you are about to.
+- **Press Zero Gyro only while the robot is disabled.** If the robot is driving, the button can stop its autonomous routine, or suddenly change which way it goes.
 - **Keep our real layout private.** It shows how we play. Leave it in our private robot code, and don't put it in this project or post it.
 
 ## Steps
@@ -222,9 +223,9 @@ A warning you have never seen work isn't worth much. You can't unplug a pretend 
 
 3. [Start the simulation](/lessons/set-up-base-robot-code/#start-the-simulation), with **Sim GUI** ticked again. Then come back here.
 
-4. Open Elastic, [the way you did in Lesson 5](/lessons/build-a-driver-dashboard/#connect-elastic-to-the-simulation).
+4. Open Elastic from VS Code, with `WPILib: Start Tool`.
 
-   **You should see:** `Connected (127.0.0.1)` in green at the bottom left.
+   **You should see:** `Connected (localhost)` in green at the bottom left. If you don't, check the **IP Address Mode** [you set in Lesson 5](/lessons/build-a-driver-dashboard/#connect-elastic-to-the-simulation).
 
 5. Open the **Edit** menu and click **Unlock Layout**.
 
@@ -232,7 +233,7 @@ A warning you have never seen work isn't worth much. You can't unplug a pretend 
 
 7. Click **Add Widget**.
 
-8. Clear the **Search** box and type `Alerts`.
+8. Click the **Search** box and type `Alerts`.
 
 9. Click `SmartDashboard` to open it, unless it is open already.
 
@@ -240,7 +241,9 @@ A warning you have never seen work isn't worth much. You can't unplug a pretend 
 
 11. Click **Close**.
 
-    **You should see:** a large widget that says "Conveyor motor is disconnected", with a red X.
+12. Drag the right edge of the new widget to make it wider.
+
+    **You should see:** "Conveyor motor is disconnected" on one line, with a red X.
 
     <Image src={alert} alt="The Teleoperated tab, with a large Alerts widget under Time left and Battery. It has a red X and says: Conveyor motor is disconnected." />
 
@@ -254,7 +257,7 @@ The warning says what is wrong. The pre-match check on the **Autonomous** tab sh
 
 2. Click **Add Widget**.
 
-3. Clear the **Search** box and type `Conveyor/Connected`.
+3. Click the **Search** box and type `Conveyor/Connected`.
 
 4. Click `AdvantageKit`, then `Conveyor`, to open them. Skip any that are already open.
 
@@ -295,7 +298,7 @@ Now plug the motor back in:
 </Steps>
 
 <Aside type="caution" title="Question for the owner">
-	We haven't done the steps on this page in VS Code, the desktop app or the simulation window. On a Mac, we built this code and ran it from the command line, and did the Elastic steps in the web version of the same Elastic. The picture comes from that. Do the steps before [Use it with the 2026 robot](#use-it-with-the-2026-robot) work as written in the apps, on Windows and on a Mac? Does the warning show up when you unplug a real SPARK MAX?
+	We haven't done the steps on this page in VS Code, the desktop app or the simulation window. On a Mac, we built this code and ran it from the command line, and did the Elastic steps in the web version of the same Elastic. The picture comes from that. Do the steps before [Use it with the 2026 robot](#use-it-with-the-2026-robot) work as written in the apps? Most of our students use Windows, so we need that answer first. Does the warning show up when you unplug a real SPARK MAX?
 </Aside>
 
 <SectionHeading name="Zero the gyro from the dashboard" />
@@ -334,7 +337,7 @@ First, the code:
            .ignoringDisable(true));
    ```
 
-   It keeps the robot's place on the field, and changes only the way it faces. The B button on the controller already does the same thing. A robot is disabled before a match, and a disabled robot ignores most commands. `ignoringDisable(true)` lets this one run anyway. That is safe here, because it doesn't move anything.
+   It keeps the robot's place on the field, and changes only the way it faces. The B button on the controller already does the same thing. A robot is disabled before a match, and a disabled robot ignores most commands. `ignoringDisable(true)` lets this one run anyway. Zeroing a disabled robot is safe, because nothing is moving. The button works while the robot is enabled too, so don't press it then.
 
 7. Save the file.
 
@@ -350,7 +353,7 @@ Then the button:
 
 2. Click **Add Widget**.
 
-3. Clear the **Search** box and type `Zero Gyro`.
+3. Click the **Search** box and type `Zero Gyro`.
 
 4. Click `SmartDashboard` to open it, unless it is open already.
 
@@ -366,9 +369,9 @@ Now try it:
 
 <Steps>
 
-1. [Show the robot in AdvantageScope](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope), on the **2D Field** tab. Then come back here.
+1. [Show the robot in AdvantageScope](/lessons/set-up-base-robot-code/#show-the-robot-in-advantagescope). Stop when you see the robot in the middle of the field, and come back here. You don't need the **Swerve** tab.
 
-2. In the simulation window, [set up your alliance and your keyboard or controller](/lessons/set-up-base-robot-code/#drive-the-robot) again. Then come back here.
+2. In the simulation window, [set up your alliance and your keyboard or controller](/lessons/set-up-base-robot-code/#drive-the-robot) again. Stop when you get to "Now drive", and come back here.
 
 3. In **Robot State**, click **Teleoperated**.
 
@@ -386,13 +389,13 @@ Now try it:
 
 </Steps>
 
-<Aside type="caution" title="On a real robot, point it the right way first">
+<Aside type="caution" title="On a real robot, disable it and point it the right way first">
 	The button believes you. If the robot is turned when you press it, forward will be wrong until someone zeroes it again. With this code, 0 degrees means facing straight away from the **blue** alliance's wall. That is true even when you are on the red alliance.
 </Aside>
 
 <SectionHeading name="Add a button for testing" />
 
-In the pit, you often want to run one mechanism to see if it works. A button on the dashboard does that without using up one on the driver's controller.
+In the pit, our work area at a competition, you often want to run one mechanism to see if it works. A button on the dashboard does that without using up one on the driver's controller.
 
 First, the code:
 
@@ -435,7 +438,7 @@ Then the tab. It is only for testing, so keep it away from what the driver sees.
 
 5. Click **Add Widget**.
 
-6. Clear the **Search** box and type `Run Conveyor`.
+6. Click the **Search** box and type `Run Conveyor`.
 
 7. Click `SmartDashboard` to open it, unless it is open already.
 
@@ -628,7 +631,7 @@ Now pretend you are on a new laptop, and get the layout from the robot:
 
 3. Right-click the bar that says **Battery** and click **Remove**.
 
-4. Open the **File** menu and click **Download From Robot**. If it is gray, unlock the layout first.
+4. Open the **File** menu and click **Download From Robot**.
 
 5. Under **Layout File**, pick **elastic-layout**.
 
@@ -671,34 +674,38 @@ Skip this section while you do the lesson on your laptop. Come back with the sof
 
 4. Under **Dashboard Type**, pick **Elastic**.
 
-   **You should see:** Elastic opens. From now on, it opens along with the Driver Station.
+   **You should see:** Elastic opens, with "Elastic (WPILib)" as the name of its window. From now on, it opens along with the Driver Station. If **Elastic** isn't in the list, stop and ask the software mentor.
 
 5. In Elastic, click **Settings**, then the **Network** tab.
 
-6. Under **IP Address Mode**, pick **Driver Station**. Elastic then gets the robot's address from the Driver Station.
+6. Under **IP Address Mode**, pick **Driver Station**. Pick it again even if it already says that. Elastic then gets the robot's address from the Driver Station.
 
 7. Click **Close**.
 
-   **You should see:** "Connected" in green at the bottom left, with an address that isn't 127.0.0.1.
+   **You should see:** "Connected" in green at the bottom left, with the robot's address. It must not say `localhost` or `127.0.0.1`.
 
 8. Open the **Edit** menu. If it says **Unlock Layout**, click that.
 
-9. Open the **File** menu and click **Download From Robot**.
+9. Keep a copy of the layout that is on this laptop now. Open the **File** menu and click **Save As**. Name the copy `old-layout.json` and save it in **Documents**, not in a code project.
 
-10. Under **Layout File**, pick our layout. Ask the software mentor if there is more than one.
+10. Open the **File** menu and click **Download From Robot**.
 
-11. Click **Download**.
+11. Under **Layout File**, pick our layout. Ask the software mentor if there is more than one.
 
-    **You should see:** our real tabs.
+12. Under **Download Mode**, pick **Full Reload**. It deletes every tab on this laptop, so check that you made the copy first. **Overwrite** would leave old tabs behind, such as the one with your **Run Conveyor** button.
 
-12. Open the **File** menu and click **Save**.
+13. Click **Download**.
 
-13. Open the **Edit** menu and click **Lock Layout**.
+    **You should see:** only our real tabs. If something is wrong, don't save. Open the **File** menu, click **Open Layout** and pick `old-layout.json` to go back.
+
+14. Open the **File** menu and click **Save**.
+
+15. Open the **Edit** menu and click **Lock Layout**.
 
 </Steps>
 
 <Aside type="caution" title="Question for the owner">
-	We haven't tried this section on a robot. Does **Elastic** show up under **Dashboard Type** on the drivers' laptop, and does it open the 2026 version?
+	We haven't tried this section on a robot. **Elastic** should be in the 2026 Driver Station's list, but we haven't seen it on the drivers' laptop. Is it there, and which copy opens? Open the **Help** menu and click **About**. It should say 2026.1.1.
 </Aside>
 
 <Aside type="note" title="On the 2027 robot">
@@ -718,6 +725,7 @@ Skip this section while you do the lesson on your laptop. Come back with the sof
 
 - **The build says "cannot find symbol".** Read the name after `symbol:`. An `import` line for it is probably missing, or a file isn't saved.
 - **The build says "package frc.robot.util does not exist" or can't find `Elastic`.** Check that `Elastic.java` is in the same folder as `SparkUtil.java`.
+- **No simulation window opens.** Click the red square at the top of VS Code to stop the program. Start the simulation again and tick **Sim GUI**.
 - **Search doesn't find `Alerts`, `Zero Gyro` or `Run Conveyor`.** The simulation may be running your old code. Check that every file is saved, then close the simulation and start it again.
 - **The warning never goes away.** Check that `ConveyorIOSim.java` says `true`, and that you started the simulation again after you saved it.
 - **The conveyor doesn't run when you click the button.** Check that **Robot State** is on **Teleoperated**.

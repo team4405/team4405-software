@@ -358,6 +358,16 @@ test('the dashboard lesson says how to change the address back for a real robot,
 	assertInOrder(steps, `missing a step: ${steps}`);
 });
 
+test("the dashboard lesson's table names the four wheels in the same order as the template", async () => {
+	const page = await readPage(dashboardLesson);
+	const rows = page('main tbody tr').get().map((row) => text(page(row)));
+	assert.deepEqual(rows, ['Module0 Front Left', 'Module1 Front Right', 'Module2 Back Left', 'Module3 Back Right']);
+});
+
+test("the dashboard lesson says a green box doesn't prove a motor works", async () => {
+	assert.match(text((await readPage(dashboardLesson))('main')), /Green (doesn't|does not) prove/);
+});
+
 const dashboardCodeLesson = 'lessons/connect-the-dashboard-to-our-code/index.html';
 
 test('the dashboard code lesson says never to deploy, and to keep our layout private, before its first step', async () => {
@@ -372,6 +382,13 @@ test('the dashboard code lesson switches only to tabs that the dashboard lesson 
 	assert.deepEqual(names, ['Autonomous', 'Teleoperated']);
 	const lesson = text((await readPage(dashboardLesson))('main'));
 	for (const name of names) assert.ok(lesson.includes(`click the ${name} tab`), name);
+});
+
+test('the dashboard code lesson zeroes the gyro while disabled, and says which way to point a real robot', async () => {
+	const page = await readPage(dashboardCodeLesson);
+	const section = page('#zero-the-gyro-from-the-dashboard').parent().nextUntil('.sl-heading-wrapper');
+	assert.match(section.find('pre').text(), /setPose\([\s\S]*kZero[\s\S]*ignoringDisable\(true\)/);
+	assert.match(text(section), /away from the blue alliance's wall.*red alliance/);
 });
 
 test('the dashboard code lesson puts the pretend motor back after it unplugs it', async () => {

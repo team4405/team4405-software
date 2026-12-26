@@ -52,9 +52,9 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 
 ## What you need
 
-- For the parts with power: a Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), still wired to the PDH, with the battery unplugged
-- A SPARK MAX, and one NEO 550 or NEO motor
-- A mount made for that motor, with its screws and a tool that fits them
+- For the parts with power: a Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), still wired to our power board, with the battery unplugged
+- Our bench motor, a full-size NEO, and its SPARK MAX
+- The 3D-printed mount for a NEO, with its screws and a tool that fits them
 - Two clamps, and a table that doesn't wobble
 - The things on the [new motor controller page](/procedures/new-motor-controller/#what-you-need), including safety glasses and REV Hardware Client 2. You don't need our robot project.
 - A SPARK MAX CAN cable, and a CAN cable that fits the Systemcore
@@ -66,15 +66,12 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 
 **On Linux,** use the Linux links on the [Systemcore page](/procedures/set-up-a-systemcore/#what-you-need), and AdvantageScope's guide to [live data](https://docs.advantagescope.org/overview/live-sources/).
 
-<Aside type="caution" title="Question for the owner">
-	Which motor and which mount does our bench rig use? This page assumes a NEO 550 on a SPARK MAX.
-</Aside>
-
 ## Safety
 
+- **A mentor is always present.** Never plug in a battery, run a motor or enable a robot without one.
 - **Keep the shaft bare.** Nothing goes on it in this exercise: no gear, wheel, belt or coupler.
 - **Clamp the mount down.** A loose motor can jump off the table.
-- **On a NEO 550, the outside spins too.** Its round body turns with the shaft. Never clamp or hold the body, and keep wires off it.
+- **Clamp only the mount, never the motor.** The outside of a NEO stays still while its shaft spins. On some other motors, such as the NEO 550, the outside spins too. Keep hands and wires off any motor that has power.
 - **Clear the space.** Move tools, wires and cups away from the motor.
 - **Get ready.** Wear safety glasses. Tie back long hair. Push up loose sleeves, and take off lanyards and anything else that hangs.
 - **Expect it to move.** The motor can start the moment the robot is enabled, even if you haven't pressed a button.
@@ -83,7 +80,7 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
   - **The Driver Station:** press Enter to disable the robot. The spacebar is the emergency stop. [Both keys work](https://github.com/wpilibsuite/FirstDriverStation-Public/blob/main/docs/KeyboardShortcuts.md) even when another window is in front. On a Mac, they need the [Input Monitoring permission](/procedures/set-up-your-laptop/#install-the-driver-station).
 - **Keep the main breaker in reach.** If the motor doesn't stop, press the breaker's red button. That cuts the power to the motor. The battery is still live, and a USB cable can still power the SPARK's electronics.
 - **Wire with the power off.** Turn off the main breaker, wait for the motor to stop, and unplug the battery and any USB cable before you touch a wire.
-- **Don't stop the motor by hand or block it.** A NEO 550 heats up fast when it's powered but can't turn. With no lower limit set, it can [burn out in seconds](https://docs.revrobotics.com/brushless/neo/locked-rotor-testing).
+- **Don't stop the motor by hand or block it.** Any motor heats up fast when it has power but can't turn. In [REV's test](https://docs.revrobotics.com/brushless/neo/locked-rotor-testing), a small NEO 550 failed in about 2 seconds at 80 A, which is what a SPARK allows if nobody sets a lower limit.
 - **If you smell burning or see smoke,** turn off the main breaker right away.
 
 ## Steps
@@ -96,11 +93,11 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 
 2. Take everything off the motor's shaft.
 
-3. Find the mount made for your motor. A NEO 550 is smaller than a NEO and has different screw holes, so it needs its own.
+3. Find the mount made for a NEO. A NEO 550's mount is smaller and won't fit.
 
 4. Hold the motor's front against the mount. The front is the end the shaft sticks out of.
 
-5. Check the length of the screws. In a NEO 550, they can go in [no more than 0.20 inch](https://www.revrobotics.com/rev-21-1651/) (5 mm). If they're longer, stop and ask the software mentor.
+5. Check the length of the screws. The holes in the front of a NEO V1.1 are only [0.22 inch deep](https://revrobotics.com/content/docs/REV-21-1650-V1.1-DR.pdf) (5.5 mm). If the screws stick out of the mount farther than that, or your NEO isn't a V1.1, stop and ask the software mentor.
 
 6. Screw the motor to the mount.
 
@@ -122,7 +119,7 @@ This proves that the motor and the SPARK work before you add our code. It uses t
 
 1. Pick any CAN ID from 1 to 62. Don't add it to the list of IDs in our robot code. This rig isn't on the robot.
 
-2. Write the ID on a label.
+2. Print the ID on a label with our label maker.
 
 3. Stick the label on the SPARK.
 
@@ -239,7 +236,7 @@ The CAN wires go from the Systemcore to the SPARK, then on to the PDH. Yellow al
     **You should see:** a list of devices that has a SPARK MAX with the ID on your label. It may also have the PDH.
 
     <Aside type="caution" title="Question for the owner">
-    Is it OK to install REV's app on our Systemcore? Does leaving it there get in the way of our robot code? The button names come from the app and from [REV's notes](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/A301.md), but we haven't tried it.
+    Does leaving REV's app on the Systemcore get in the way of our robot code? The button names come from the app and from [REV's notes](https://github.com/wpilibsuite/SystemcoreTesting/blob/main/A301.md), but we haven't tried it.
     </Aside>
 
 13. At the top right, click **Local Devices** again. If it shows an address instead, click that.
@@ -256,7 +253,7 @@ The CAN wires go from the Systemcore to the SPARK, then on to the PDH. Yellow al
 
 <SectionHeading name="Write the code" />
 
-You can make the project now. The code itself has to wait.
+You can make the project now. The code itself has to wait for REVLib, REV's code for running SPARKs. We will check for it again on January 16, 2027. If it still isn't out, keep going with [the lessons](/lessons/set-up-base-robot-code/), which run in simulation. You can still spin the motor by USB.
 
 <Steps>
 
@@ -274,14 +271,11 @@ You can make the project now. The code itself has to wait.
 
    - Runs one brushless motor on a SPARK MAX. The SPARK is on CAN port S0, and its ID is the one on your label.
    - When the program starts, resets the SPARK's settings and sets a 20 A current limit. This happens before the motor can run.
+   - Is all in `Robot.java`. Our robot code splits a mechanism into four files, as [Lesson 3](/lessons/make-a-new-subsystem/) shows, but one file is easier to follow for a first motor.
    - Keeps the motor off until someone presses a button.
-   - In teleop, the mode where people drive, runs the motor at 10% power while you hold one gamepad button.
+   - In teleop, the mode where people drive, runs the motor at 10% power while you hold **A** on the gamepad.
    - Stops the motor when you let go, and whenever the robot is disabled.
    - Sends four numbers to AdvantageScope: the power it asked for, the motor's speed, the volts the SPARK gives the motor, and its current. The volts aren't the battery's volts. It sends them even while the robot is disabled.
-
-   <Aside type="caution" title="Question for the owner">
-   Which button do we use? Is 10% right? Should this code be in one file, or in four like the subsystem in [Lesson 3](/lessons/make-a-new-subsystem/)? If REVLib is very late, do we want a stopgap that doesn't need it, and by what date would we decide?
-   </Aside>
 
 6. **Waiting on REVLib:** check that the 20 A limit is in the code. Without it, the SPARK goes back to 80 A.
 
@@ -353,7 +347,7 @@ You can make the project now. The code itself has to wait.
 
     **You should see:** the words "TeleOperated Enabled". The motor doesn't move. If it does, press Enter.
 
-23. Gamepad person: hold the button for about 3 seconds.
+23. Gamepad person: hold **A** for about 3 seconds.
 
     **You should see:** the motor turns, and the SPARK's light blinks green.
 
@@ -393,7 +387,7 @@ You can make the project now. The code itself has to wait.
 
 **Once you have REVLib too:**
 
-- The motor runs only while you hold the button.
+- The motor runs only while you hold **A**.
 - You can point to the moment you pressed the button, and the moment you let go, on the graph.
 - You can say what each part does: our code, the Systemcore, the CAN wires and the SPARK.
 - The power is off and the battery is unplugged.
@@ -407,7 +401,7 @@ If you are doing [Hold a set speed](/bench-exercises/hold-a-set-speed/) next, le
 - **REV Hardware Client 2 finds the PDH but not the SPARK.** Turn off the main breaker and unplug the battery. Check the small four-pin plug on the SPARK.
 - **`robot.local` isn't in the list.** Check that the dashboard loads. Then, under **Add by address**, type `172.26.0.1` on Windows or `172.27.0.1` on a Mac, and click **Connect**. If it says **RHC2 not installed**, click **Install**.
 - **The SPARK won't run by USB any more.** REV says a SPARK MAX [locks out USB](https://docs.revrobotics.com/brushless/spark-max/troubleshooting) after it has been on a roboRIO's CAN wires. It may do the same after a Systemcore's. Turn off the main breaker, unplug the battery and USB, take off its CAN cable, then turn the power back on.
-- **The motor doesn't turn when you hold the button.** Check that the Driver Station says "TeleOperated Enabled" and that its gamepad dot is green. Then check that the ID in the code matches the label.
+- **The motor doesn't turn when you hold A.** Check that the Driver Station says "TeleOperated Enabled" and that its gamepad dot is green. Then check that the ID in the code matches the label.
 - **The numbers aren't in AdvantageScope.** Check that the Driver Station's Robot Code dot is green. Then connect again, and pick **NetworkTables**, not **Default** or **NetworkTables (AdvantageKit)**. On a Mac, [the gyro exercise](/bench-exercises/read-the-onboard-gyro/#if-it-doesnt-work) shows how to let AdvantageScope use your network.
 - **Someone pressed the spacebar, and the robot won't enable.** That was the emergency stop. Check that the rig is safe. Then hold Esc and I together for one second.
 - **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

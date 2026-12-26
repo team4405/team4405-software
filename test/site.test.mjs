@@ -236,6 +236,15 @@ test('the six lessons are in the menu in order, after the procedures and before 
 	await assertMenuOrder('learn-java/index.html', ['/procedures/new-motor-controller/', ...lessons.map((name) => `/lessons/${name}/`), '/learn-java/']);
 });
 
+const handsOn = ['procedures/new-motor-controller', 'procedures/swerve-offsets-and-drivetrain-check', 'procedures/set-up-a-systemcore', 'bench-exercises/run-a-motor-from-our-code', 'bench-exercises/hold-a-set-speed', 'bench-exercises/read-the-onboard-gyro'];
+
+test('every page with a battery, a motor or a robot starts its safety rules with a mentor being present', async () => {
+	for (const name of handsOn) {
+		const page = await readPage(`${name}/index.html`);
+		assert.match(text(listAfter(page, '#safety').children('li').first()), /mentor is always present/i, name);
+	}
+});
+
 const gitLesson = 'lessons/work-together-in-git/index.html';
 
 test('the Git lesson says what never goes in a public repository, and who to tell, before the first commit', async () => {

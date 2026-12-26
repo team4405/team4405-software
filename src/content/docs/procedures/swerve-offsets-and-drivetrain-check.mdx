@@ -57,7 +57,7 @@ On December 23, 2026, neither was ready. To see if REVLib is, check [WPILib's li
 - A charged battery
 - A gamepad
 - A USB-C cable that carries data
-- A laptop with these apps:
+- [The software laptop](/procedures/set-up-your-laptop/#which-laptop-to-use), with these apps:
   - [REV Hardware Client 2](/procedures/set-up-your-laptop/#install-rev-hardware-client-2), version 1.6.0 or newer
   - [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027), with our robot project
   - [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
@@ -66,7 +66,7 @@ On December 23, 2026, neither was ready. To see if REVLib is, check [WPILib's li
   - **Keyboard person:** enables the robot, and is ready to stop it.
   - **Gamepad person:** drives.
   - **Robot person:** works on the modules, then watches the wheels.
-- A mentor, who stays with you the whole time the robot is enabled
+- A mentor, who stays with you the whole time
 
 **On Linux,** use the links on the [laptop page](/procedures/set-up-your-laptop/#what-you-need).
 
@@ -74,15 +74,17 @@ On December 23, 2026, neither was ready. To see if REVLib is, check [WPILib's li
 	Use these two apps in place of the 2027 ones:
 
 	- [WPILib 2026.2.1](/procedures/set-up-your-laptop/#install-wpilib-2026)
-	- The Driver Station in [FRC Game Tools 2026](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/frc-game-tools.html). It's only for Windows. A Mac can still do every section that doesn't enable the robot.
+	- The Driver Station in [FRC Game Tools 2026](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/frc-game-tools.html). It's only for Windows.
 </Aside>
 
 ## Safety
 
+- **A mentor is always present.** Never plug in a battery, run a motor or enable a robot without one.
 - **Turn off the main breaker and unplug the battery before anyone touches a module.** [FIRST's safety manual](https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf) says to do both. A wheel or a gear can pinch a finger. Only the robot person turns the power back on.
 - **Know the main breaker.** To turn it off, press its red button. To turn it on, push its black lever in until it clicks.
 - **A wrong offset can make the robot spin or lurch.** The first time you enable it after a change, it must be on blocks, with no wheel touching anything.
 - **The wheels can swing the moment the robot is enabled,** before anyone moves a stick.
+- **Put the calibration tool on and take it off only with the battery unplugged.** Never hold it while the robot has power.
 - **Take the calibration tool off before you enable.** A moving wheel can throw it.
 - **Know how to stop.** Enter disables the robot. The spacebar is the emergency stop. On a Mac, both need the [Input Monitoring permission](/procedures/set-up-your-laptop/#install-the-driver-station).
 - **If the keys don't stop it,** on blocks or on the floor, stay away and keep pressing the spacebar. Don't chase the robot or reach for its breaker. The mentor will step in.
@@ -146,7 +148,7 @@ A SPARK can also save an offset of its own. The position our code reads already 
 
 2. On the changed module, find the encoder's cable. Follow it to a SPARK. That SPARK runs the turning motor.
 
-3. Plug that SPARK into your laptop with the USB-C cable.
+3. Plug that SPARK into the software laptop with the USB-C cable.
 
 4. Open REV Hardware Client 2.
 
@@ -218,10 +220,10 @@ With 0 in the code, AdvantageScope shows the number to write down. With the old 
 
 10. Turn on the main breaker.
 
-11. Connect your laptop to the robot.
+11. Connect the laptop to the robot.
 
-    - **2027 robot:** plug the USB-C cable into the Systemcore's port marked **LINK**, and into your laptop. Keep the cable away from the wheels.
-    - **2026 robot:** use its Wi-Fi. Do steps 2 to 5 of [After you drive](/lessons/find-a-problem-using-a-log/#after-you-drive), then step 7. They also set the robot's address in AdvantageScope.
+    - **2027 robot:** plug the USB-C cable into the Systemcore's port marked **LINK**, and into the laptop. Keep the cable away from the wheels.
+    - **2026 robot:** [connect to the robot's Wi-Fi](/lessons/find-a-problem-using-a-log/#connect-to-the-robots-wi-fi). Those steps also set the robot's address in AdvantageScope.
 
 12. [Send the code to the robot](/procedures/set-up-a-systemcore/#send-it-to-the-systemcore). The steps are the same on the 2026 robot, in the VS Code from WPILib 2026.
 
@@ -261,15 +263,11 @@ The tool holds the wheel at one exact angle. If you haven't used it before, look
 
    **You should see:** the wheel and the tool don't turn.
 
-8. Tape the tool to the module so it can't fall. Keep tape off the wheel and the gears.
+8. Hold the tool flat against the module while a second person tapes it to the module. Keep tape off the wheel and the gears.
 
 9. Let go.
 
-   **You should see:** the tool stays flat against the module, with no gap at any edge.
-
-   <Aside type="caution" title="Question for the owner">
-   How do we hold the tool on? REV's photos show the robot upside down, where it stays on by itself. Taping it on is our guess.
-   </Aside>
+   **You should see:** the tool stays flat against the module, with no gap at any edge. If it moves or sags, add more tape. Don't hold it by hand once the battery is plugged in.
 
 </Steps>
 
@@ -277,7 +275,7 @@ The tool holds the wheel at one exact angle. If you haven't used it before, look
 
 **2027 robot:** this waits for [REVLib and AdvantageKit's template](#what-you-can-do-now).
 
-The robot stays disabled for this whole section, because the tool is on a wheel.
+The robot stays disabled for this whole section, because the tool is on a wheel. The tape holds the tool, so nobody touches it while the power is on.
 
 <Steps>
 
@@ -287,13 +285,11 @@ The robot stays disabled for this whole section, because the tool is on a wheel.
 
 3. Turn on the main breaker.
 
-4. Connect your laptop to the robot again, the same way as before.
+4. Connect the laptop to the robot again, the same way as before.
 
 5. Open the Driver Station.
 
    **You should see:** the word "Disabled".
-
-   There is no 2026 Driver Station for a Mac. If you use a Mac with the 2026 robot, skip this step, and check that nobody else has a Driver Station open.
 
 6. Open AdvantageScope.
 
@@ -386,7 +382,7 @@ The tool doesn't hold every wheel straight ahead. Each corner's module is mounte
 
 9. Turn on the main breaker.
 
-10. Connect your laptop to the robot again.
+10. Connect the laptop to the robot again.
 
 11. Send the code to the robot, the same way as before. Keep the robot disabled.
 
@@ -436,15 +432,11 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
 4. Check that nothing touches a wheel, cables included.
 
-5. Tape a line on the floor around the robot, farther out than anything on it can reach. Everyone stays behind it while the robot is enabled.
-
-   <Aside type="caution" title="Question for the owner">
-   How far back should the line be? [FIRST's safety manual](https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf#page=14) says to stay in a marked-off area or behind a shield while a robot runs, but gives no distance.
-   </Aside>
+5. Tape a line on the floor around the robot, 6 feet out on every side. If any part of the robot can reach farther than that, move the line back past it. Everyone stays behind the line while the robot is enabled.
 
 6. Put on safety glasses. Check that everyone near the robot has them on too.
 
-7. Plug the gamepad into the laptop with the Driver Station.
+7. Plug the gamepad into the laptop.
 
 8. Check that everyone's hands are clear of the robot.
 
@@ -532,17 +524,13 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
 3. Unplug every cable between the robot and a laptop.
 
-4. Clear a space with a level floor: about 15 feet in front of the robot, and 6 feet on every other side.
-
-   <Aside type="caution" title="Question for the owner">
-   Where do we do this, and how much space do we want? These distances are our guess.
-   </Aside>
+4. Clear a space on the shop's floor: 15 feet in front of the robot, and 6 feet on every other side. If you don't have that much room, stop. Don't use a smaller space.
 
 5. Lift the robot off the blocks and into the space, with two or more people. Point its front away from the gamepad person.
 
 6. Put a long strip of tape on the floor beside the robot, in line with its side.
 
-7. Tape a line on the floor between the clear space and the people. Everyone stays behind it while the robot is enabled, all three of you too.
+7. Tape a line on the floor between the clear space and the people. Everyone stays behind the line, or behind the knee wall, while the robot is enabled. That includes all three of you. The knee wall is the low wall in our shop.
 
 8. Check that everyone has safety glasses on.
 
@@ -550,12 +538,12 @@ You can see the bottom of each wheel under its module, so watch which way the bo
 
 10. Robot person: turn on the main breaker.
 
-11. Step back behind the line with the others.
+11. Step back behind the line or the knee wall with the others.
 
 12. Connect the laptop to the robot without a cable.
 
     <Aside type="caution" title="Question for the owner">
-    How do we connect to the 2027 robot without a cable? The 2026 robot's Wi-Fi steps are in [After you drive](/lessons/find-a-problem-using-a-log/#after-you-drive).
+    How do we connect to the 2027 robot without a cable? The 2026 robot's steps are in [Connect to the robot's Wi-Fi](/lessons/find-a-problem-using-a-log/#connect-to-the-robots-wi-fi).
     </Aside>
 
 13. In the Driver Station, check the gamepad, the mode and the team station, as you did on blocks.
@@ -624,7 +612,7 @@ The gyro is the sensor that knows which way the robot faces. In our code, turnin
 
 8. Tell everyone the robot is about to turn.
 
-9. Check that everyone is behind the line.
+9. Check that everyone is behind the line or the knee wall.
 
 10. Keyboard person: put a finger over Enter.
 
@@ -670,7 +658,7 @@ The gyro is the sensor that knows which way the robot faces. In our code, turnin
 
 5. Publish the branch.
 
-6. Open our robot repository on GitHub. It's private, so the new number stays private too.
+6. On your own laptop, open our robot repository on GitHub. It's private, so the new number stays private too. Don't sign in to GitHub on the software laptop.
 
 7. [Open a pull request](/lessons/work-together-in-git/#open-a-pull-request) for your branch. Ask for a review. You're done when it's merged.
 

@@ -53,26 +53,24 @@ A current limit set only in REV Hardware Client won't last. Our code resets the 
 
 - A SPARK MAX with a NEO or NEO 550, or a SPARK Flex with a NEO Vortex
 - The motor this controller will run, or a spare of the same type
-- A Windows 11 computer, or a Mac with macOS 15 or newer
+- [The software laptop](/procedures/set-up-your-laptop/#which-laptop-to-use)
 - REV Hardware Client 2, version 1.6.0 or newer. [Install it](/procedures/set-up-your-laptop/#install-rev-hardware-client-2) if you don't have it.
 - Our robot project, open in the VS Code that came with WPILib. See [which WPILib to open](/procedures/set-up-your-laptop/#which-wpilib-to-open).
 - A USB-C cable that carries data. Some cables only charge.
-- Label tape and a marker
+- Our label maker
 - Safety glasses
 - A clamp or bolts to hold the motor still
 - A wire stripper
 - Solid blocks that hold up the robot's frame
-- A gamepad, and a laptop with the [Driver Station](/procedures/set-up-your-laptop/#install-the-driver-station), to test it on the robot. The 2026 robot needs the [2026 Driver Station](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/frc-game-tools.html), which is only for Windows.
+- A gamepad, and the [Driver Station](/procedures/set-up-your-laptop/#install-the-driver-station), to test it on the robot. The 2026 robot needs the [2026 Driver Station](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/frc-game-tools.html), which is only for Windows.
 - For a SPARK Flex: the four screws that came with it, a 2.5 mm hex key, and clips for its CAN connectors
 - A paper clip, in case you need recovery mode
-- Power for the test, already wired together: a 12 V battery, a 120 A main breaker, and a Power Distribution Hub (PDH) with a 40 A breaker for the controller. This page doesn't show how to wire those to each other.
-
-<Aside type="caution" title="Question for the owner">
-	What do we power a loose controller from: the bench rig, or something else? Is it always a 40 A breaker?
-</Aside>
+- Our power board, with a charged 12 V battery. It is a sheet of plywood with a 120 A main breaker and a Power Distribution Hub (PDH) already wired together, and a strap for the battery. If anything on it looks loose, stop and ask the software mentor.
+- A 40 A breaker for the controller. We use 40 A for every SPARK.
 
 ## Safety
 
+- **A mentor is always present.** Never plug in a battery, run a motor or enable a robot without one.
 - **The motor will spin.** For the first spin, keep the motor off the robot, with nothing attached to the shaft: no gear, belt, wheel or coupler.
 - **A loose motor can jump off the table.** Clamp it or bolt it down before you run it.
 - **The outside of some motors spins too.** The NEO Vortex is one. Hold a motor only by its mount or its front face. Keep hands and wires off the rest of it.
@@ -88,6 +86,8 @@ A current limit set only in REV Hardware Client won't last. Our code resets the 
 
 Every controller on the robot needs its own CAN ID. If two have the same one, our code can't tell them apart.
 
+The Systemcore has more than one CAN bus, a set of devices joined by the same CAN wires. Two controllers on different buses could share an ID, but we never do that. On our robot, one number always means one controller.
+
 <Steps>
 
 1. In VS Code, open the **Go** menu and click **Go to File**.
@@ -98,22 +98,16 @@ Every controller on the robot needs its own CAN ID. If two have the same one, ou
 
 4. Pick your number.
 
-   - **Adding a controller:** pick a number from 1 to 62 that is not in the list. Don't use 0. It means "not set up yet".
+   - **Adding a controller:** pick a number from 1 to 62 that is not in the list for any bus. Don't use 0. It means "not set up yet".
    - **Replacing a controller:** use the old controller's ID, so our code still finds it.
 
-   <Aside type="caution" title="Question for the owner">
-   When we replace a controller, do we reuse its ID? Systemcore has more than one CAN bus (a set of devices joined by the same CAN wires). Will `CANIds` say which bus a controller is on? Two buses can use the same ID. Do we want that, or a different ID for every controller on the robot?
-   </Aside>
+5. Print the number on two labels with the label maker.
 
-5. Write the number on a label.
+6. Stick one label on the new controller, where you can still read it on the robot.
 
-6. Stick the label on the new controller, where you can still read it on the robot.
+7. Wrap the other label around the controller's thick red and black power wires. Put it a few inches from the loose ends, which go in the PDH. It shows which breaker belongs to this controller.
 
-   **You should see:** one number on the controller. If you are adding a controller, no line in `CANIds` has that number yet.
-
-   <Aside type="caution" title="Question for the owner">
-   What do we make labels with?
-   </Aside>
+   **You should see:** the same number on the controller and on its power wires. If you are adding a controller, no line in `CANIds` has that number yet.
 
 </Steps>
 
@@ -352,7 +346,7 @@ Work on a table, not on the robot.
 
 3. Take everything off the motor's shaft.
 
-4. Look at the ends of the three thick wires on the motor and on the controller. If they don't have connectors that fit together, stop and ask the software mentor.
+4. Look at the ends of the three thick wires on the motor and on the controller. They should have [Anderson Powerpoles](https://docs.revrobotics.com/brushless/tips/anderson-connectors), the connectors we use on motor wires. If any wire doesn't, stop and ask the software mentor.
 
 5. Push the red connectors together. The controller's red wire comes out next to the letter **A**.
 
@@ -396,9 +390,7 @@ Work on a table, not on the robot.
 
 Do this section for both controllers. Leave the CAN wires unconnected until after the first spin.
 
-<Aside type="caution" title="Question for the owner">
-	Which connectors do we use on motor wires and power wires? REV says [Anderson Powerpoles](https://docs.revrobotics.com/brushless/tips/anderson-connectors) are a popular choice.
-</Aside>
+The power wires go straight into the PDH, with no connectors on them.
 
 <Steps>
 
@@ -481,10 +473,6 @@ Do this section for both controllers. Leave the CAN wires unconnected until afte
 
     **You should see:** the motor turns, and the light blinks green.
 
-    <Aside type="caution" title="Question for the owner">
-    Is 0.1 right for the first spin? With nothing on the shaft, a NEO 550 could turn at about 1,100 RPM.
-    </Aside>
-
 15. Type `0` and press Enter.
 
     **You should see:** the motor slows down. Wait until it is completely still.
@@ -541,7 +529,7 @@ These steps use the names in our 2026 code. The drive motors are different. Thei
 
 <Steps>
 
-1. If you are adding a controller, add its ID to `CANIds` in `Constants.java`. Name it for its job, such as `kIntakeArm`. If you reused an old ID, skip this step.
+1. If you are adding a controller, add its ID to `CANIds` in `Constants.java`. Name it for its job, such as `kIntakeArm`. On the 2027 robot, add a comment on the same line that says which bus it is on, such as `// CAN S0`. If you reused an old ID, skip this step.
 
 2. Use **Go to File** to open the file for the mechanism this motor moves. Its name ends in `IOSpark.java`, such as `IntakeArmIOSpark.java`. If you don't know which file that is, ask the software mentor.
 
@@ -596,9 +584,9 @@ These steps use the names in our 2026 code. The drive motors are different. Thei
 
 10. If an arm or a lift has a support under it, ask the mentor who put it there to take it away. Do it before the power goes on. Don't go on until the part rests by itself and can't drop.
 
-11. Tape a line on the floor around the robot, farther out than anything on it can reach. Everyone stays behind it while the robot is enabled.
+11. Tape a line on the floor around the robot, 6 feet out on every side. If any part of the robot can reach farther than that, move the line back past it. Everyone stays behind the line while the robot is enabled.
 
-12. Plug the USB cable into the new controller, but not into your laptop yet. Keep the cable away from anything that moves.
+12. Plug the USB cable into the new controller, but not into the laptop yet. Keep the cable away from anything that moves.
 
 13. Tell everyone to keep their hands away from the robot.
 
@@ -608,10 +596,10 @@ These steps use the names in our 2026 code. The drive motors are different. Thei
 
     **You should see:** a slow blink on the new controller, magenta or cyan.
 
-16. Connect your laptop to the robot.
+16. Connect the software laptop to the robot.
 
     - **2027 robot:** use a USB-C cable, as in [Connect your laptop](/procedures/set-up-a-systemcore/#connect-your-laptop).
-    - **2026 robot:** use its Wi-Fi. Do steps 2 and 3 of [After you drive](/lessons/find-a-problem-using-a-log/#after-you-drive).
+    - **2026 robot:** do step 1 of [Connect to the robot's Wi-Fi](/lessons/find-a-problem-using-a-log/#connect-to-the-robots-wi-fi).
 
 17. Open the Driver Station.
 
@@ -625,7 +613,7 @@ These steps use the names in our 2026 code. The drive motors are different. Thei
 
 20. Check that the Driver Station still says "Disabled".
 
-21. Plug the other end of the USB cable into your laptop.
+21. Plug the other end of the USB cable into the laptop.
 
 22. Open REV Hardware Client 2. Only look. Don't change or run anything.
 
@@ -668,13 +656,9 @@ Don't do this section for a swerve module. The swerve page has its own first run
 
 1. Check that the main breaker is off, the battery is unplugged and the robot is on its blocks.
 
-2. Ask the software mentor to watch the first run.
+2. Check that a mentor is there and ready to watch.
 
-   <Aside type="caution" title="Question for the owner">
-   Should the software mentor watch the first run on the robot?
-   </Aside>
-
-3. Plug the gamepad into the laptop with the Driver Station. Check that nothing is pushing on its sticks or buttons.
+3. Plug the gamepad into the laptop. Check that nothing is pushing on its sticks or buttons.
 
 4. In the Driver Station, pick the mode where a person drives. It's **Tele** in the 2027 app and **Teleoperated** in the 2026 one. In the 2026 app, keep its window in front, or Enter may not work.
 
@@ -684,7 +668,7 @@ Don't do this section for a swerve module. The swerve page has its own first run
 
 7. Turn on the main breaker.
 
-8. Connect your laptop to the robot again, the same way as before.
+8. Connect the laptop to the robot again, the same way as before.
 
 9. Everyone steps back behind the line.
 
@@ -714,13 +698,13 @@ Don't do this section for a swerve module. The swerve page has its own first run
 
 20. If you changed our code, put it on a branch and publish it. [Add a new file](/lessons/work-together-in-git/#add-a-new-file) shows how. Skip its steps about the new file, and name the branch for the job, such as `intake-limit`.
 
-21. Open our robot repository on GitHub, then [open a pull request](/lessons/work-together-in-git/#open-a-pull-request) for your branch.
+21. On your own laptop, open our robot repository on GitHub. Don't sign in to GitHub on the software laptop. Then [open a pull request](/lessons/work-together-in-git/#open-a-pull-request) for your branch.
 
 </Steps>
 
 ## Done when
 
-- The label on the controller, the ID in REV Hardware Client and the ID in `CANIds` are all the same number.
+- The labels on the controller and its power wires, the ID in REV Hardware Client and the ID in `CANIds` are all the same number.
 - The firmware version starts with 27 on the 2027 robot, or 26 on the 2026 robot.
 - Our code sets a current limit for this controller.
 - The right mechanism moves in the right direction, and the light shows no problem. For a swerve module, the swerve page checks this.

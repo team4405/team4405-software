@@ -25,6 +25,8 @@ status:
       state: not yet tested
     - name: Merge the second change
       state: not yet tested
+    - name: Get a branch ready to test on the robot
+      state: not yet tested
 ---
 
 import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
@@ -56,9 +58,22 @@ Don't commit to `main`, here or in our robot code. Put every change on a branch,
 
 Nothing stops you from committing to `main` in the practice repository. Check which branch you are on before you commit.
 
-<Aside type="caution" title="Question for the owner">
-	In our robot code, who reviews and merges pull requests, and how should we name branches?
-</Aside>
+### Who checks our robot code
+
+Write your change and try it in simulation on your own laptop. Then open a pull request:
+
+1. **Another student reviews every change.**
+2. **The software mentor also approves any change to how the robot moves.** That means motors, current limits, controller buttons and autonomous.
+3. **We test it on the robot.** Use [the software laptop](/procedures/set-up-your-laptop/#which-laptop-to-use), not your own. [Get a branch ready to test on the robot](#get-a-branch-ready-to-test-on-the-robot) shows how.
+4. **The student who made the change merges it,** once it has been approved and it works on the robot.
+
+At a competition, there may be no time for a full review. Another student still reads the change on the software laptop before it goes on the robot. Open the pull request afterward.
+
+### How we name branches
+
+Use your initials, then a few words about the change, such as `ab-slow-intake`. Use lowercase letters, and put a hyphen between words. This lesson names branches the same way.
+
+Do this only in our private repositories: the robot code and the practice repository. This website's repository is public, so leave your initials out there and say only what changed, such as `fix-can-id-wording`.
 
 ## What you need
 
@@ -72,7 +87,7 @@ Nothing stops you from committing to `main` in the practice repository. Check wh
 
 ## Safety
 
-There are no hardware hazards. You don't need a robot.
+There are no hardware hazards in the lesson. You don't need a robot. The last section is for later, and it stops before any code goes on the robot.
 
 ### What never to commit
 
@@ -481,6 +496,44 @@ In robot code, keeping both lines is often wrong. If you both changed the same n
     **You should see:** the same four lines on both laptops, with bananas and oranges.
 
 </Steps>
+
+<SectionHeading name="Get a branch ready to test on the robot" />
+
+Skip this section while you do the lesson. Come back when someone has approved your pull request for our robot code.
+
+The software laptop is already set up to get our robot code and send changes back. Don't sign in to your own GitHub account on it. If it asks you to sign in, stop and ask the software mentor.
+
+<Steps>
+
+1. On the software laptop, open our robot project in VS Code.
+
+2. Open the **View** menu and click **Source Control**.
+
+   **You should see:** no files under **Changes**. If there are any, stop and find out whose they are. Don't delete them.
+
+3. Open the **View** menu and click **Command Palette**.
+
+4. Type `Git: Fetch` and press Enter. To fetch is to find out what is new on GitHub.
+
+5. In the bottom left corner, click the branch name.
+
+6. Click your branch in the list, such as `ab-slow-intake`. If it is there only as `origin/ab-slow-intake`, click that.
+
+   **You should see:** your branch's name in the bottom left corner.
+
+7. Open the **Command Palette** again.
+
+8. Type `Git: Pull` and press Enter, so that you have the newest changes.
+
+9. Ask the software mentor how to test this change safely. Don't send the code to the robot until you have both agreed.
+
+10. When the test is over, switch back to `main` the same way, and pull again. Then the next person starts from the right code.
+
+</Steps>
+
+<Aside type="caution" title="Question for the owner">
+	We haven't done this section on the software laptop. Do the buttons work as written?
+</Aside>
 
 ## Done when
 

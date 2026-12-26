@@ -61,7 +61,7 @@ Every page has these parts, in this order. The check fails if one is missing, mo
 2. Status box (comes from `status`)
 3. `## When to use this`: also the place for background, under a `###` heading
 4. `## What you need`: tools, parts, and software with versions
-5. `## Safety`: the hazards in this job. If there are none, say so
+5. `## Safety`: the hazards in this job. If there are none, say so. If the job uses a battery, a motor or a robot, the first rule is that a mentor is always present
 6. `## Steps`
 7. `## Done when`: a check that the whole job worked
 8. `## If it doesn't work`: the likeliest failures, and who to ask
@@ -117,7 +117,7 @@ The words in `[ ]` describe the image for someone who can't see it. The check fa
 - Write a page only if we have our own way of doing the job.
 - Write out every step in order, even the ordinary ones. Link out for background, other options, downloads, and long vendor instructions that change often.
 - Write for the 2027 robot. Where a step differs, add a short note titled "On the 2026 robot". Lessons use AdvantageKit's 2026 template until it has a swerve template for 2027.
-- Give full steps for Windows and Mac. Nearly all of our students use Windows, so put its tab first and test those steps first. For Linux, link to the official docs.
+- Give full steps for Windows and Mac. Nearly all of our students use Windows, so put its tab first and test those steps first. Work on the real robot uses the software laptop, which runs Windows, so new steps for it need no Mac tab. For Linux, link to the official docs.
 - Open and read a source before you state a fact from it. If you can't confirm something, add a "Question for the owner" note where it comes up.
 - Use short, plain sentences. Readers are high school students, and some are new to this.
 

@@ -1,6 +1,6 @@
 # Questions for the owner
 
-Every "Question for the owner" note on the site, grouped by page, as of December 24, 2026. When you answer one, put the answer in the page, take the note out, and delete it here.
+Every "Question for the owner" note on the site, grouped by page, as of December 25, 2026. When you answer one, put the answer in the page, take the note out, and delete it here.
 
 - **Answer now:** you can answer these from what you know about the team and the 2026 robot.
 - **Has to wait:** these need the Systemcore, the 2027 rules, new libraries or a student test.
@@ -9,19 +9,7 @@ This list is public. Don't write CAN IDs, offsets, tuning numbers, code, names o
 
 ## Procedures
 
-### Set up your laptop
-
-Answer now:
-
-- **Install PathPlanner:** is it OK for students on Macs to wait for the 2027 version?
-- **Turn on two-factor login:** which authenticator app do we recommend?
-
 ### Set up a Systemcore
-
-Answer now:
-
-- **What you need:** what do we power it from on the table?
-- **Connect your laptop:** who changes the Wi-Fi password?
 
 Has to wait:
 
@@ -37,16 +25,6 @@ Has to wait:
 
 ### New motor controller
 
-Answer now:
-
-- **What you need:** what do we power a loose controller from? Is it always a 40 A breaker?
-- **Pick a CAN ID:** when we replace a controller, do we reuse its ID?
-- **Pick a CAN ID:** will `CANIds` say which bus a controller is on? Two buses can use the same ID. Do we want that, or a different ID for every controller?
-- **Pick a CAN ID:** what do we make labels with?
-- **Wire the power:** which connectors do we use on motor wires and power wires?
-- **Spin the motor:** is 0.1 right for the first spin? With nothing on the shaft, a NEO 550 could turn at about 1,100 RPM.
-- **Run it on the robot:** should the software mentor watch the first run?
-
 Has to wait, but you can test these on the 2026 robot or a spare SPARK:
 
 - **Update the firmware:** does the update work while the CAN ID is still 0?
@@ -55,16 +33,10 @@ Has to wait, but you can test these on the 2026 robot or a spare SPARK:
 
 ### Swerve offsets and drivetrain check
 
-Answer now:
+Has to wait, but you can test these on the 2026 robot:
 
 - **Check the SPARK's own offset:** do any of our SPARKs have an offset saved now?
-- **Line up the wheel:** how do we hold the tool on? Taping it is our guess.
 - **Type the new zero rotation:** when our wheels are at zero, are the bevel gears on the robot's left?
-- **Check it on blocks:** how far back should the line be?
-- **Drive it on the floor:** where do we do this, and how much space do we want? 15 feet in front and 6 feet on the other sides is our guess.
-
-Has to wait, but you can test this on the 2026 robot:
-
 - **Type the new zero rotation:** is the table right? Do the page on a module that hasn't changed, up to the answer from the table. Then compare it with the number in the code. They should be close, or about 6.28 apart.
 
 Has to wait:
@@ -78,19 +50,9 @@ Has to wait:
 
 Answer now:
 
-- **When to use this:** which navX do we have?
-- **Put everything on one base:** what do we use as the base, and how do we strap the battery to it?
-- **Do the still test:** is 3 degrees the limit for each test, or for both added together? Where do we keep the results?
-- **Do the turning test:** is 5 whole turns a fair test?
+- **When to use this:** which navX do we have? The name is on its label.
 
 ### Run a motor from our code
-
-Answer now:
-
-- **What you need:** which motor and which mount does our bench rig use? The page assumes a NEO 550 on a SPARK MAX.
-- **Check that the Systemcore sees the SPARK:** is it OK to install REV's app on our Systemcore?
-- **Write the code:** which button do we use? Is 10% power right? One file, or four like the subsystem in Lesson 3?
-- **Write the code:** if REVLib is very late, do we want a stopgap that doesn't need it, and by what date would we decide?
 
 Has to wait:
 
@@ -98,11 +60,6 @@ Has to wait:
 - **Check that the Systemcore sees the SPARK:** does leaving REV's app there get in the way of our robot code?
 
 ### Hold a set speed
-
-Answer now:
-
-- **Add speed control to the code:** which button does which job? What is the top limit for volts?
-- **Save the data:** where should students keep these files? Do we take the rig apart afterward?
 
 Has to wait:
 
@@ -112,13 +69,10 @@ Has to wait:
 
 ### Work together in Git
 
-Answer now:
-
-- **When to use this:** in our robot code, who reviews and merges pull requests, and how should we name branches?
-
 Has to wait for two students to try it:
 
 - **Copy the repository to your laptop:** do the buttons work as written, on Windows and on a Mac?
+- **Get a branch ready to test on the robot:** do the buttons work as written on the software laptop, and can it send a branch back to GitHub?
 - **Review a pull request:** does the button on GitHub still say "Review changes"?
 
 ### Set up base robot code
@@ -134,10 +88,6 @@ Has to wait for a student to try it:
 - **Add the snippet file:** do the steps work as written in the apps, on Windows and on a Mac?
 
 ### Find a problem using a log
-
-Answer now:
-
-- **Get a log from a real robot:** does our 2026 robot carry a USB stick? Who tells students the robot's Wi-Fi name and password? Where should students keep logs, so that the public can't see them?
 
 Has to wait:
 
@@ -167,19 +117,13 @@ Has to wait for a student to try it:
 
 - **FRC Java Koans:** do they open and run in WPILib 2027's VS Code? We ran the first 8 with Java 25, outside it.
 
-### Cameras and PhotonVision
-
-Answer now:
-
-- **What this page will cover:** is the list right?
-
 ## What the reviewers found
 
 Two AI reviewers read every page. One checked each fact at its source. The other read as a new student. We fixed most of what they found. An AI review is not a robot test, so every section still says "not yet tested".
 
 ### Where they disagreed
 
-- **Read the onboard gyro, "When to use this":** the student reviewer wanted the sentence about the navX and WPILib's library list taken out, because it is extra reading. The fact reviewer wanted it kept, because it is what the source shows. We kept it, with its date. Do you want it?
+- **Read the onboard gyro, "When to use this":** the student reviewer wanted the sentence about the navX and WPILib's library list taken out, because it is extra reading. The fact reviewer wanted it kept, because it is what the source shows. We kept it, with its date, and the owner agreed.
 
 ### What we left alone, and why
 
@@ -189,4 +133,4 @@ Two AI reviewers read every page. One checked each fact at its source. The other
 - **Swerve, the repeated "this waits" lines:** the student reviewer found them long. Students jump straight to a section from a link, so each one says it.
 - **Home page, the CAD site button:** the student reviewer found it distracting. The two sites are partners, so we kept it, but made the laptop page the main button.
 - **Make a new subsystem, checking the current limit on real hardware:** the lesson only runs in simulation. The motor controller page checks it.
-- **Things nobody can fill in yet:** the code for the motor exercises, the exact PDH terminals for the Systemcore, the base for the gyro test, the button that resets the heading, and how to reach the 2027 robot without a cable. Each has a question above.
+- **Things nobody can fill in yet:** the code for the motor exercises, the exact PDH terminals for the Systemcore, the button that resets the heading, and how to reach the 2027 robot without a cable. Each has a question above.

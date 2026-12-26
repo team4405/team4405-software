@@ -54,18 +54,19 @@ We last checked on December 23, 2026. To see if newer ones are out, look at the 
 - The laptop's charger, and internet
 - A gamepad, in case the Driver Station needs one
 - A wire stripper
-- Power for the test, already wired together: a charged 12 V battery, a 120 A main breaker, and a Power Distribution Hub (PDH). This page doesn't show how to wire those to each other.
+- Our power board, with a charged 12 V battery. It is a sheet of plywood with a 120 A main breaker and a Power Distribution Hub (PDH) already wired together, and a strap for the battery. If anything on it looks loose, stop and ask the software mentor.
 - A breaker or fuse for the Systemcore. The first section shows how to pick it.
 - Someone else to check your wiring
 
 **On Linux,** use the official guides to [update the Systemcore](https://docs.wpilib.org/en/latest/docs/zero-to-motion/imaging-your-systemcore.html) and [send code to it](https://docs.wpilib.org/en/latest/docs/software/vscode-overview/deploying-robot-code.html).
 
 <Aside type="caution" title="Question for the owner">
-	Teams that already have a Systemcore say the box has two power cables, one with bare wires and one with an XT30 plug (a small two-pin power plug), and no USB-C cable. Is that what came in ours? What do we power it from on the table?
+	Teams that already have a Systemcore say the box has two power cables, one with bare wires and one with an XT30 plug (a small two-pin power plug), and no USB-C cable. Is that what came in ours?
 </Aside>
 
 ## Safety
 
+- **A mentor is always present.** Never plug in a battery, run a motor or enable a robot without one.
 - **Wear safety glasses** while you cut or strip wire, and while the power is on.
 - **Wire with the power off.** Turn off the main breaker and unplug the battery before you touch any wire.
 - **Know the main breaker.** To turn it off, press its red button. To turn it on, push its black lever in until it clicks.
@@ -197,11 +198,11 @@ Then open the Systemcore's dashboard. That is a web page the Systemcore makes it
 **You should see:** a dark page with a column of icons on the left. The top bar shows the battery's voltage.
 
 <Aside type="caution" title="Its Wi-Fi password is easy to find">
-	The Systemcore also makes its own Wi-Fi network. Until someone changes the password, newer images show it on the small screen, and older ones use a password from public guides. Ask the software mentor to change it before the Systemcore goes on a robot.
+	The Systemcore also makes its own Wi-Fi network. Until someone changes the password, newer images show it on the small screen, and older ones use a password from public guides. The software mentor changes it on the first day, right after you [update the Systemcore](#update-the-systemcore). Don't connect a motor until that's done. You don't need the new password, because you connect by USB-C.
 </Aside>
 
 <Aside type="caution" title="Question for the owner">
-	Does the dashboard open on a Systemcore straight out of the box, or does ours come with software too old for it? Who changes the Wi-Fi password?
+	Does the dashboard open on a Systemcore straight out of the box, or does ours come with software too old for it?
 </Aside>
 
 <SectionHeading name="Update the Systemcore" />

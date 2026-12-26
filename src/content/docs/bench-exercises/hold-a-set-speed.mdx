@@ -77,6 +77,7 @@ WPILib has [a pretend motor you can tune in your browser](https://docs.wpilib.or
 
 ## Safety
 
+- **A mentor is always present.** Never plug in a battery, run a motor or enable a robot without one.
 - **Follow every safety rule on [the last page](/bench-exercises/run-a-motor-from-our-code/#safety).** Keep the shaft bare and the mount clamped. One person stays at the keyboard, ready to press Enter to disable the robot.
 - **The motor spins faster here.** With a wrong number, it can also jump to a high speed without warning.
 - **Disable before you change a number.** Press Enter, then change it. Do this every time.
@@ -90,19 +91,15 @@ WPILib has [a pretend motor you can tune in your browser](https://docs.wpilib.or
 
 1. Add these to the code from the last exercise:
 
-   - One gamepad button runs the motor at a fixed number of volts while you hold it. We call these the **test volts**.
-   - Another button makes the motor hold the set speed while you hold it.
+   - **A** on the gamepad runs the motor at a fixed number of volts while you hold it. We call these the **test volts**.
+   - **B** makes the motor hold the set speed while you hold it.
    - Letting go of either button stops the motor. So does disabling the robot.
    - The speed control runs inside the SPARK, not in our code on the Systemcore. Our 2026 shooter works this way.
    - kS, kV, kP, the test volts and the set speed all start at 0.
    - You can change those five numbers from AdvantageScope while the code runs.
-   - The code never uses more volts than a top limit that the software mentor picks.
+   - The code never uses more than 6 volts. That is about half speed for a NEO with nothing on its shaft.
    - The code sends four numbers to AdvantageScope: the set speed, the measured speed, the volts the SPARK gives the motor, and its current. The volts aren't the battery's volts.
    - The 20 A current limit stays.
-
-   <Aside type="caution" title="Question for the owner">
-   Which button does which job? What is the top limit for volts?
-   </Aside>
 
 2. Build the code.
 
@@ -151,7 +148,7 @@ To change a number **a little**, change it by about a tenth. For example, go fro
 
 7. Keyboard person: click **Enable**. The motor can start from now on.
 
-8. Gamepad person: hold the button the page tells you to for about 3 seconds. If the motor isn't turning after 2 seconds, let go, because it heats up fast. For your first test run, use the set speed button.
+8. Gamepad person: hold the button the page tells you to for about 3 seconds. If the motor isn't turning after 2 seconds, let go, because it heats up fast. For your first test run, use **B**, the set speed button.
 
 9. Let go.
 
@@ -177,17 +174,17 @@ Leave kP at 0 for this whole section. First you find kS, then kV.
 
 1. Set the test volts to a very small number, such as 0.05.
 
-2. Do a test run with the test volts button.
+2. Do a test run with **A**, the test volts button.
 
 3. If the motor didn't turn, raise the test volts by the same small amount.
 
-4. Do another test run. Keep raising the volts until the motor just starts to turn. If you reach the software mentor's top limit and it still hasn't turned, stop. Turn off the power, and ask for help.
+4. Do another test run. Keep raising the volts until the motor just starts to turn. If you reach 6 volts and it still hasn't turned, stop. Turn off the power, and ask for help.
 
 5. Write down the highest volts that did *not* turn the motor. That is what friction uses up, so it is kS.
 
 6. Ask the software mentor for bigger test volts, enough to spin the motor at a medium speed.
 
-7. Do a test run with the test volts button.
+7. Do a test run with **A**, the test volts button.
 
    **You should see:** the measured speed climbs, then goes flat, and it is above 0. If the motor turns but the speed says 0 or less, stop and ask the software mentor. Any numbers you work out from it would be wrong.
 
@@ -206,18 +203,18 @@ Leave kP at 0 for this whole section. First you find kS, then kV.
 12. Ask the software mentor for a first set speed.
 
     <Aside type="caution" title="Question for the owner">
-    What are good first numbers for the bench motor: the small voltage step, the bigger test volts, the first set speed and the first kP? With nothing on the shaft, a NEO 550 can reach about [11,000 RPM at 12 volts](https://docs.revrobotics.com/brushless/neo/550), so we want a set speed far below that.
+    What are good first numbers for the bench motor: the small voltage step, the bigger test volts, the first set speed and the first kP? With nothing on the shaft, a NEO can reach about [5,700 RPM](https://docs.revrobotics.com/brushless/neo/v1.1), so we want a set speed far below that.
     </Aside>
 
 13. Set the set speed to that number.
 
-14. Do a test run with the set speed button.
+14. Do a test run with **B**, the set speed button.
 
     **You should see:** the measured speed goes flat close to the set speed, with no P at all.
 
 15. If it goes flat too low, raise kV a little. If it goes flat too high, lower kV a little.
 
-16. If you changed kV, do another test run with the set speed button.
+16. If you changed kV, do another test run with **B**.
 
 17. Keep changing kV and testing until the two speeds are close.
 
@@ -233,7 +230,7 @@ Change only kP in this section, so you can tell what helped.
 
 2. Set kP to that number.
 
-3. Do a test run with the set speed button.
+3. Do a test run with **B**, the set speed button.
 
 4. Compare the graph with the last one.
 
@@ -261,11 +258,11 @@ Good numbers work at more than one speed.
 
 2. Set the slower speed.
 
-3. Do a test run with the set speed button.
+3. Do a test run with **B**, the set speed button.
 
 4. Set the faster speed.
 
-5. Do a test run with the set speed button.
+5. Do a test run with **B**, the set speed button.
 
    **You should see:** at both speeds, the measured speed meets the set speed and stays there, with no wobble.
 
@@ -315,11 +312,11 @@ Do this soon after your last test run. AdvantageScope throws away live data afte
 
     **You should see:** your numbers in the list on the left. Now you can graph them with no robot. [Lesson 4](/lessons/find-a-problem-using-a-log/) shows how to read a log.
 
+12. Put the file in the **Bench tests** folder in the team's Google Drive. If you don't have the link, ask the software mentor.
+
 </Steps>
 
-<Aside type="caution" title="Question for the owner">
-	Where should students keep these files? Do we take the rig apart afterward, or leave it for the next group?
-</Aside>
+Leave the motor, its mount and the SPARK together for the next group, and keep them next to the power board. Take the battery off the board first.
 
 <Aside type="caution" title="These numbers are only for this motor">
 	They were tuned with nothing on the shaft, so they won't work on a robot. Never post the numbers from our robots.
@@ -336,8 +333,8 @@ Do this soon after your last test run. AdvantageScope throws away live data afte
 ## If it doesn't work
 
 - **The motor races to a high speed.** Press Enter. Set kP to 0 and check kV. A decimal point in the wrong place is an easy mistake.
-- **The motor doesn't turn with the set speed button.** Check that the set speed, kS and kV aren't all still 0. Then try the test volts button.
-- **The speed never gets to a fast set speed.** The volts may be at their top limit. Look at the volts line. If it's flat at the limit, pick a slower speed.
+- **The motor doesn't turn with B.** Check that the set speed, kS and kV aren't all still 0. Then try **A**.
+- **The speed never gets to a fast set speed.** The volts may be at their top limit of 6. Look at the volts line. If it's flat at 6, pick a slower speed.
 - **The current stays at 20 A.** The motor is working too hard for a bare shaft. Press Enter, turn off the power and check that nothing touches the motor.
 - **A line is missing from the file you saved.** AdvantageScope may save only the numbers you were using. Drag all four to the graph before you do a test run.
 - **Still stuck?** Try the [fixes on the last page](/bench-exercises/run-a-motor-from-our-code/#if-it-doesnt-work) and [REV's tuning guide](https://docs.revrobotics.com/revlib/spark/closed-loop/getting-started-with-pid-tuning). Then ask the software mentor. Say which section you are in and what you see.

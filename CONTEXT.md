@@ -17,8 +17,20 @@ A longer activity done once, in order, to learn how our robot code is built. It 
 _Avoid_: Tutorial, course, bench exercise
 
 **Bench rig**:
-A Systemcore, sometimes with a motor on a mount, wired up so students can work without a robot.
+A Systemcore, sometimes with a motor on a mount, wired to the power board so students can work without a robot.
 _Avoid_: Test bot, test board
+
+**Software laptop**:
+The Windows laptop the team shares for all work on the real robot, such as sending code and setting up motor controllers. Students write and simulate code on their own laptops.
+_Avoid_: Programming laptop, dev laptop, robot laptop
+
+**Drivers' laptop**:
+The laptop the drivers use to run the robot. It isn't the software laptop.
+_Avoid_: Driver station (that is the app), drive computer
+
+**Power board**:
+A sheet of plywood with a main breaker and a Power Distribution Hub wired together, and a strap for the battery. It powers anything we test on a table.
+_Avoid_: Bench power supply, test board
 
 **Owner**:
 The person responsible for a page being right, shown on the page as a role and never as a name.

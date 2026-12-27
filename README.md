@@ -64,6 +64,8 @@ Netlify runs `pnpm check` for every preview and for the live site. If it fails, 
 | `src/components/SectionHeading.astro` | A section's heading and its test state |
 | `src/components/StatusBox.astro` | The box at the top of a page, added by `PageTitle.astro` |
 | `src/components/SiteFooter.astro` | The note at the bottom of every page |
+| `src/components/HomeIntro.astro` | When the home page intro plays, and how to skip it. `Hero.astro` adds it to the home page |
+| `src/home-intro/` | The intro itself. `timeline.ts` has its timing, and `gear-large.txt` and `gear-small.txt` are the ASCII gear |
 | `src/styles/custom.css` | Colors and small style changes |
 | `src/assets/branding/` | The team logo and gear mark, for light and dark themes |
 | `public/models/` | 3D models that students can download and print |

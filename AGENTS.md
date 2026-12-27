@@ -29,6 +29,7 @@ If the request is unclear, ask one short question. A question from the person is
 | The snippet file in Lesson 3 | `src/assets/make-a-new-subsystem/subsystem.code-snippets` |
 | The open questions | The note on the page, and `docs/owner-questions.md` |
 | The note at the bottom of every page | `src/components/SiteFooter.astro` |
+| The home page intro | `src/home-intro/`. Its timing is in `timeline.ts` |
 | What a word means | `CONTEXT.md` |
 
 ## Rules

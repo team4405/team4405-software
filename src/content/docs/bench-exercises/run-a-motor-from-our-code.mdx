@@ -52,8 +52,12 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 - Our power board, with a charged 12 V battery. It is a sheet of plywood with a main breaker, a PDH and a strap for the battery.
 - For the parts after the USB spin: a Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), including its new Wi-Fi password, and is still wired to the power board
 - Our bench motor, a full-size NEO, and its SPARK MAX
-- The 3D-printed mount for a NEO, with its screws and a tool that fits them
-- Two clamps, and a table that doesn't wobble
+- Our 3D-printed mount for a NEO V1.1. If nobody has printed it yet, ask the software mentor.
+- Six 10-32 x 3/4 inch socket head screws. 10-32 is the size of the thread. A socket head has a six-sided hole in it.
+- Six No. 10 flat washers
+- A 5/32 inch hex key, which fits those screws
+- Two zip ties, no more than 5 mm wide
+- Two clamps, and a flat table that doesn't wobble
 - Safety glasses for everyone near the motor
 - A 40 A breaker for the SPARK
 - A USB-C cable that carries data. Some cables only charge.
@@ -73,6 +77,7 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 - **A mentor is always present.** Never plug in a battery, run a motor or enable a robot without one.
 - **Keep the shaft bare.** Nothing goes on it in this exercise: no gear, wheel, belt or coupler.
 - **Clamp the mount down.** A loose motor can jump off the table.
+- **Check the mount before every run.** Look for cracks, loose screws and loose clamps. If you find one, don't run the motor. Tell the mentor.
 - **Clamp only the mount, never the motor.** The outside of a NEO stays still while its shaft spins. On some other motors, such as the NEO 550, the outside spins too. Keep hands and wires off any motor that has power.
 - **Strap the battery down.** It is heavy, and it can hurt someone or pull wires loose if it slides.
 - **Keep metal away from the battery and the PDH.** Metal that touches both of the battery's terminals can make sparks and burn you.
@@ -95,23 +100,69 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 
 1. Check that the battery is unplugged.
 
-2. Take everything off the motor's shaft.
+2. Find the mount. Its front has **KEEP CLEAR** and **CHECK** on it.
 
-3. Find the mount made for a NEO. A NEO 550's mount is smaller and won't fit.
+   ![The orange mount with a motor bolted to the back of its upright plate. The bare shaft sticks out through a big hole in the front, with six screws and washers around it. The CHECK hole is at the upper right. A flat foot on each side has a circle marked CLAMP.](../../../assets/run-a-motor-from-our-code/motor-mount.png)
 
-4. Hold the motor's front against the mount. The front is the end the shaft sticks out of.
+3. Check that your motor is a NEO V1.1. If it isn't, or you can't tell, stop and ask the software mentor. The holes in another motor may not match.
 
-5. Check the length of the screws. The holes in the front of a NEO V1.1 are only [0.22 inch deep](https://revrobotics.com/content/docs/REV-21-1650-V1.1-DR.pdf) (5.5 mm). If the screws stick out of the mount farther than that, or your NEO isn't a V1.1, stop and ask the software mentor.
+   <Aside type="caution" title="Question for the owner">
+   Is our spare NEO a V1.1? The mount was drawn for that one. Nobody has printed the mount or tried it on a real motor yet.
+   </Aside>
 
-6. Screw the motor to the mount.
+4. Put a washer on one screw.
 
-7. Clamp the mount to the table in two places. Don't put a clamp on the motor.
+5. Push the screw through the **CHECK** hole from the front, until the washer sits flat.
 
-8. Pull on the mount.
+6. Look behind the plate, at the small bridge of plastic over the hole.
 
-   **You should see:** the mount doesn't slide or tip, and nothing touches the motor's round body.
+   **You should see:** the tip of the screw sticks out of the plate and stops just before the bridge. If the tip touches the bridge, or doesn't come out of the plate, that screw is the wrong length. Don't use it.
 
-9. Clear everything else away from the motor.
+   This matters because the holes in the motor's front are [only 5 mm deep](https://revrobotics.com/content/cad/REV-21-1650-V1.1.STEP). A screw that goes in too far can ruin the motor.
+
+7. Test the other five screws the same way, each with its washer on.
+
+8. Take everything off the motor's shaft.
+
+9. Look at the slot along the shaft. If there is a loose piece of metal in it, called a key, take it out. It could fly off when the shaft spins.
+
+10. From the back of the mount, put the shaft through the big hole.
+
+11. Turn the whole motor until its wires come out at the upper left, when you look from the front.
+
+12. Hold the motor's front flat against the plate.
+
+13. Put a screw, with its washer on, into each of the six holes around the shaft. Turn each one a few times with your fingers. If a screw won't turn, take it out and look. Don't force it.
+
+14. Tighten the screws with the hex key, a little at a time. After each screw, go to one across the circle. Stop when they are all snug. If you tighten them hard, you can crush the plastic.
+
+15. Turn the shaft with your fingers.
+
+    **You should see:** the shaft turns freely and doesn't touch the mount.
+
+16. Find the wall on the left side of the mount, when you look from the front. It has two slots.
+
+17. Bring the motor's thick wires and its thin cable back over that wall, in a wide curve. Leave the plugs loose behind the mount. The SPARK goes there.
+
+18. Put a zip tie through each slot, and tie the wires to the outside of the wall.
+
+19. Cut the long ends off the zip ties.
+
+20. Pull on the wires gently.
+
+    **You should see:** no wire can reach the shaft, and no wire pulls on the motor.
+
+21. Put the mount at the edge of the table. Point the shaft off the table, toward a place where nobody stands or walks.
+
+22. Put one clamp on each circle marked **CLAMP**, and tighten both. Keep the wires out from under them. Don't put a clamp on the motor.
+
+23. Push and pull on the mount.
+
+    **You should see:** the mount doesn't slide, tip or rock, and nothing touches the motor's round body.
+
+24. Clear everything else away from the motor.
+
+25. Ask a mentor to check the screws, the wires and the clamps. Don't run the motor until they say it's ready.
 
 </Steps>
 
@@ -455,7 +506,7 @@ Our robot code splits a mechanism into four files, as [Lesson 3](/lessons/make-a
 
 **Today:**
 
-- The motor is on its mount, and the mount is clamped down.
+- The motor is on its mount, the mount is clamped down, and a mentor has checked it.
 - The SPARK has the ID on its label and a 20 A limit.
 - The motor spun both ways from REV Hardware Client 2.
 - The `bench-motor` project builds, and the software mentor has read the code.

@@ -19,7 +19,7 @@ status:
       state: not yet tested
 ---
 
-import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import SectionHeading from '../../../components/SectionHeading.astro';
 
 ## When to use this
@@ -36,10 +36,10 @@ The Systemcore has a gyro inside. It is part of the IMU, a sensor that measures 
 
 ### Why we are testing it
 
-We used a separate gyro, the navX, through 2026. On December 23, 2026, [WPILib's list of add-on libraries](https://github.com/wpilibsuite/vendor-json-repo/tree/main/2027.1-1) for our version had none for it, so we can't use it there yet. We haven't decided which gyro to use in 2027.
+We used a separate gyro, the navX, through 2026. On December 26, 2026, [WPILib's list of add-on libraries](https://github.com/wpilibsuite/vendor-json-repo/tree/main/2027.1-1) for our version had one from Studica, the company behind the navX. [Its guide](https://dev.studica.com/maven/release/APIDocs/Java/com/studica/frc/Navx.html) names only the newest model, the navX3. We haven't decided which gyro to use in 2027.
 
 <Aside type="caution" title="Question for the owner">
-	Which navX do we have? Studica, the company behind it, has [an early library](https://dev.studica.com/maven/release/APIDocs/Java/com/studica/frc/Navx.html) for its navX3, over CAN or a Systemcore's USB port. That library was made for [an older WPILib test version](https://github.com/wpilibsuite/vendor-json-repo/blob/main/2027_alpha7/StudicaLib-2027.0.0-alpha-1.json).
+	Which navX do we have? The name is on its label. If it isn't a navX3, we found nothing that says it works with a Systemcore.
 </Aside>
 
 <Aside type="caution" title="A pass here doesn't prove the gyro on a moving robot">
@@ -48,7 +48,8 @@ We used a separate gyro, the navX, through 2026. On December 23, 2026, [WPILib's
 
 ## What you need
 
-- A Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), still wired to our power board, with the battery unplugged. The power board has the main breaker, the Power Distribution Hub (PDH) and a strap for the battery. Leave motors off.
+- A Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), still wired to our power board, with the battery unplugged. The power board has the main breaker, the Power Distribution Hub (PDH) and a strap for the battery. If a motor is wired to the board, the steps show when to take it off.
+- Safety glasses
 - A charged 12 V battery
 - Our wheeled cart, to hold everything, laptop included. It needs one straight side at least 2 feet long, wheels that lock, and a top made of wood or plastic. If the top is metal, cover it with a sheet of plywood or plastic, and fasten the sheet so it can't slide.
 - Zip ties or hook-and-loop tape to fasten everything to the cart, laptop included
@@ -56,16 +57,15 @@ We used a separate gyro, the navX, through 2026. On December 23, 2026, [WPILib's
 - Tape for marking the floor
 - A straight, bare piece of wall, with clear, level floor in front of it
 - A USB-C cable that carries data
-- A charged laptop with [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- [The software laptop](/procedures/set-up-your-laptop/#which-laptop-to-use), charged, with [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
 - A connection to the internet for your first build, which downloads what the project needs
 - A timer, paper and a pencil
 - Two people: one to turn the cart, and one to watch the wires
 
-**On Linux,** use the Linux links on the [Systemcore page](/procedures/set-up-a-systemcore/#what-you-need), and AdvantageScope's guide to [live data](https://docs.advantagescope.org/overview/live-sources/).
-
 ## Safety
 
 - **A mentor is always present.** Never plug in a battery, run a motor or enable a robot without one.
+- **Wear safety glasses** while you touch wires, and while the power is on.
 - **Nothing leaves the cart.** The battery and the laptop ride on it, so no wire can wrap around or get pulled out when it turns.
 - **Strap the battery down.** It is heavy, and it can hurt someone or pull wires loose if it slides.
 - **Keep metal away from the battery and the PDH.** Metal that touches both of the battery's terminals can make sparks and burn you. Never set the parts on bare metal.
@@ -138,27 +138,29 @@ What the code does:
 
 3. Unplug the USB-C cable.
 
-4. Put the cart near the wall and lock its wheels.
+4. If a motor is wired to the power board, do [Put the rig away](/bench-exercises/hold-a-set-speed/#put-the-rig-away), then come back here.
 
-5. Put a piece of tape on the cart's straight side. This is the side that will touch the wall. Nothing on the cart can stick out past it.
+5. Put the cart near the wall and lock its wheels.
 
-6. Put the Systemcore flat on the cart, with its screen facing up.
+6. Put a piece of tape on the cart's straight side. This is the side that will touch the wall. Nothing on the cart can stick out past it.
 
-7. Fasten the Systemcore so it can't slide or twist.
+7. Put the Systemcore flat on the cart, with its screen facing up.
 
-8. Fasten the power board near the middle of the cart. Leave the breaker's red button easy to reach.
+8. Fasten the Systemcore so it can't slide or twist.
 
-9. Check that no bare metal shows on the battery's terminals or where its cables join. If any does, stop and ask the software mentor.
+9. Fasten the power board near the middle of the cart. Leave the breaker's red button easy to reach.
 
-10. Strap the battery to the power board. Pull on it to check that it can't slide.
+10. Check that no bare metal shows on the battery's terminals or where its cables join. If any does, stop and ask the software mentor.
 
-11. Tape down any wire that hangs over the edge.
+11. Strap the battery to the power board. Pull on it to check that it can't slide.
 
-12. Fasten the laptop to the cart with hook-and-loop tape, so it can't slide.
+12. Tape down any wire that hangs over the edge.
 
-13. Unlock the wheels.
+13. Fasten the laptop to the cart with hook-and-loop tape, so it can't slide.
 
-14. Turn the cart slowly by hand, a quarter turn each way.
+14. Unlock the wheels.
+
+15. Turn the cart slowly by hand, a quarter turn each way.
 
     **You should see:** nothing slides, and no wire goes tight.
 
@@ -192,28 +194,13 @@ What the code does:
 
 Then connect AdvantageScope to our code. Don't pick **Default**. It uses the last choice you made, which may be a different one from a lesson.
 
-<Tabs syncKey="os">
-	<TabItem label="Windows">
-		<Steps>
+<Steps>
 
-		1. Open the **File** menu again.
+1. Open the **File** menu again.
 
-		2. Under **Connect to Robot**, click **NetworkTables**.
+2. Under **Connect to Robot**, click **NetworkTables**.
 
-		</Steps>
-	</TabItem>
-	<TabItem label="Mac">
-		<Steps>
-
-		1. Open the **File** menu again.
-
-		2. Under **Connect to Robot**, click **NetworkTables**.
-
-		3. If your Mac asks about your local network, click **Allow**.
-
-		</Steps>
-	</TabItem>
-</Tabs>
+</Steps>
 
 Next, find the number:
 
@@ -231,38 +218,21 @@ Next, find the number:
 
 Last, keep the laptop from going to sleep during a test:
 
-<Tabs syncKey="os">
-	<TabItem label="Windows">
-		<Steps>
+<Steps>
 
-		1. Click **Start**, then **Settings**.
+1. Click **Start**, then **Settings**.
 
-		2. Click **System**, then **Power & battery**.
+2. Click **System**, then **Power & battery**.
 
-		3. Click **Screen, sleep & hibernate timeouts**.
+3. Click **Screen, sleep & hibernate timeouts**.
 
-		4. Write down the two settings for battery power: when the screen turns off, and when the device sleeps.
+4. Write down the two settings for battery power: when the screen turns off, and when the device sleeps.
 
-		5. Set the screen to turn off after at least 20 minutes.
+5. Set the screen to turn off after at least 20 minutes.
 
-		6. Set the device to sleep after at least 20 minutes too.
+6. Set the device to sleep after at least 20 minutes too.
 
-		</Steps>
-	</TabItem>
-	<TabItem label="Mac">
-		<Steps>
-
-		1. Open the Apple menu and click **System Settings**.
-
-		2. Click **Lock Screen**. If the next setting isn't there, click **Battery**.
-
-		3. Write down the setting for **Turn display off on battery when inactive**.
-
-		4. Set it to at least 20 minutes.
-
-		</Steps>
-	</TabItem>
-</Tabs>
+</Steps>
 
 <SectionHeading name="Line it up with a wall" />
 
@@ -417,7 +387,7 @@ The gyro can't check itself, so one of you counts the real turns. All 5 whole tu
 
 26. Take a photo of your table, with the date in it. Leave people and passwords out of the photo.
 
-27. Put the photo in the **Bench tests** folder in the team's Google Drive. If you don't have the link, ask the software mentor.
+27. Put the photo in the **Bench tests** folder in the team's Google Drive. If you don't have the link, ask the software mentor. Don't sign in to your own Google account on the software laptop.
 
 </Steps>
 
@@ -432,13 +402,6 @@ The gyro can't check itself, so one of you counts the real turns. All 5 whole tu
 ## If it doesn't work
 
 - **There is no Heading degrees in the list.** Check that the deploy said `BUILD SUCCESSFUL`. Then connect again and pick **NetworkTables**, not **Default** or **NetworkTables (AdvantageKit)**.
-- **It's still missing, and you have a Mac.** The Mac may be blocking AdvantageScope.
-
-  1. Open **System Settings**.
-  2. Click **Privacy & Security**, then **Local Network**.
-  3. Turn on the switch beside AdvantageScope.
-  4. Go back to AdvantageScope and connect again.
-
 - **The number stopped changing.** Click the red arrow button near the top of AdvantageScope to go back to live data. If the laptop went to sleep, wake it and wait for it to connect again. The Systemcore keeps counting as long as it has power.
 - **The heading stays the same when you turn the cart.** Turn off the main breaker, wait 10 seconds and turn it back on. If that doesn't help, stop and ask the software mentor.
 - **The heading goes down when you turn left.** WPILib [counts left as positive](https://docs.wpilib.org/en/latest/docs/software/basic-programming/coordinate-system.html). Check that the Systemcore's screen faces up. Upside down, [it may count backward](https://github.com/wpilibsuite/allwpilib/issues/8942).

@@ -21,7 +21,7 @@ A Systemcore, sometimes with a motor on a mount, wired to the power board so stu
 _Avoid_: Test bot, test board
 
 **Software laptop**:
-The Windows laptop the team shares for all work on the real robot, such as sending code and setting up motor controllers. Students write and simulate code on their own laptops.
+The Windows laptop the team shares for all work on the real robot, a Systemcore or the bench rig, such as sending code and setting up motor controllers. Students write and simulate code on their own laptops.
 _Avoid_: Programming laptop, dev laptop, robot laptop
 
 **Drivers' laptop**:

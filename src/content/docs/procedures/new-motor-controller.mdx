@@ -56,7 +56,10 @@ A current limit set only in REV Hardware Client won't last. Our code resets the 
 - [The software laptop](/procedures/set-up-your-laptop/#which-laptop-to-use)
 - REV Hardware Client 2, version 1.6.0 or newer. [Install it](/procedures/set-up-your-laptop/#install-rev-hardware-client-2) if you don't have it.
 - Our robot project, open in the VS Code that came with WPILib. See [which WPILib to open](/procedures/set-up-your-laptop/#which-wpilib-to-open).
-- A USB-C cable that carries data. Some cables only charge.
+- Your own laptop, if you have to change our code
+- A USB-C cable that carries data, for the controller. Some cables only charge.
+- Our 50-foot Ethernet cable, to connect the laptop to the robot from behind the safety line
+- Tape for marking the floor
 - Our label maker
 - Safety glasses
 - A clamp or bolts to hold the motor still
@@ -77,8 +80,15 @@ A current limit set only in REV Hardware Client won't last. Our code resets the 
 - **Stay clear.** Wear safety glasses, tie back long hair, and tell everyone nearby before you run a motor.
 - **Wire with the power off.** Turn off the main breaker and unplug the battery before you touch any wire, on the table or on the robot.
 - **Know the main breaker.** To turn it off, press its red button. To turn it on, push its black lever in until it clicks.
+- **Strap the battery down.** It is heavy, and it can hurt someone or pull wires loose if it slides.
+- **Keep metal away from the battery and the PDH.** Metal that touches both of the battery's terminals can make sparks and burn you.
 - **Check the wire colors.** Swapping red and black, or motor wires and power wires, ruins a SPARK MAX for good.
-- **If you hear clicking or see smoke,** turn off the main breaker right away.
+- **On the table, if you hear clicking or see smoke,** turn off the main breaker right away.
+- **On the robot, know how to stop.** Enter disables it. The spacebar is the emergency stop.
+- **If the keys don't stop the robot,** or you see smoke while it's enabled, stay away and keep pressing the spacebar. Don't chase it or reach for its breaker. The mentor will step in.
+- **If the robot slides off its blocks,** don't grab it. Press Enter.
+
+After an emergency stop, find out what went wrong first. To enable the 2027 robot again, hold [Esc and I together](https://github.com/wpilibsuite/FirstDriverStation-Public/blob/main/docs/KeyboardShortcuts.md) for one second. On the 2026 robot, restart the roboRIO, its controller, before you enable again.
 
 ## Steps
 
@@ -119,6 +129,7 @@ Skip this section if you are adding a controller.
 	If this motor holds up an arm or a lift, that part could drop when you turn the power off or take the motor out. Keep everyone out from under it.
 
 	- **Lower it first.** Do it while the robot still has power. Bring the part all the way down, to where it rests by itself.
+	- **If it won't come down, stop.** Its controller may have died. Leave the power on, because turning it off could drop the part. Keep everyone out from under it, and get a mentor.
 	- **If it can't rest by itself, stop and get a mentor.** The mentor decides how to support it, and checks the support before anyone takes the motor out. Don't hold it up by hand.
 
 	Air tanks, springs and stretched tubing can move a part too, even with the power off. If the robot has any of them, ask a mentor to release them after the battery is unplugged. Every air gauge has to read 0 before you touch the mechanism.
@@ -416,11 +427,23 @@ The power wires go straight into the PDH, with no connectors on them.
 
     **You should see:** no wire moves, and no loose strands stick out. If one does, take that wire out and put it in again.
 
-11. Look at the breaker beside that pair of terminals. Check that it says 40, and that it is pushed all the way in.
+11. Look at the slot beside that pair of terminals. It needs a breaker that says 40.
 
-12. Clamp or bolt the motor down by its mount or its front face. Keep clamps and wires off the part that spins. If you put bolts into the front of a SPARK Flex, they must go in no more than 0.25 inch, or they will damage it.
+    - **The slot is empty:** put a 40 A breaker in.
+    - **The number isn't 40:** pull that breaker out and put a 40 A one in.
 
-13. Ask someone who didn't do the wiring to follow each wire from end to end.
+12. Push the breaker all the way in.
+
+13. Clamp or bolt the motor down by its mount or its front face. Keep clamps and wires off the part that spins.
+
+    If you put bolts into its front, check how far they go in. A bolt that goes in too far ruins the motor or the controller.
+
+    - **SPARK Flex:** no more than [0.25 inch](https://docs.revrobotics.com/brushless/spark-flex/spark-flex-feature-description/mounting-holes)
+    - **NEO V1.1:** no more than [0.22 inch](https://revrobotics.com/content/docs/REV-21-1650-V1.1-DR.pdf) (5.5 mm)
+    - **NEO 550:** no more than [4.75 mm](https://revrobotics.com/content/docs/REV-21-1651-DR.pdf) (0.19 inch)
+    - **Anything else:** ask the software mentor.
+
+14. Ask someone who didn't do the wiring to follow each wire from end to end.
 
     **You should see:** **+** goes to the red PDH terminal, and **-** goes to the black one. On a SPARK MAX, **A**, **B** and **C** go to the motor's red, black and white wires. Read the letters too, because the power wires and the motor wires share two colors.
 
@@ -436,11 +459,13 @@ The power wires go straight into the PDH, with no connectors on them.
 
 3. Tell everyone nearby that you are about to run a motor.
 
-4. Keep your hands away from the motor.
+4. Plug the USB cable into the controller, but not into the computer yet. Keep the cable away from the shaft.
 
-5. Plug in the battery.
+5. Keep your hands away from the motor and the controller.
 
-6. Turn on the main breaker.
+6. Plug in the battery.
+
+7. Turn on the main breaker.
 
    **You should see:** a slow blink, magenta or cyan.
 
@@ -448,69 +473,73 @@ The power wires go straight into the PDH, with no connectors on them.
 
    1. Turn off the main breaker.
    2. Unplug the battery.
-   3. Do [Set the CAN ID and a test limit](#set-the-can-id-and-a-test-limit) again. Check the motor type, the ID and the limit.
-   4. Start this section again from the top.
+   3. Take the controller's red and black wires out of the PDH.
+   4. Do [Set the CAN ID and a test limit](#set-the-can-id-and-a-test-limit) again. Check the motor type, the ID and the limit.
+   5. Do [Wire the power](#wire-the-power) again.
+   6. Start this section again from the top.
 
-7. Plug the USB cable into the controller and your computer.
+8. Plug the other end of the USB cable into the computer.
 
-8. Click the controller in the app.
+9. Click the controller in the app.
 
-9. Click the **Utilities** tab and find **Run**.
+10. Click the **Utilities** tab and find **Run**.
 
-10. Check that **Control Type** says **Duty Cycle**. That means you set the motor's power directly.
+11. Check that **Control Type** says **Duty Cycle**. That means you set the motor's power directly.
 
-11. Find **Setpoint**. It is how much power to use: 0 is stopped and 1 is full power.
+12. Find **Setpoint**. It is how much power to use: 0 is stopped and 1 is full power.
 
-12. If **Setpoint** isn't 0, type `0` and press Enter. The app can remember an old number.
+13. If **Setpoint** isn't 0, type `0` and press Enter. The app can remember an old number.
 
     **You should see:** 0 in the **Setpoint** box.
 
-13. Click **Run Motor**. To stop, click **Stop Motor** or press the space bar. The space bar only works while the app's window is in front, so keep it there.
+14. Click **Run Motor**. To stop, click **Stop Motor** or press the space bar. The space bar only works while the app's window is in front, so keep it there.
 
     **You should see:** the light stops blinking and stays on. The motor doesn't turn yet.
 
-14. Type `0.1` in **Setpoint** and press Enter. This is 10% power.
+15. Type `0.1` in **Setpoint** and press Enter. This is 10% power.
 
     **You should see:** the motor turns, and the light blinks green.
 
-15. Type `0` and press Enter.
+16. Type `0` and press Enter.
 
     **You should see:** the motor slows down. Wait until it is completely still.
 
-16. Type `-0.1` and press Enter.
+17. Type `-0.1` and press Enter.
 
-     **You should see:** the motor turns the other way, and the light blinks red.
+    **You should see:** the motor turns the other way, and the light blinks red.
 
-17. Click **Stop Motor**.
+18. Click **Stop Motor**.
 
     **You should see:** the motor stops.
 
-18. Turn off the main breaker.
+19. Turn off the main breaker.
 
-19. Unplug the battery.
+20. Unplug the battery.
 
-20. Unplug the USB cable.
+21. Unplug the USB cable.
 
-21. Find the controller's red and black wires at the PDH.
+22. Find the controller's red and black wires at the PDH.
 
-22. Lift the lever over each of those two wires and pull the wire out.
+23. Lift the lever over each of those two wires and pull the wire out.
 
-23. If you used a spare motor, take the controller off it.
+24. If you used a spare motor, take the controller off it.
 
     - **SPARK MAX:** unplug the three thick motor wires and the small encoder cable.
     - **SPARK Flex:** take out the four screws, then pull the controller gently straight off the motor.
 
-24. Unclamp or unbolt the motor.
+25. Unclamp or unbolt the motor.
 
-25. If you took anything off the robot's motor shaft, such as a gear or a coupler, put it back. Don't run the motor on the table after that.
+26. If you took anything off the robot's motor shaft, such as a gear or a coupler, put it back. Don't run the motor on the table after that.
 
 </Steps>
 
 <SectionHeading name="Set the current limit in code" />
 
 <Aside type="caution" title="Not ready for the 2027 robot yet">
-	REVLib is REV's code for running SPARK controllers. On December 23, 2026, it did not have a version for the WPILib 2027.1 beta. Until it does, you can't finish this section or the two after it on the 2027 robot. Check [WPILib's list](https://github.com/wpilibsuite/SystemcoreTesting#third-party-library-compatibility-by-wpilib-version).
+	We don't have code for the 2027 robot yet, so you can't finish this section or the two after it on that robot. REVLib, REV's code for running SPARK controllers, [has a 2027 beta now](https://github.com/wpilibsuite/SystemcoreTesting#third-party-library-compatibility-by-wpilib-version). Our code still waits for [AdvantageKit's Spark swerve template](/procedures/swerve-offsets-and-drivetrain-check/#what-you-can-do-now).
 </Aside>
+
+Do this section on your own laptop. The change is reviewed before it goes on the robot. [Who checks our robot code](/lessons/work-together-in-git/#who-checks-our-robot-code) says why.
 
 | Motor or job | Usual limit |
 | --- | --- |
@@ -529,29 +558,39 @@ These steps use the names in our 2026 code. The drive motors are different. Thei
 
 <Steps>
 
-1. If you are adding a controller, add its ID to `CANIds` in `Constants.java`. Name it for its job, such as `kIntakeArm`. On the 2027 robot, add a comment on the same line that says which bus it is on, such as `// CAN S0`. If you reused an old ID, skip this step.
+1. In our robot project, switch to `main` and pull. Then make a branch named with your initials and the job, such as `ab-intake-limit`. [Change the same line](/lessons/work-together-in-git/#change-the-same-line) shows how, in the steps up to the one where you type the branch name.
 
-2. Use **Go to File** to open the file for the mechanism this motor moves. Its name ends in `IOSpark.java`, such as `IntakeArmIOSpark.java`. If you don't know which file that is, ask the software mentor.
+2. If you are adding a controller, add its ID to `CANIds` in `Constants.java`. Name it for its job, such as `kIntakeArm`. On the 2027 robot, add a comment on the same line that says which bus it is on, such as `// CAN S0`. If you reused an old ID, skip this step.
 
-3. Find the line that creates the controller. If you are adding a controller, there is no line yet. Ask the software mentor to help you write one, and look at how that file or a similar one makes a controller.
+3. Use **Go to File** to open the file for the mechanism this motor moves. Its name ends in `IOSpark.java`, such as `IntakeArmIOSpark.java`. If you don't know which file that is, ask the software mentor.
 
-4. Check the type on that line. It should say `SparkMax` for a SPARK MAX, or `SparkFlex` for a SPARK Flex. If it says the wrong one, change it everywhere it is used for this controller.
+4. Find the line that creates the controller. If you are adding a controller, there is no line yet. Ask the software mentor to help you write one, and look at how that file or a similar one makes a controller.
 
-5. Find where that controller's settings are made, and look for `smartCurrentLimit`. If it isn't there, ask the software mentor to help you add it.
+5. Check the type on that line. It should say `SparkMax` for a SPARK MAX, or `SparkFlex` for a SPARK Flex. If it says the wrong one, change it everywhere it is used for this controller.
+
+6. Find where that controller's settings are made, and look for `smartCurrentLimit`. If it isn't there, ask the software mentor to help you add it.
 
    **You should see:** a name in the brackets after it, not a number. The name ends in `currentLimit`, such as `Constants.IntakeArm.currentLimit`.
 
-6. Open `Constants.java`, and find the part for this mechanism, such as `IntakeArm`.
+7. Open `Constants.java`, and find the part for this mechanism, such as `IntakeArm`.
 
-7. Set its `currentLimit` to the number from the table. If other motors use the same `currentLimit`, check that the number is right for them too.
+8. Set its `currentLimit` to the number from the table. If other motors use the same `currentLimit`, check that the number is right for them too.
 
-8. Save every file you changed.
+9. Save every file you changed.
 
-9. Click the WPILib icon at the top right of VS Code.
+10. Click the WPILib icon at the top right of VS Code.
 
-10. Choose **Build Robot Code**.
+11. Choose **Build Robot Code**.
 
     **You should see:** "Build Successful" at the bottom of the window.
+
+12. Open **Source Control** and look under **Changes**. If nothing is there, our code was already right. Skip to [Put it on the robot](#put-it-on-the-robot).
+
+13. Commit your change and publish the branch. [Add a new file](/lessons/work-together-in-git/#add-a-new-file) shows how, from the step where you open **Source Control**.
+
+14. [Open a pull request](/lessons/work-together-in-git/#open-a-pull-request) for your branch.
+
+15. Ask another student to review it, and the software mentor to approve it. A current limit changes how the robot moves, so it needs both. Don't merge it yet.
 
 </Steps>
 
@@ -559,63 +598,65 @@ These steps use the names in our 2026 code. The drive motors are different. Thei
 
 <Steps>
 
-1. Turn off the robot's main breaker.
+1. Lower any arm or lift to where it rests by itself, while the robot still has power. If one won't come down, leave the power on and get a mentor.
 
-2. Unplug the battery.
+2. Turn off the robot's main breaker.
 
-3. If the robot has air tanks, springs or stretched tubing, ask a mentor to release them. Every air gauge has to read 0.
+3. Unplug the battery.
 
-4. Put the motor and controller in place. If you used a spare motor on the table, use the real one now.
+4. If the robot has air tanks, springs or stretched tubing, ask a mentor to release them. Every air gauge has to read 0.
 
-   - **SPARK Flex:** the motor and controller go on as one piece. If they aren't joined yet, do steps 4 to 7 of [Connect a SPARK Flex to its motor](#connect-a-spark-flex-to-its-motor) first. Bolts into its front must go in no more than 0.25 inch, or they will damage it.
+5. Put the motor and controller in place. If you used a spare motor on the table, use the real one now.
 
-5. Connect the motor and power the same way you did on the table.
+   - **SPARK Flex:** the motor and controller go on as one piece. If they aren't joined yet, do steps 4 to 7 of [Connect a SPARK Flex to its motor](#connect-a-spark-flex-to-its-motor) first.
+   - **Bolts into the front of a motor or a SPARK Flex:** check that they don't go in too far. The limits are in [Wire the power](#wire-the-power).
 
-6. If you labeled a cable from the old controller's data port, plug it into the same port on the new one. Ask the software mentor to check it. A limit switch that isn't plugged in may not stop the mechanism.
+6. Connect the motor and power the same way you did on the table.
 
-7. Connect the CAN wires: yellow to yellow, green to green. A swapped pair can stop every controller on the bus. If you are adding a controller, ask the software mentor where it joins the robot's CAN wires.
+7. If you labeled a cable from the old controller's data port, plug it into the same port on the new one. Ask the software mentor to check it. A limit switch that isn't plugged in may not stop the mechanism.
+
+8. Connect the CAN wires: yellow to yellow, green to green. A swapped pair can stop every controller on the bus. If you are adding a controller, ask the software mentor where it joins the robot's CAN wires.
 
    - **SPARK MAX:** plug the CAN cable into the port on the end with the power wires. It is the one that isn't USB.
    - **SPARK Flex:** join the controller's own yellow and green wires to the ones on the robot. Put a clip on each connector so it can't pull apart.
 
-8. Ask someone who didn't do the wiring to follow each wire from end to end, as you did on the table.
+9. Ask someone who didn't do the wiring to follow each wire from end to end, as you did on the table.
 
-9. Lift the robot onto the blocks with two or more people, so its wheels are off the ground. If it's already on blocks, check that it doesn't rock.
+10. Lift the robot onto the blocks with two or more people, so its wheels are off the ground. If it's already on blocks, check that it doesn't rock.
 
-10. If an arm or a lift has a support under it, ask the mentor who put it there to take it away. Do it before the power goes on. Don't go on until the part rests by itself and can't drop.
+11. If an arm or a lift has a support under it, ask the mentor who put it there to take it away. Do it before the power goes on. Don't go on until the part rests by itself and can't drop.
 
-11. Tape a line on the floor around the robot, 6 feet out on every side. If any part of the robot can reach farther than that, move the line back past it. Everyone stays behind the line while the robot is enabled.
+12. Tape a line on the floor around the robot, 6 feet out on every side. If any part of the robot can reach farther than that, move the line back past it. Everyone stays behind the line while the robot is enabled.
 
-12. Plug the USB cable into the new controller, but not into the laptop yet. Keep the cable away from anything that moves.
+13. Plug the USB cable into the new controller, but not into the laptop yet. Keep the cable away from anything that moves.
 
-13. Tell everyone to keep their hands away from the robot.
+14. Do the first steps of [Connect to the robot with a cable](/lessons/find-a-problem-using-a-log/#connect-to-the-robot-with-a-cable), up to the one that turns the robot on. Put the laptop behind the line.
 
-14. Plug in the battery.
+15. On the software laptop, do [Get a branch ready to test on the robot](/lessons/work-together-in-git/#get-a-branch-ready-to-test-on-the-robot), up to the step where you ask the software mentor. If you didn't change our code, use `main` as your branch.
 
-15. Turn on the main breaker.
+16. Tell everyone to keep their hands away from the robot.
+
+17. Plug in the battery.
+
+18. Turn on the main breaker.
 
     **You should see:** a slow blink on the new controller, magenta or cyan.
 
-16. Connect the software laptop to the robot.
-
-    - **2027 robot:** use a USB-C cable, as in [Connect your laptop](/procedures/set-up-a-systemcore/#connect-your-laptop).
-    - **2026 robot:** do step 1 of [Connect to the robot's Wi-Fi](/lessons/find-a-problem-using-a-log/#connect-to-the-robots-wi-fi).
-
-17. Open the Driver Station.
+19. Open the Driver Station, and wait until it connects to the robot.
 
     **You should see:** the word "Disabled".
 
-18. Click the WPILib icon in VS Code.
+20. Click the WPILib icon in VS Code.
 
-19. Choose **Deploy Robot Code**. Deploy means send our code to the robot. Don't turn the robot off while it works.
+21. Choose **Deploy Robot Code**. Deploy means send our code to the robot. Don't turn the robot off while it works.
 
     **You should see:** "Build Successful", and the new controller still blinking slowly.
 
-20. Check that the Driver Station still says "Disabled".
+22. Check that the Driver Station still says "Disabled".
 
-21. Plug the other end of the USB cable into the laptop.
+23. Bring the laptop close enough for the USB cable, and plug that cable's other end into it. Keep your hands out of the robot.
 
-22. Open REV Hardware Client 2. Only look. Don't change or run anything.
+24. Open REV Hardware Client 2. Only look. Don't change or run anything.
 
     **You should see:** the controllers on the same CAN bus. The new ID is there once, and no other controller has it.
 
@@ -623,25 +664,25 @@ These steps use the names in our 2026 code. The drive motors are different. Thei
     Does this work while our robot code is running? REV says a SPARK that has been on a robot's CAN wires may not run a motor from USB. We don't know if the app can still show its settings.
     </Aside>
 
-23. Click the new controller.
+25. Click the new controller.
 
-24. Click the **Configuration** tab.
+26. Click the **Configuration** tab.
 
-25. Click **Current Limits**.
+27. Click **Current Limits**.
 
-26. Find **Smart Current Stall Limit**.
+28. Find **Smart Current Stall Limit**.
 
     **You should see:** the limit you set in code. If the code limit is 20, this can't show that the code worked, because you set 20 for the first spin too.
 
     If the app can't show the controller or its limit, don't enable the robot to find out. Ask the software mentor to check the limit first.
 
-27. Turn off the main breaker.
+29. Turn off the main breaker.
 
-28. Unplug the battery.
+30. Unplug the battery.
 
-29. Unplug the USB cable from the new controller, and take it off the robot.
+31. Unplug the USB cable from the new controller, and take it off the robot. Leave the Ethernet cable in the radio.
 
-30. If this motor is in a swerve module, stop here. The robot must not be enabled before its offset is checked.
+32. If this motor is in a swerve module, stop here. The robot must not be enabled before its offset is checked.
 
     - **The swerve page sent you here:** go back to [Get the robot ready](/procedures/swerve-offsets-and-drivetrain-check/#get-the-robot-ready), and carry on after the step that sent you.
     - **You came here first:** do [Swerve offsets and drivetrain check](/procedures/swerve-offsets-and-drivetrain-check/) from the top, but skip the step about a new SPARK.
@@ -668,11 +709,11 @@ Don't do this section for a swerve module. The swerve page has its own first run
 
 7. Turn on the main breaker.
 
-8. Connect the laptop to the robot again, the same way as before.
+8. Everyone steps back behind the line, with the laptop. Only the Ethernet cable joins it to the robot.
 
-9. Everyone steps back behind the line.
+9. In the Driver Station, wait until the laptop connects to the robot again.
 
-10. Pick one person to stop the robot. They put a finger over Enter, which disables it. The spacebar is the emergency stop.
+10. Pick one person to stop the robot. They put a finger over Enter, which disables it. The spacebar is the emergency stop. If neither one works, stay back and keep pressing the spacebar. The mentor will step in.
 
 11. Say "enabling", so everyone knows. The whole robot is about to be enabled, so other parts can move too.
 
@@ -692,13 +733,11 @@ Don't do this section for a swerve module. The swerve page has its own first run
 
 17. Unplug the battery.
 
-18. Lift the robot off the blocks with two or more people.
+18. Unplug the Ethernet cable from the robot.
 
-19. Join your usual Wi-Fi again if you used the robot's.
+19. Lift the robot off the blocks with two or more people.
 
-20. If you changed our code, put it on a branch and publish it. [Add a new file](/lessons/work-together-in-git/#add-a-new-file) shows how. Skip its steps about the new file, and name the branch for the job, such as `intake-limit`.
-
-21. On your own laptop, open our robot repository on GitHub. Don't sign in to GitHub on the software laptop. Then [open a pull request](/lessons/work-together-in-git/#open-a-pull-request) for your branch.
+20. If you changed our code, merge your pull request and clean up. The last list in [Get a branch ready to test on the robot](/lessons/work-together-in-git/#get-a-branch-ready-to-test-on-the-robot) shows how.
 
 </Steps>
 
@@ -706,7 +745,7 @@ Don't do this section for a swerve module. The swerve page has its own first run
 
 - The labels on the controller and its power wires, the ID in REV Hardware Client and the ID in `CANIds` are all the same number.
 - The firmware version starts with 27 on the 2027 robot, or 26 on the 2026 robot.
-- Our code sets a current limit for this controller.
+- Our code sets a current limit for this controller. If you changed it, the pull request is merged.
 - The right mechanism moves in the right direction, and the light shows no problem. For a swerve module, the swerve page checks this.
 - The robot is off, and its battery is unplugged.
 
@@ -730,8 +769,7 @@ Before you touch a wire or a screw, turn off the main breaker, then unplug the b
 ### Problems with the app
 
 - **The app doesn't show the controller.** Unplug the USB cable and plug it back in. Turn the USB-C plug over. Try a USB-A to USB-C cable that carries data. Check that you have internet, and close the older REV Hardware Client.
-- **The app doesn't show a controller in recovery mode, on a Mac.** Check that the app is in your **Applications** folder. It can't see the controller from any other folder.
-- **The app says "No DFU Drivers Found", on Windows.** Click **Install Drivers**. You need an administrator account on the computer.
+- **The app says "No DFU Drivers Found".** Click **Install Drivers**. You need an administrator account on the computer.
 - **The app says "Outdated REV Device".** The firmware is too old for this app. Do [Use recovery mode](#use-recovery-mode).
 - **The app says it is read-only.** Click **Take Control**.
 - **The app says "Robot Heartbeat Detected".** A robot is still sending the controller messages over its CAN wires. Don't run the motor from the app. Turn off the main breaker, and unplug the battery and the USB cable. Unplug the controller's CAN wires, then start [Spin the motor](#spin-the-motor) again from the top.
@@ -742,6 +780,7 @@ Before you touch a wire or a screw, turn off the main breaker, then unplug the b
 - **You changed the wrong controller.** Set that one back to the number on its label, and save.
 - **The app says "CAN ID already in use for this device type".** Another controller that is connected right now has that number. A SPARK MAX and a SPARK Flex can't share a number either. Check the labels and `CANIds`. The app can't warn you about a controller that isn't connected.
 - **The ID went back to the old number.** It wasn't saved. Do [Set the CAN ID and a test limit](#set-the-can-id-and-a-test-limit) again, and don't skip the round orange button.
+
 ### Problems with the motor
 
 - **The motor won't spin on the table.** Click **Stop Motor**. Check that the CAN ID isn't 0. The app says "No 12V Detected" if main power is off. If both are fine:
@@ -752,7 +791,7 @@ Before you touch a wire or a screw, turn off the main breaker, then unplug the b
   4. On a SPARK MAX, check the encoder cable.
   5. Start [Spin the motor](#spin-the-motor) again from the top.
 
-- **The motor turns the wrong way on the robot.** Disable the robot. Turn off the main breaker and unplug the battery. With the software mentor, find `inverted` for this controller in the code and change it. Two motors that move one mechanism, or a sensor, may need a different fix. Then do [Put it on the robot](#put-it-on-the-robot) again, from the step where you plug the USB cable into the controller. Never swap motor wires to fix it.
+- **The motor turns the wrong way on the robot.** Disable the robot. Turn off the main breaker and unplug the battery. With the software mentor, find `inverted` for this controller in the code and change it on your branch. Two motors that move one mechanism, or a sensor, may need a different fix. The new change has to be reviewed too. Then do [Put it on the robot](#put-it-on-the-robot) again, from the step where you plug the USB cable into the controller. Never swap motor wires to fix it.
 - **The Driver Station warns about the controller's type.** The code has the wrong name for it. Do [Set the current limit in code](#set-the-current-limit-in-code) again, and check the type on the line that creates the controller.
 
 ### Still stuck?

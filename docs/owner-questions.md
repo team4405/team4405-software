@@ -47,12 +47,6 @@ Has to wait:
 
 ## Bench exercises
 
-### Read the onboard gyro
-
-Answer now:
-
-- **When to use this:** which navX do we have? The name is on its label. Studica's 2027 library names only the navX3.
-
 ### Run a motor from our code
 
 Has to wait:
@@ -65,7 +59,6 @@ Has to wait:
 Has to wait:
 
 - **Find the feedforward:** what are good first numbers for the bench motor? Someone has to try it.
-- **Find the feedforward:** is 1 volt the right place to stop if the motor hasn't turned? It's an estimate from the reviews, so a mentor has to check it.
 
 ## Lessons
 
@@ -90,11 +83,6 @@ Has to wait for a student to try it:
 - **Add the snippet file:** do the steps work as written in the apps, on Windows and on a Mac?
 
 ### Find a problem using a log
-
-Answer now:
-
-- **Connect to the robot with a cable:** is **DS** the radio port we used on the 2026 robot? The radio's maker shows a laptop there.
-- **Share the log with the team:** can you add a file to our Drive folder with nobody signed in to Google? Try it in a private browser window.
 
 Has to wait:
 

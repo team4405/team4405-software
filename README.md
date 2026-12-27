@@ -66,6 +66,7 @@ Netlify runs `pnpm check` for every preview and for the live site. If it fails, 
 | `src/components/SiteFooter.astro` | The note at the bottom of every page |
 | `src/styles/custom.css` | Colors and small style changes |
 | `src/assets/branding/` | The team logo and gear mark, for light and dark themes |
+| `public/models/` | 3D models that students can download and print |
 | `src/site-url.mjs` | The site's public address |
 | `scripts/check-site.mjs` | The check that `pnpm check` runs. `check-layout.mjs` is the part that reads the page layout |
 | `test/` | Tests for the check and the built site |

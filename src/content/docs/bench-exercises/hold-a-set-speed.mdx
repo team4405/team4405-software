@@ -28,8 +28,10 @@ import SectionHeading from '../../../components/SectionHeading.astro';
 
 ## When to use this
 
-<Aside type="caution" title="You can't do this page yet">
-	Every step needs the code from the last page, and we haven't written it yet. We were waiting on REVLib, REV's code for running SPARK controllers. [A beta for WPILib 2027.1 is out now](https://github.com/wpilibsuite/SystemcoreTesting#third-party-library-compatibility-by-wpilib-version), so the code comes next. For now, you can read the page and tune the pretend motor below.
+<Aside type="caution" title="You can't finish this page yet">
+	You can write and build [the code](#add-speed-control-to-the-code) now. The rest needs the rig from the last page running from the Systemcore, and that waits for the 2027 game manual.
+
+	We tried the code with REV's pretend SPARK on a computer. Nobody has run it on a real motor. You can also tune the pretend motor below.
 </Aside>
 
 Do this exercise once, after you finish [Run a motor from our code](/bench-exercises/run-a-motor-from-our-code/). We wrote it from WPILib's and REV's guides, before we had tried it.
@@ -91,35 +93,146 @@ WPILib has [a pretend motor you can tune in your browser](https://docs.wpilib.or
 
 <Steps>
 
-1. Take out the part of the last exercise's code that runs the motor at 10% power while you hold **A**. If you leave it in, the motor jumps to 10% when you mean to start at 0.
+1. In VS Code, open your `bench-motor` project from the last exercise.
 
-2. Add these to the code:
+2. Open `src/main/java/first/robot/Robot.java`.
 
-   - **A** on the gamepad now runs the motor at a fixed number of volts while you hold it. We call these the **test volts**.
-   - **B** makes the motor hold the set speed while you hold it.
-   - Letting go of either button stops the motor. So does disabling the robot.
-   - The speed control runs inside the SPARK, not in our code on the Systemcore. Our 2026 shooter works this way.
-   - kS, kV, kP, the test volts and the set speed all start at 0.
-   - You can change those five numbers from AdvantageScope while the code runs.
-   - The code never uses more than 6 volts. That is about half speed for a NEO with nothing on its shaft.
-   - The code sends four numbers to AdvantageScope: the set speed, the measured speed, the volts the SPARK gives the motor, and its current. The volts aren't the battery's volts.
-   - The 20 A current limit stays.
+3. Delete everything in the file. If you leave the old code in, the motor jumps to 10% when you mean to start at 0.
 
-3. Build the code.
+4. Paste this in:
 
-4. Ask the software mentor to read it.
+   ```java
+   package first.robot;
+
+   import com.revrobotics.PersistMode;
+   import com.revrobotics.REVLibError;
+   import com.revrobotics.ResetMode;
+   import com.revrobotics.spark.SparkLowLevel.ControlType;
+   import com.revrobotics.spark.SparkLowLevel.MotorType;
+   import com.revrobotics.spark.SparkMax;
+   import com.revrobotics.spark.config.SparkMaxConfig;
+   import org.wpilib.driverstation.XboxController;
+   import org.wpilib.framework.TimedRobot;
+   import org.wpilib.hardware.bus.CANPort;
+   import org.wpilib.telemetry.Telemetry;
+   import org.wpilib.tunable.TunableDouble;
+   import org.wpilib.tunable.Tunables;
+
+   public class Robot extends TimedRobot {
+     // Change 0 to the CAN ID on your label.
+     private static final int MOTOR_ID = 0;
+     private static final double MAX_VOLTS = 6.0;
+
+     private final SparkMax motor = new SparkMax(CANPort.CAN_S0, MOTOR_ID, MotorType.kBrushless);
+     private final XboxController gamepad = new XboxController(0);
+
+     // The five numbers you can change from AdvantageScope. They all start at 0.
+     private final TunableDouble kS = Tunables.addDouble("kS", 0.0);
+     private final TunableDouble kV = Tunables.addDouble("kV", 0.0);
+     private final TunableDouble kP = Tunables.addDouble("kP", 0.0);
+     private final TunableDouble testVoltsBox = Tunables.addDouble("Test volts", 0.0);
+     private final TunableDouble setSpeedBox = Tunables.addDouble("Set speed RPM", 0.0);
+
+     private final boolean motorReady;
+     private double testVolts = 0.0;
+     private double setSpeed = 0.0;
+
+     // This runs once, when the program starts.
+     public Robot() {
+       motorReady = sendSettings(ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+     }
+
+     // Sends the settings to the SPARK. The answer is true if the SPARK got them.
+     private boolean sendSettings(ResetMode resetMode, PersistMode persistMode) {
+       SparkMaxConfig config = new SparkMaxConfig();
+       config.smartCurrentLimit(20);
+       config.voltageCompensation(12.0);
+       config.closedLoop.pid(notNegative(kP), 0.0, 0.0);
+       config.closedLoop.outputRange(0.0, MAX_VOLTS / 12.0);
+       config.closedLoop.feedForward.sv(notNegative(kS), notNegative(kV));
+       return motor.configure(config, resetMode, persistMode) == REVLibError.kOk;
+     }
+
+     // Reads a number from AdvantageScope. A number below 0 counts as 0.
+     private double notNegative(TunableDouble number) {
+       return Math.max(number.get(), 0.0);
+     }
+
+     // This runs once, each time someone enables teleop. It is the only time that new numbers
+     // are used, so changing one while the motor runs does nothing.
+     @Override
+     public void teleopStart() {
+       testVolts = Math.min(notNegative(testVoltsBox), MAX_VOLTS);
+       setSpeed = notNegative(setSpeedBox);
+       sendSettings(ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+     }
+
+     // This runs about 50 times a second in teleop.
+     @Override
+     public void teleopPeriodic() {
+       if (motorReady && gamepad.getAButton()) {
+         motor.setVoltage(testVolts);
+       } else if (motorReady && gamepad.getBButton()) {
+         motor.getClosedLoopController().setSetpoint(setSpeed, ControlType.kVelocity);
+       } else {
+         motor.stopMotor();
+       }
+     }
+
+     // This runs once when teleop ends, such as when someone presses Enter.
+     @Override
+     public void teleopEnd() {
+       motor.stopMotor();
+     }
+
+     // This runs about 50 times a second, even while the robot is disabled.
+     @Override
+     public void robotPeriodic() {
+       double power = motor.getAppliedOutput().get();
+       Telemetry.log("Motor ready", motorReady);
+       Telemetry.log("Set speed RPM", setSpeed);
+       Telemetry.log("Speed RPM", motor.getEncoder().getVelocity().get());
+       Telemetry.log("Motor volts", power * motor.getBusVoltage().get());
+       Telemetry.log("Motor amps", motor.getOutputCurrent().get());
+     }
+   }
+   ```
+
+5. Find `MOTOR_ID = 0`. Change the 0 to the CAN ID on your label.
+
+6. Check that `smartCurrentLimit` says 20 and `MAX_VOLTS` says 6.0.
+
+7. Save the file.
+
+8. Click the red WPILib icon at the top right.
+
+9. Pick **WPILib: Build Robot Code**.
+
+   **You should see:** `BUILD SUCCESSFUL`.
+
+10. Ask the software mentor to read the code before it goes on the Systemcore.
 
 </Steps>
+
+What the code does:
+
+- **A runs the motor at a fixed number of volts** while you hold it. We call these the **test volts**.
+- **B makes the motor hold the set speed** while you hold it. The speed control runs inside the SPARK, not in our code on the Systemcore. Our 2026 shooter works this way.
+- **Letting go stops the motor.** So does disabling the robot. If you hold both buttons, **A** wins.
+- **`Tunables.addDouble`** makes a number you can change from AdvantageScope while the code runs. There are five, and they all start at 0.
+- **`teleopStart()`** reads those five numbers. It runs once, when someone enables teleop. A number you change while the motor runs does nothing until the next time. That is a backup, so still disable before you change a number.
+- **`MAX_VOLTS`** is the most the code ever uses: 6 volts, for **A** and for **B**. That is about half speed for a NEO with nothing on its shaft.
+- **A number below 0 counts as 0.** The SPARK won't take a kS below 0, and trying it stops the whole program.
 
 <SectionHeading name="Set up the graph" />
 
 <Steps>
 
-1. Do [Run it from the Driver Station](/bench-exercises/run-a-motor-from-our-code/#run-it-from-the-driver-station) with the new code. Stop when the numbers are in the list on the left.
+1. Do [Run it from the Driver Station](/bench-exercises/run-a-motor-from-our-code/#run-it-from-the-driver-station) with the new code. Stop after you check that **Motor ready** says `true`.
 
-2. In AdvantageScope, drag the set speed and the measured speed to **Left Axis**. Now you can see the gap between them.
+2. In AdvantageScope, drag **Set speed RPM** and **Speed RPM** to **Left Axis**. **Speed RPM** is the measured speed. Now you can see the gap between them.
 
-3. Drag the volts and the current to **Right Axis**.
+3. Drag **Motor volts** and **Motor amps** to **Right Axis**.
 
    **You should see:** four lines, all at or near 0.
 
@@ -138,9 +251,10 @@ To change a number **a little**, change it by about a tenth. For example, go fro
 2. Put in the new number. For your first test run, leave them all at 0.
 
    1. In AdvantageScope, look at the slider icon beside the search bar. If it isn't purple, click it. If it's already purple, leave it alone, because another click turns it off. Purple means [you can change numbers](https://docs.advantagescope.org/overview/live-sources/tuning-mode).
-   2. Find the number's name in the list on the left.
-   3. Type the new number in the box beside the name, and press Enter.
-   4. Write the number on paper. It can be lost when the code restarts.
+   2. In the list on the left, open **Tunables**.
+   3. Find the number's name: **kS**, **kV**, **kP**, **Test volts** or **Set speed RPM**.
+   4. Type the new number in the box beside the name, and press Enter.
+   5. Write the number on paper. It can be lost when the code restarts.
 
 3. Check that nothing is on the shaft and nobody is near the motor. If something is on the shaft, turn off the main breaker and unplug the battery before you touch it.
 
@@ -365,6 +479,8 @@ The gyro exercise puts the power board on a cart with no motor on it. So take th
 ## If it doesn't work
 
 - **The motor races to a high speed.** Press Enter. Set kP to 0 and check kV. A decimal point in the wrong place is an easy mistake.
+- **You changed the set speed, but its line on the graph didn't move.** That's normal. It moves the next time someone clicks **Enable**.
+- **The motor doesn't turn with A or B.** Check that **Motor ready** says `true`. If it says `false`, use the [fix on the last page](/bench-exercises/run-a-motor-from-our-code/#if-it-doesnt-work).
 - **The motor doesn't turn with B.** Check that the set speed, kS and kV aren't all still 0. Then try **A**.
 - **The speed never gets to a fast set speed.** The volts may be at their top limit of 6. Look at the volts line. If it's flat at 6, pick a slower speed.
 - **The current stays at 20 A.** The motor is working too hard for a bare shaft. Press Enter, turn off the main breaker and unplug the battery. Then check that nothing touches the motor.

@@ -471,21 +471,48 @@ test('the gyro exercise straps the battery down before it plugs it in', async ()
 	assertInOrder([strap, plug], 'no strap, or no battery');
 });
 
-test('each motor exercise says at the top that it is waiting on REVLib, and links to the table that shows when it is ready', async () => {
+test('each motor exercise says at the top that it waits for the 2027 game manual, and that nobody has run the code on a real motor', async () => {
 	for (const file of [runMotor, holdSpeed]) {
 		const page = await readPage(file);
-		const top = page('#when-to-use-this').parent().nextUntil(page('#what-you-need').parent());
-		assert.match(text(top), /waiting on REVLib/i, file);
-		assert.ok(top.find('a[href*="SystemcoreTesting#third-party-library-compatibility"]').length > 0, file);
+		const top = text(page('#when-to-use-this').parent().nextUntil(page('#what-you-need').parent()));
+		assert.match(top, /2027 game manual/i, file);
+		assert.match(top, /nobody has run it on a real motor/i, file);
 	}
 });
 
-// Nobody can build code for the SPARK until REVLib is out, so neither page may show any.
-test('the motor exercises have no code while REVLib is missing', async () => {
+test('the code in each motor exercise uses only WPILib and REVLib, and shows no CAN ID of ours', async () => {
+	for (const file of [runMotor, holdSpeed]) {
+		const code = (await readPage(file))('main pre').text();
+		const packages = [...code.matchAll(/\bimport (?:static )?(\w+\.\w+)/g)].map((match) => match[1]);
+		assert.deepEqual([...new Set(packages)].sort(), ['com.revrobotics', 'org.wpilib'], file);
+		assert.match(code, /\bMOTOR_ID = 0;/, file);
+	}
+});
+
+test('the code in each motor exercise sets a 20 A limit, and runs the motor only if the SPARK took it', async () => {
 	for (const file of [runMotor, holdSpeed]) {
 		const page = await readPage(file);
-		assert.equal(page('main pre').length, 0, file);
+		const code = page('main pre').text();
+		assert.match(code, /\.smartCurrentLimit\(20\);/, file);
+		assert.match(code, /== REVLibError\.kOk;/, file);
+		for (const [, condition] of code.matchAll(/\bif \((.*gamepad.*)\) \{/g)) assert.match(condition, /^motorReady && /, file);
+		assert.match(code, /else \{\s*motor\.stopMotor\(\);/, file);
+		assert.match(text(page('main .sl-steps')), /smartCurrentLimit[^.]*\b20\b/, file);
 	}
+});
+
+test('the set speed code never uses more than 6 volts, and every number you can tune starts at 0', async () => {
+	const code = (await readPage(holdSpeed))('main pre').text();
+	assert.match(code, /\bMAX_VOLTS = 6\.0;/);
+	assert.match(code, /\.outputRange\(0\.0, MAX_VOLTS \/ 12\.0\);/);
+	assert.match(code, /\btestVolts = Math\.min\(.*, MAX_VOLTS\);/);
+	const starts = [...code.matchAll(/Tunables\.addDouble\("[^"]+", ([^)]+)\)/g)].map((match) => match[1]);
+	assert.deepEqual(starts, ['0.0', '0.0', '0.0', '0.0', '0.0']);
+});
+
+test('the first motor exercise checks that the SPARK is ready before it enables', async () => {
+	const steps = stepsAfter(await readPage(runMotor), '#run-it-from-the-driver-station').map(text);
+	assertInOrder([steps.findIndex((step) => /\bMotor ready\b.*\bDiscrete Fields\b.*\bdon't enable\b/i.test(step)), steps.findIndex((step) => /\bclick Enable\b/i.test(step))], 'no Motor ready check, or no Enable');
 });
 
 const bareShaft = /\bnothing\b.*\bshaft\b|\bshaft\b.*\bbare\b/i;

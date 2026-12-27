@@ -24,17 +24,16 @@ import SectionHeading from '../../../components/SectionHeading.astro';
 
 ## When to use this
 
-<Aside type="caution" title="This page isn't finished">
-	Two things are missing on December 26, 2026:
-
-	- **The code steps.** They were waiting on REVLib, REV's code for running SPARK controllers. [A beta for WPILib 2027.1 is out now](https://github.com/wpilibsuite/SystemcoreTesting#third-party-library-compatibility-by-wpilib-version), but we haven't written and tried our code with it.
-	- **The 2027 game manual.** It decides the breaker for the Systemcore. Don't turn on the Systemcore's power without it.
+<Aside type="caution" title="You can't finish this page yet">
+	The Systemcore can't have power until the 2027 game manual comes out, because the manual decides its breaker. Don't turn on its power before then.
 
 	**What you can do today:**
 
 	1. [Build the rig](#build-the-rig).
 	2. [Set up the SPARK and spin the motor by USB](#set-up-the-spark-and-spin-it-by-usb). This doesn't use the Systemcore.
-	3. Make the empty project in [Write the code](#write-the-code).
+	3. [Write the code](#write-the-code) and build it.
+
+	We tried the code with REV's pretend SPARK on a computer. Nobody has run it on a real motor.
 </Aside>
 
 Do this exercise once. You build a bench rig, which is a Systemcore and one motor wired up on a table. We wrote this page from the official guides, before we had tried it.
@@ -258,41 +257,115 @@ The CAN wires go from the Systemcore to the SPARK, then on to the PDH. Yellow al
 
 <SectionHeading name="Write the code" />
 
-You can make the project now. We haven't written the rest of these steps yet. Until we do, keep going with [the lessons](/lessons/set-up-base-robot-code/), which run in simulation.
+You can do this part at a desk, with no Systemcore. Stay on the internet for all of it.
 
 <Steps>
 
 1. Do [Make a plain project](/procedures/set-up-a-systemcore/#make-a-plain-project), but name it `bench-motor`. Stop before you open `Robot.java`.
 
-2. In VS Code, click the WPILib icon.
+2. On the far left of VS Code, click the WPILib icon. When you point at it, it says **WPILib Vendor Dependencies**.
 
-3. Pick **WPILib: Build Robot Code**. Stay on the internet for this first build.
+3. Under **Available Dependencies**, find **REVLib**. This is REV's code for running a SPARK. The page was written with version 2027.0.0-beta-1.
 
-   **You should see:** `BUILD SUCCESSFUL`.
+4. Click **Install** beside it.
 
-4. **Not written yet:** add REVLib to the project.
+   **You should see:** **REVLib** under **Installed Dependencies**.
 
-5. **Not written yet:** write code that does all of this:
+5. Click the top icon on the far left, **Explorer**, to get back to your files. VS Code may start a build by itself. Let it finish.
 
-   - Runs one brushless motor on a SPARK MAX. The SPARK is on CAN port S0, and its ID is the one on your label.
-   - When the program starts, resets the SPARK's settings and sets a 20 A current limit. This happens before the motor can run.
-   - Is all in `Robot.java`. Our robot code splits a mechanism into four files, as [Lesson 3](/lessons/make-a-new-subsystem/) shows, but one file is easier to follow for a first motor.
-   - Keeps the motor off until someone presses a button.
-   - In teleop, the mode where people drive, runs the motor at 10% power while you hold **A** on the gamepad.
-   - Stops the motor when you let go, and whenever the robot is disabled.
-   - Sends four numbers to AdvantageScope: the power it asked for, the motor's speed, the volts the SPARK gives the motor, and its current. The volts aren't the battery's volts. It sends them even while the robot is disabled.
+6. Open `src/main/java/first/robot/Robot.java`.
 
-6. **Not written yet:** check that the 20 A limit is in the code. Without it, the SPARK goes back to 80 A.
+7. Delete everything in the file.
 
-7. **Not written yet:** build the code again.
+8. Paste this in:
 
-8. **Not written yet:** ask the software mentor to read it before it goes on the Systemcore.
+   ```java
+   package first.robot;
+
+   import com.revrobotics.PersistMode;
+   import com.revrobotics.REVLibError;
+   import com.revrobotics.ResetMode;
+   import com.revrobotics.spark.SparkLowLevel.MotorType;
+   import com.revrobotics.spark.SparkMax;
+   import com.revrobotics.spark.config.SparkMaxConfig;
+   import org.wpilib.driverstation.XboxController;
+   import org.wpilib.framework.TimedRobot;
+   import org.wpilib.hardware.bus.CANPort;
+   import org.wpilib.telemetry.Telemetry;
+
+   public class Robot extends TimedRobot {
+     // Change 0 to the CAN ID on your label.
+     private static final int MOTOR_ID = 0;
+
+     private final SparkMax motor = new SparkMax(CANPort.CAN_S0, MOTOR_ID, MotorType.kBrushless);
+     private final XboxController gamepad = new XboxController(0);
+     private final boolean motorReady;
+
+     // This runs once, when the program starts.
+     public Robot() {
+       SparkMaxConfig config = new SparkMaxConfig();
+       config.smartCurrentLimit(20);
+       REVLibError result =
+           motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+       motorReady = result == REVLibError.kOk;
+     }
+
+     // This runs about 50 times a second, even while the robot is disabled.
+     @Override
+     public void robotPeriodic() {
+       double power = motor.getAppliedOutput().get();
+       Telemetry.log("Motor ready", motorReady);
+       Telemetry.log("Requested power", motor.getThrottle());
+       Telemetry.log("Speed RPM", motor.getEncoder().getVelocity().get());
+       Telemetry.log("Motor volts", power * motor.getBusVoltage().get());
+       Telemetry.log("Motor amps", motor.getOutputCurrent().get());
+     }
+
+     // This runs about 50 times a second in teleop.
+     @Override
+     public void teleopPeriodic() {
+       if (motorReady && gamepad.getAButton()) {
+         motor.setThrottle(0.1);
+       } else {
+         motor.stopMotor();
+       }
+     }
+
+     // This runs once when teleop ends, such as when someone presses Enter.
+     @Override
+     public void teleopEnd() {
+       motor.stopMotor();
+     }
+   }
+   ```
+
+9. Find `MOTOR_ID = 0`. Change the 0 to the CAN ID on your label.
+
+10. Find `smartCurrentLimit(20)`, and check that it says 20. This is the 20 A current limit. Without that line, the SPARK goes back to 80 A.
+
+11. Save the file.
+
+12. Click the red WPILib icon at the top right.
+
+13. Pick **WPILib: Build Robot Code**.
+
+    **You should see:** `BUILD SUCCESSFUL`.
+
+14. Ask the software mentor to read the code before it goes on the Systemcore.
 
 </Steps>
 
-<SectionHeading name="Run it from the Driver Station" />
+What the code does:
 
-This whole section needs the finished code, which we haven't written yet.
+- **`new SparkMax(...)`** says which SPARK to talk to: the one on CAN port S0 with your ID.
+- **`motor.configure(...)`** runs once, when the program starts. It resets the SPARK's settings, then sets the 20 A limit.
+- **`motorReady`** is true only if the SPARK answered and took those settings. If it is false, **A** does nothing.
+- **`teleopPeriodic()`** runs about 50 times a second in teleop, the mode where people drive. While you hold **A**, it asks for 0.1, which is 10% power. If you aren't holding **A**, it stops the motor.
+- **`Telemetry.log`** sends a number to AdvantageScope. **Motor volts** is what the SPARK gives the motor, not the battery's volts.
+
+Our robot code splits a mechanism into four files, as [Lesson 3](/lessons/make-a-new-subsystem/) shows. One file is easier to follow for a first motor.
+
+<SectionHeading name="Run it from the Driver Station" />
 
 <Steps>
 
@@ -326,51 +399,55 @@ This whole section needs the finished code, which we haven't written yet.
 
 14. In the list on the left, open **Telemetry**.
 
-    **You should see:** the names of the numbers our code sends.
+    **You should see:** **Motor ready**, **Requested power**, **Speed RPM**, **Motor volts** and **Motor amps**.
 
-15. Drag the motor's speed to **Left Axis**, below the graph.
+15. Drag **Motor ready** to **Discrete Fields**, below the graph.
 
-16. Drag the power, the volts and the current to **Right Axis**.
+    **You should see:** `true`. If it says `false`, don't enable the robot. Read [If it doesn't work](#if-it-doesnt-work).
 
-17. In the Driver Station, click **Tele**.
+16. Drag **Speed RPM** to **Left Axis**.
+
+17. Drag **Requested power**, **Motor volts** and **Motor amps** to **Right Axis**.
+
+18. In the Driver Station, click **Tele**.
 
     **You should see:** the words "TeleOperated Disabled".
 
-18. Tell everyone nearby that you are about to run a motor. Check that they have safety glasses on, and no loose hair, sleeves or lanyards.
+19. Tell everyone nearby that you are about to run a motor. Check that they have safety glasses on, and no loose hair, sleeves or lanyards.
 
-19. Check again that nothing is on the shaft. If something is on it, turn off the main breaker and unplug the battery before you touch it.
+20. Check again that nothing is on the shaft. If something is on it, turn off the main breaker and unplug the battery before you touch it.
 
-20. Keyboard person: put a finger over Enter.
+21. Keyboard person: put a finger over Enter.
 
     <Aside type="danger" title="The motor can start now">
     From the next step on, keep hands, hair and sleeves away. If the motor does anything you don't expect, press Enter first and talk about it after.
     </Aside>
 
-21. Keyboard person: click **Enable**.
+22. Keyboard person: click **Enable**.
 
     **You should see:** the words "TeleOperated Enabled". The motor doesn't move. If it does, press Enter.
 
-22. Gamepad person: hold **A** for about 3 seconds.
+23. Gamepad person: hold **A** for about 3 seconds.
 
     **You should see:** the motor turns, and the SPARK's light blinks green.
 
-23. Let go.
+24. Let go.
 
     **You should see:** the motor slows down and stops.
 
-24. Keyboard person: press Enter.
+25. Keyboard person: press Enter.
 
     **You should see:** the words "TeleOperated Disabled".
 
-25. Look at the graph.
+26. Look at the graph.
 
-    **You should see:** the power jumps up when you pressed the button. The speed climbs, then goes flat. The current jumps for a moment, then stays low, because the shaft has no load. When you let go, the power drops at once, and the speed takes a little longer.
+    **You should see:** **Requested power** jumps to 0.1 when you pressed the button. The speed climbs, then goes flat. The current jumps for a moment, then stays low, because the shaft has no load. When you let go, the power drops at once, and the speed takes a little longer.
 
-26. Turn off the main breaker.
+27. Turn off the main breaker.
 
-27. Unplug the battery.
+28. Unplug the battery.
 
-28. Unplug the USB-C cable.
+29. Unplug the USB-C cable.
 
 </Steps>
 
@@ -381,16 +458,13 @@ This whole section needs the finished code, which we haven't written yet.
 - The motor is on its mount, and the mount is clamped down.
 - The SPARK has the ID on its label and a 20 A limit.
 - The motor spun both ways from REV Hardware Client 2.
-- The `bench-motor` project builds.
+- The `bench-motor` project builds, and the software mentor has read the code.
 - The power is off and the battery is unplugged.
 
 **Once you have the 2027 game manual:**
 
 - REV Hardware Client 2 found the SPARK through the Systemcore, with the ID on its label.
-- The power is off and the battery is unplugged.
-
-**Once the code is written too:**
-
+- **Motor ready** says `true`.
 - The motor runs only while you hold **A**.
 - You can point to the moment you pressed the button, and the moment you let go, on the graph.
 - You can say what each part does: our code, the Systemcore, the CAN wires and the SPARK.
@@ -405,7 +479,9 @@ If you are doing [Hold a set speed](/bench-exercises/hold-a-set-speed/) next, le
 - **REV Hardware Client 2 finds the PDH but not the SPARK.** Turn off the main breaker and unplug the battery. Check the small four-pin plug on the SPARK.
 - **`robot.local` isn't in the list.** Check that the dashboard loads. Then, under **Add by address**, type `172.26.0.1`, and click **Connect**. If it says **RHC2 not installed**, click **Install**.
 - **The SPARK won't run by USB any more.** REV says a SPARK MAX [locks out USB](https://docs.revrobotics.com/brushless/spark-max/troubleshooting) after it has been on a roboRIO's CAN wires. It may do the same after a Systemcore's. Turn off the main breaker, unplug the battery and USB, take off its CAN cable, then turn the power back on.
-- **The motor doesn't turn when you hold A.** Check that the Driver Station says "TeleOperated Enabled" and that its gamepad dot is green. Then check that the ID in the code matches the label.
+- **REVLib isn't under Available Dependencies.** Look under **Installed Dependencies** first. If it isn't there either, check that you're on the internet, then click **Explorer** and come back to the list.
+- **Motor ready says false.** The SPARK didn't answer when the program started. Turn off the main breaker and unplug the battery. Check the CAN wires as above, and check that the ID in the code matches the label. Then turn the power back on. If you changed the ID, build the code and send it again. The code checks only once, when it starts.
+- **The motor doesn't turn when you hold A.** Check that **Motor ready** says `true`. Then check that the Driver Station says "TeleOperated Enabled" and that its gamepad dot is green. Then check that the ID in the code matches the label.
 - **The numbers aren't in AdvantageScope.** Check that the Driver Station's Robot Code dot is green. Then connect again, and pick **NetworkTables**, not **Default** or **NetworkTables (AdvantageKit)**.
 - **Someone pressed the spacebar, and the robot won't enable.** That was the emergency stop. Check that the rig is safe. Then hold Esc and I together for one second.
 - **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

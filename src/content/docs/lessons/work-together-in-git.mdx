@@ -65,9 +65,14 @@ Write your change and try it in simulation on your own laptop. Then open a pull 
 1. **Another student reviews every change.**
 2. **The software mentor also approves any change to how the robot moves.** That means motors, current limits, controller buttons and autonomous.
 3. **We test it on the robot.** Use [the software laptop](/procedures/set-up-your-laptop/#which-laptop-to-use), not your own. [Get a branch ready to test on the robot](#get-a-branch-ready-to-test-on-the-robot) shows how.
-4. **The student who made the change merges it,** once it has been approved and it works on the robot.
+4. **The student who made the change merges it,** once it has the approvals it needs and it works on the robot.
 
-At a competition, there may be no time for a full review. Another student still reads the change on the software laptop before it goes on the robot. Open the pull request afterward.
+At a competition, there may be no time for a pull request first. Two things don't change:
+
+- Another student reads the change on the software laptop before it goes on the robot.
+- The software mentor approves any change to how the robot moves before it goes on the robot.
+
+Open the pull request afterward.
 
 ### How we name branches
 
@@ -87,7 +92,7 @@ Do this only in our private repositories: the robot code and the practice reposi
 
 ## Safety
 
-There are no hardware hazards in the lesson. You don't need a robot. The last section is for later, and it stops before any code goes on the robot.
+There are no hardware hazards in the lesson. You don't need a robot. The last section is for later, and it ends at the real robot. **A mentor is always present** when you turn a robot on or send it code.
 
 ### What never to commit
 
@@ -499,13 +504,27 @@ In robot code, keeping both lines is often wrong. If you both changed the same n
 
 <SectionHeading name="Get a branch ready to test on the robot" />
 
-Skip this section while you do the lesson. Come back when someone has approved your pull request for our robot code.
+Skip this section while you do the lesson. Come back when your pull request for our robot code has [the approvals it needs](#who-checks-our-robot-code).
 
-The software laptop is already set up to get our robot code and send changes back. Don't sign in to your own GitHub account on it. If it asks you to sign in, stop and ask the software mentor.
+Don't sign in to your own GitHub account on the software laptop. It has its own way to get our robot code and send changes back. If it asks you to sign in, stop and ask the software mentor.
+
+First, on your own laptop, add the newest `main` to your branch. Without this, a fix that someone else merged could be missing from the robot.
 
 <Steps>
 
-1. On the software laptop, open our robot project in VS Code.
+1. Open our robot project in VS Code.
+
+2. Do both lists of steps in [Fix the conflict](#fix-the-conflict), with your branch in place of `cd-bananas`. If there is no conflict, go straight from the merge to **Sync Changes**. If there is no **Sync Changes** button, your branch already had everything.
+
+3. Build the code, and try it in simulation again.
+
+</Steps>
+
+Next, get your branch onto the software laptop.
+
+<Steps>
+
+1. On the software laptop, open our robot project in VS Code. Use the VS Code for that robot's year. See [which WPILib to open](/procedures/set-up-your-laptop/#which-wpilib-to-open).
 
 2. Open the **View** menu and click **Source Control**.
 
@@ -527,12 +546,32 @@ The software laptop is already set up to get our robot code and send changes bac
 
 9. Ask the software mentor how to test this change safely. Don't send the code to the robot until you have both agreed.
 
-10. When the test is over, switch back to `main` the same way, and pull again. Then the next person starts from the right code.
+</Steps>
+
+Last, clean up after the test. The laptop and the robot each keep your test code until you change them.
+
+<Steps>
+
+1. If you changed any code on the software laptop during the test, commit it to your branch and click **Sync Changes**. Someone has to review the new part too.
+
+2. In **Source Control**, look under **Changes**.
+
+   **You should see:** no files.
+
+3. If the change worked and has the approvals it needs, go to your own laptop and [merge your pull request](#merge-a-pull-request).
+
+4. On the software laptop, click the branch name in the bottom left corner.
+
+5. Click `main` in the list, not `origin/main`. If VS Code shows a box with **Stash**, **Migrate** or **Force Checkout**, click **Cancel** and go back to the first step of this list. **Force Checkout** throws your changes away.
+
+6. In the **Command Palette**, type `Git: Pull` and press Enter.
+
+7. With the software mentor there, send `main` to the robot, and keep the robot disabled. Until you do, the robot still runs your test code, even though the laptop is on `main`.
 
 </Steps>
 
 <Aside type="caution" title="Question for the owner">
-	We haven't done this section on the software laptop. Do the buttons work as written?
+	We haven't done this section on the software laptop. Do the buttons work as written, and can that laptop send a branch back to GitHub?
 </Aside>
 
 ## Done when

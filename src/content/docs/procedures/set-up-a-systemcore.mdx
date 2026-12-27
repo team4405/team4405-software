@@ -10,6 +10,8 @@ status:
       state: not yet tested
     - name: Update the Systemcore
       state: not yet tested
+    - name: Change the Wi-Fi password
+      state: not yet tested
     - name: Set the team number
       state: not yet tested
     - name: Make a plain project
@@ -50,13 +52,14 @@ We last checked on December 23, 2026. To see if newer ones are out, look at the 
 - Safety glasses
 - The Systemcore and the power cables from its box
 - A USB-C cable that carries data. Some cables only charge.
-- A laptop with [WPILib 2027](/procedures/set-up-your-laptop/#install-wpilib-2027) and the [Driver Station](/procedures/set-up-your-laptop/#install-the-driver-station) installed, in the versions above
+- [The software laptop](/procedures/set-up-your-laptop/#which-laptop-to-use), with [WPILib 2027](/procedures/set-up-your-laptop/#install-wpilib-2027) and the [Driver Station](/procedures/set-up-your-laptop/#install-the-driver-station) installed, in the versions above
 - The laptop's charger, and internet
 - A gamepad, in case the Driver Station needs one
 - A wire stripper
 - Our power board, with a charged 12 V battery. It is a sheet of plywood with a 120 A main breaker and a Power Distribution Hub (PDH) already wired together, and a strap for the battery. If anything on it looks loose, stop and ask the software mentor.
 - A breaker or fuse for the Systemcore. The first section shows how to pick it.
 - Someone else to check your wiring
+- The software mentor, to change the Wi-Fi password
 
 **On Linux,** use the official guides to [update the Systemcore](https://docs.wpilib.org/en/latest/docs/zero-to-motion/imaging-your-systemcore.html) and [send code to it](https://docs.wpilib.org/en/latest/docs/software/vscode-overview/deploying-robot-code.html).
 
@@ -70,6 +73,8 @@ We last checked on December 23, 2026. To see if newer ones are out, look at the 
 - **Wear safety glasses** while you cut or strip wire, and while the power is on.
 - **Wire with the power off.** Turn off the main breaker and unplug the battery before you touch any wire.
 - **Know the main breaker.** To turn it off, press its red button. To turn it on, push its black lever in until it clicks.
+- **Strap the battery down.** It is heavy, and it can hurt someone or pull wires loose if it slides.
+- **Keep metal away from the battery and the PDH.** Metal that touches both of the battery's terminals can make sparks and burn you.
 - **Never power it through a regulator.** That is a part that lowers the battery's voltage, such as a Voltage Regulator Module (VRM). The Systemcore needs the battery's full voltage, so wire it to the PDH.
 - **Don't guess.** The 2027 game manual decides which breaker or fuse and what size of wire to use. It comes out at kickoff, on [*FIRST*'s season materials page](https://www.firstinspires.org/resources/library/frc/season-materials).
 - **Connect nothing else.** While you use this page, only the power cable and the USB-C cable go in the Systemcore. No motors, no sensors, and no CAN wires (the green and yellow wires that carry messages between devices).
@@ -198,7 +203,7 @@ Then open the Systemcore's dashboard. That is a web page the Systemcore makes it
 **You should see:** a dark page with a column of icons on the left. The top bar shows the battery's voltage.
 
 <Aside type="caution" title="Its Wi-Fi password is easy to find">
-	The Systemcore also makes its own Wi-Fi network. Until someone changes the password, newer images show it on the small screen, and older ones use a password from public guides. The software mentor changes it on the first day, right after you [update the Systemcore](#update-the-systemcore). Don't connect a motor until that's done. You don't need the new password, because you connect by USB-C.
+	The Systemcore also makes its own Wi-Fi network. Until someone changes the password, newer images show it on the small screen, and older ones use a password from public guides. The software mentor [changes it](#change-the-wi-fi-password) on the first day, right after the update. Don't connect a motor until that's done. You don't need the new password, because you connect by USB-C.
 </Aside>
 
 <Aside type="caution" title="Question for the owner">
@@ -225,7 +230,7 @@ Then open the Systemcore's dashboard. That is a web page the Systemcore makes it
 
 4. Read **Active OS Release**. That is the image it has now.
 
-   - **It starts with `limelightosr-2027.1.`:** it already matches. Skip to [Set the team number](#set-the-team-number).
+   - **It starts with `limelightosr-2027.1.`:** it already matches. Skip to [Change the Wi-Fi password](#change-the-wi-fi-password).
    - **It starts with `limelightosr-2027.0.`:** it is older. Carry on.
    - **Anything else:** stop and ask the software mentor.
 
@@ -280,6 +285,28 @@ Then open the Systemcore's dashboard. That is a web page the Systemcore makes it
     **You should see:** `limelightosr-2027.1.0-beta-release`. If it still shows the old one, the update didn't work, and the Systemcore went back to its old image. Try the update once more.
 
 </Steps>
+
+<SectionHeading name="Change the Wi-Fi password" />
+
+Don't skip this, even if you didn't need the update. Anyone who knows the old password could connect to the Systemcore, and later that means a motor could move. Do it before a motor is ever connected.
+
+<Steps>
+
+1. Ask the software mentor to come and do this section with you. They pick the new password and type it.
+
+2. On the same page of the dashboard, find **Wi-Fi AP**.
+
+3. Software mentor: type the new password in the password box.
+
+4. Click **Update Wi-Fi Settings**.
+
+5. Software mentor: keep the password somewhere private. Don't write it on the Systemcore, and leave it out of photos.
+
+</Steps>
+
+<Aside type="caution" title="Question for the owner">
+	How can you tell that the new password worked? The names here come from [WPILib's guide to the dashboard](https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-web-dashboard.html), which doesn't say what shows up after you save.
+</Aside>
 
 <SectionHeading name="Set the team number" />
 
@@ -446,6 +473,7 @@ Enable means let the robot's outputs run. Here there is nothing to move, and it 
 ## Done when
 
 - **Active OS Release** starts with `limelightosr-2027.1.`
+- The software mentor changed the Wi-Fi password.
 - The dashboard and the Driver Station both say 4405.
 - The Driver Station's dots for Robot Ping, Connection Status and Robot Code were green.
 - "Hello from Systemcore!" showed up in RioLog when you clicked **Enable**.

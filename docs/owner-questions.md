@@ -1,6 +1,6 @@
 # Questions for the owner
 
-Every "Question for the owner" note on the site, grouped by page, as of December 25, 2026. When you answer one, put the answer in the page, take the note out, and delete it here.
+Every "Question for the owner" note on the site, grouped by page, as of December 26, 2026. When you answer one, put the answer in the page, take the note out, and delete it here.
 
 - **Answer now:** you can answer these from what you know about the team and the 2026 robot.
 - **Has to wait:** these need the Systemcore, the 2027 rules, new libraries or a student test.
@@ -19,6 +19,7 @@ Has to wait:
 - **Connect your laptop:** does the dashboard open on one straight out of the box?
 - **Update the Systemcore:** does ours say `systemcorebeta`?
 - **Update the Systemcore:** what does the message at the end of the update say?
+- **Change the Wi-Fi password:** how can you tell that the new password worked?
 - **Set the team number:** does the Systemcore restart when you change the number?
 - **Run it from the Driver Station:** can you enable with no gamepad plugged in? If you need one, make it a fixed step.
 - **If it doesn't work:** does the Local Network switch fix deploying over USB-C on our Macs?
@@ -50,7 +51,7 @@ Has to wait:
 
 Answer now:
 
-- **When to use this:** which navX do we have? The name is on its label.
+- **When to use this:** which navX do we have? The name is on its label. Studica's 2027 library names only the navX3.
 
 ### Run a motor from our code
 
@@ -64,6 +65,7 @@ Has to wait:
 Has to wait:
 
 - **Find the feedforward:** what are good first numbers for the bench motor? Someone has to try it.
+- **Find the feedforward:** is 1 volt the right place to stop if the motor hasn't turned? It's an estimate from the reviews, so a mentor has to check it.
 
 ## Lessons
 
@@ -89,10 +91,15 @@ Has to wait for a student to try it:
 
 ### Find a problem using a log
 
+Answer now:
+
+- **Connect to the robot with a cable:** is **DS** the radio port we used on the 2026 robot? The radio's maker shows a laptop there.
+- **Share the log with the team:** can you add a file to our Drive folder with nobody signed in to Google? Try it in a private browser window.
+
 Has to wait:
 
 - **Record a run:** do the steps up to "Put the code back" work as written, on Windows and on a Mac?
-- **Get a log from a real robot:** do Windows and a Mac show the stick's format as described?
+- **Get a log from a real robot:** does the software laptop show the stick's format as described?
 - **Get a log from a real robot:** does a Systemcore save a log to a USB stick, and can AdvantageScope download it?
 
 ### Build a driver dashboard
@@ -121,6 +128,8 @@ Has to wait for a student to try it:
 
 Two AI reviewers read every page. One checked each fact at its source. The other read as a new student. We fixed most of what they found. An AI review is not a robot test, so every section still says "not yet tested".
 
+On December 26, 2026, seven more AI reviews read the pages again, most of them for safety. We fixed what they found.
+
 ### Where they disagreed
 
 - **Read the onboard gyro, "When to use this":** the student reviewer wanted the sentence about the navX and WPILib's library list taken out, because it is extra reading. The fact reviewer wanted it kept, because it is what the source shows. We kept it, with its date, and the owner agreed.
@@ -133,4 +142,5 @@ Two AI reviewers read every page. One checked each fact at its source. The other
 - **Swerve, the repeated "this waits" lines:** the student reviewer found them long. Students jump straight to a section from a link, so each one says it.
 - **Home page, the CAD site button:** the student reviewer found it distracting. The two sites are partners, so we kept it, but made the laptop page the main button.
 - **Make a new subsystem, checking the current limit on real hardware:** the lesson only runs in simulation. The motor controller page checks it.
-- **Things nobody can fill in yet:** the code for the motor exercises, the exact PDH terminals for the Systemcore, the button that resets the heading, and how to reach the 2027 robot without a cable. Each has a question above.
+- **Things nobody can fill in yet:** the exact PDH terminals for the Systemcore, and how to reach the 2027 robot without a cable. Each has a question above. The code for the motor exercises isn't written yet, and the button that resets the heading depends on our 2027 code.
+- **40 A breakers on the 2027 robot:** we use 40 A for every SPARK. Check that number against the 2027 game manual when it comes out.

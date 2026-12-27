@@ -24,19 +24,17 @@ import SectionHeading from '../../../components/SectionHeading.astro';
 
 ## When to use this
 
-<Aside type="caution" title="Waiting on REVLib and the 2027 game manual">
-	You can't finish this page yet. On December 23, 2026, two things weren't out:
+<Aside type="caution" title="This page isn't finished">
+	Two things are missing on December 26, 2026:
 
-	- **REVLib for WPILib 2027.1.** It is REV's code for running SPARK controllers. To see if it's ready, open [WPILib's list](https://github.com/wpilibsuite/SystemcoreTesting#third-party-library-compatibility-by-wpilib-version) and find the REVLib row. In the column for WPILib 2027.1, a version number means it's ready, and a red X means it isn't. Don't use the alpha version from an older column.
-	- **The 2027 game manual.** It decides the breakers for the Systemcore and the SPARK. Don't turn on the power without it.
+	- **The code steps.** They were waiting on REVLib, REV's code for running SPARK controllers. [A beta for WPILib 2027.1 is out now](https://github.com/wpilibsuite/SystemcoreTesting#third-party-library-compatibility-by-wpilib-version), but we haven't written and tried our code with it.
+	- **The 2027 game manual.** It decides the breaker for the Systemcore. Don't turn on the Systemcore's power without it.
 
 	**What you can do today:**
 
 	1. [Build the rig](#build-the-rig).
-	2. Start [the SPARK section](#set-up-the-spark-and-spin-it-by-usb): the firmware, the CAN ID and the 20 A limit. Stop at the breaker step.
+	2. [Set up the SPARK and spin the motor by USB](#set-up-the-spark-and-spin-it-by-usb). This doesn't use the Systemcore.
 	3. Make the empty project in [Write the code](#write-the-code).
-
-	When REVLib is ready, tell the software mentor, who will add the missing code steps.
 </Aside>
 
 Do this exercise once. You build a bench rig, which is a Systemcore and one motor wired up on a table. We wrote this page from the official guides, before we had tried it.
@@ -52,19 +50,24 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 
 ## What you need
 
-- For the parts with power: a Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), still wired to our power board, with the battery unplugged
+- Our power board, with a charged 12 V battery. It is a sheet of plywood with a main breaker, a PDH and a strap for the battery.
+- For the parts after the USB spin: a Systemcore that has finished [its setup page](/procedures/set-up-a-systemcore/), including its new Wi-Fi password, and is still wired to the power board
 - Our bench motor, a full-size NEO, and its SPARK MAX
 - The 3D-printed mount for a NEO, with its screws and a tool that fits them
 - Two clamps, and a table that doesn't wobble
-- The things on the [new motor controller page](/procedures/new-motor-controller/#what-you-need), including safety glasses and REV Hardware Client 2. You don't need our robot project.
+- Safety glasses for everyone near the motor
+- A 40 A breaker for the SPARK
+- A USB-C cable that carries data. Some cables only charge.
+- Our label maker
+- A wire stripper
+- A paper clip, in case the SPARK needs recovery mode
 - A SPARK MAX CAN cable, and a CAN cable that fits the Systemcore
 - A small flat screwdriver and a wire cutter
 - An Xbox controller. We call it the gamepad on this page.
-- A laptop with [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027), [Driver Station 2027.1.0-beta](/procedures/set-up-your-laptop/#install-the-driver-station) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
+- [The software laptop](/procedures/set-up-your-laptop/#which-laptop-to-use), with [REV Hardware Client 2](/procedures/set-up-your-laptop/#install-rev-hardware-client-2), [WPILib 2027.1-1.0-beta](/procedures/set-up-your-laptop/#install-wpilib-2027), [Driver Station 2027.1.0-beta](/procedures/set-up-your-laptop/#install-the-driver-station) and [AdvantageScope 27.0.0-beta-1](/procedures/set-up-your-laptop/#set-up-advantagescope)
 - A connection to the internet for your first build, which downloads what the project needs
 - Two people: one at the keyboard, and one with the gamepad
-
-**On Linux,** use the Linux links on the [Systemcore page](/procedures/set-up-a-systemcore/#what-you-need), and AdvantageScope's guide to [live data](https://docs.advantagescope.org/overview/live-sources/).
+- A mentor, who stays beside the main breaker while the power is on
 
 ## Safety
 
@@ -72,13 +75,15 @@ The CAN wires run from device to device in one line, called a bus. [Each end nee
 - **Keep the shaft bare.** Nothing goes on it in this exercise: no gear, wheel, belt or coupler.
 - **Clamp the mount down.** A loose motor can jump off the table.
 - **Clamp only the mount, never the motor.** The outside of a NEO stays still while its shaft spins. On some other motors, such as the NEO 550, the outside spins too. Keep hands and wires off any motor that has power.
+- **Strap the battery down.** It is heavy, and it can hurt someone or pull wires loose if it slides.
+- **Keep metal away from the battery and the PDH.** Metal that touches both of the battery's terminals can make sparks and burn you.
 - **Clear the space.** Move tools, wires and cups away from the motor.
 - **Get ready.** Wear safety glasses. Tie back long hair. Push up loose sleeves, and take off lanyards and anything else that hangs.
 - **Expect it to move.** The motor can start the moment the robot is enabled, even if you haven't pressed a button.
 - **One person stays at the keyboard,** ready to stop the motor. How to stop it depends on the app that runs it:
   - **REV Hardware Client 2, by USB:** click **Stop Motor**, or press the spacebar with the app's window in front. Enter doesn't stop it.
-  - **The Driver Station:** press Enter to disable the robot. The spacebar is the emergency stop. [Both keys work](https://github.com/wpilibsuite/FirstDriverStation-Public/blob/main/docs/KeyboardShortcuts.md) even when another window is in front. On a Mac, they need the [Input Monitoring permission](/procedures/set-up-your-laptop/#install-the-driver-station).
-- **Keep the main breaker in reach.** If the motor doesn't stop, press the breaker's red button. That cuts the power to the motor. The battery is still live, and a USB cable can still power the SPARK's electronics.
+  - **The Driver Station:** press Enter to disable the robot. The spacebar is the emergency stop. [Both keys work](https://github.com/wpilibsuite/FirstDriverStation-Public/blob/main/docs/KeyboardShortcuts.md) even when another window is in front.
+- **If the motor doesn't stop,** stay away from it and keep pressing the spacebar. The mentor presses the main breaker's red button. That cuts the power to the motor. The battery is still live, and a USB cable can still power the SPARK's electronics.
 - **Wire with the power off.** Turn off the main breaker, wait for the motor to stop, and unplug the battery and any USB cable before you touch a wire.
 - **Don't stop the motor by hand or block it.** Any motor heats up fast when it has power but can't turn. In [REV's test](https://docs.revrobotics.com/brushless/neo/locked-rotor-testing), a small NEO 550 failed in about 2 seconds at 80 A, which is what a SPARK allows if nobody sets a lower limit.
 - **If you smell burning or see smoke,** turn off the main breaker right away.
@@ -127,19 +132,17 @@ This proves that the motor and the SPARK work before you add our code. It uses t
 
 5. Do [Set the CAN ID and a test limit](/procedures/new-motor-controller/#set-the-can-id-and-a-test-limit). It sets a 20 A current limit.
 
-6. Find the rule for a motor controller's breaker in the 2027 game manual, on [*FIRST*'s season materials page](https://www.firstinspires.org/resources/library/frc/season-materials). If the manual isn't out yet, skip to [Write the code](#write-the-code).
+6. Check that you have a 40 A breaker for the SPARK. We use 40 A for every SPARK. When the 2027 game manual comes out, the software mentor checks that it still allows that.
 
-7. With the software mentor, check that the SPARK's breaker follows that rule.
+7. Do [Connect a SPARK MAX to its motor](/procedures/new-motor-controller/#connect-a-spark-max-to-its-motor).
 
-8. Do [Connect a SPARK MAX to its motor](/procedures/new-motor-controller/#connect-a-spark-max-to-its-motor).
+8. Do [Wire the power](/procedures/new-motor-controller/#wire-the-power). The motor is already clamped by its mount. If the 2027 game manual isn't out yet, the Systemcore can't have power, so check that its power wires aren't in the PDH.
 
-9. Do [Wire the power](/procedures/new-motor-controller/#wire-the-power). Leave the Systemcore's power wires where they are.
+9. Close the Driver Station if it's open.
 
-10. Close the Driver Station if it's open.
+10. Before the motor spins, know how to stop it: click **Stop Motor**, or press the spacebar with REV Hardware Client 2 in front. Enter won't stop it. It sends the number you typed.
 
-11. Before the motor spins, know how to stop it: click **Stop Motor**, or press the spacebar with REV Hardware Client 2 in front. Enter won't stop it. It sends the number you typed.
-
-12. Do [Spin the motor](/procedures/new-motor-controller/#spin-the-motor), but stop after you unplug the USB cable. Leave the SPARK's wires in the PDH and the motor on its mount.
+11. Do [Spin the motor](/procedures/new-motor-controller/#spin-the-motor), but stop after you unplug the USB cable. Leave the SPARK's wires in the PDH and the motor on its mount.
 
     **You should see:** the motor turned both ways at 10% power, then stopped.
 
@@ -157,43 +160,45 @@ The CAN wires go from the Systemcore to the SPARK, then on to the PDH. Yellow al
 
 3. Unplug any USB cable from the SPARK and the Systemcore.
 
-4. Find the CAN cable for the Systemcore. One end fits its **S0** port, and the other fits the SPARK's CAN cable. If you don't have one, ask the software mentor.
+4. Ask the software mentor if this Systemcore's Wi-Fi password has been changed. If it hasn't, stop here. [Change it](/procedures/set-up-a-systemcore/#change-the-wi-fi-password) before you connect a motor.
+
+5. Find the CAN cable for the Systemcore. One end fits its **S0** port, and the other fits the SPARK's CAN cable. If you don't have one, ask the software mentor.
 
    <Aside type="caution" title="Question for the owner">
    Which cable do we use here, and is S0 the port we want? The Systemcore has five CAN ports, S0 to S4. We found no official picture of the final version's plug. The **H/Y** and **L/G** marks below come from a photo of a beta unit.
    </Aside>
 
-5. Plug the SPARK's CAN cable into the small four-pin port beside its power wires. The other side of the cable splits into two ends, which are different.
+6. Plug the SPARK's CAN cable into the small four-pin port beside its power wires. The other side of the cable splits into two ends, which are different.
 
-6. Connect the end that fits to the Systemcore's cable. Check that yellow meets yellow and green meets green.
+7. Connect the end that fits to the Systemcore's cable. Check that yellow meets yellow and green meets green.
 
-7. Plug the Systemcore's cable into **S0**. Check that yellow is on the **H/Y** side and green is on the **L/G** side.
+8. Plug the Systemcore's cable into **S0**. Check that yellow is on the **H/Y** side and green is on the **L/G** side.
 
-8. Look at the SPARK cable's free end. If it has a plug, cut the plug off.
+9. Look at the SPARK cable's free end. If it has a plug, cut the plug off.
 
-9. Strip about 0.34 inch (8.6 mm) from the yellow wire and the green wire.
+10. Strip about 0.34 inch (8.6 mm) from the yellow wire and the green wire.
 
-10. Find the yellow and green CAN terminals on the PDH.
+11. Find the yellow and green CAN terminals on the PDH.
 
-11. Open a yellow terminal. If it has a lever, lift it. If it has a button, press it and keep holding it.
+12. Open a yellow terminal. If it has a lever, lift it. If it has a button, press it and keep holding it.
 
-12. Push the yellow wire all the way in.
+13. Push the yellow wire all the way in.
 
-13. Close the terminal. Push the lever down, or let go of the button.
+14. Close the terminal. Push the lever down, or let go of the button.
 
-14. Do the same with the green wire and a green terminal.
+15. Do the same with the green wire and a green terminal.
 
-15. Find the switch marked **TERM** beside those terminals.
+16. Find the switch marked **TERM** beside those terminals.
 
-16. Use the small screwdriver to set it to **ON**. This turns on the PDH's terminator.
+17. Use the small screwdriver to set it to **ON**. This turns on the PDH's terminator.
 
-17. Tug each wire gently.
+18. Tug each wire gently.
 
     **You should see:** no wire moves, and no loose strands stick out.
 
-18. Check that no wire can reach the motor.
+19. Check that no wire can reach the motor.
 
-19. Ask someone who didn't do the wiring to check both colors, from the Systemcore to the PDH.
+20. Ask someone who didn't do the wiring to check both colors, from the Systemcore to the PDH.
 
 </Steps>
 
@@ -228,7 +233,7 @@ The CAN wires go from the Systemcore to the SPARK, then on to the PDH. Yellow al
 11. If it says **RHC2 not installed**, click **Install** and wait. This puts REV's app on the Systemcore too.
 
     <Aside type="danger" title="Only look">
-    After you connect, don't click **Run Motor** or change any settings. If the motor moves, press the main breaker's red button.
+    After you connect, don't click **Run Motor** or change any settings. If the motor moves, stay away from it. The mentor presses the main breaker's red button.
     </Aside>
 
 12. Click **Connect**.
@@ -253,7 +258,7 @@ The CAN wires go from the Systemcore to the SPARK, then on to the PDH. Yellow al
 
 <SectionHeading name="Write the code" />
 
-You can make the project now. The code itself has to wait for REVLib, REV's code for running SPARKs. We will check for it again on January 16, 2027. If it still isn't out, keep going with [the lessons](/lessons/set-up-base-robot-code/), which run in simulation. You can still spin the motor by USB.
+You can make the project now. We haven't written the rest of these steps yet. Until we do, keep going with [the lessons](/lessons/set-up-base-robot-code/), which run in simulation.
 
 <Steps>
 
@@ -265,9 +270,9 @@ You can make the project now. The code itself has to wait for REVLib, REV's code
 
    **You should see:** `BUILD SUCCESSFUL`.
 
-4. **Waiting on REVLib:** add REVLib to the project.
+4. **Not written yet:** add REVLib to the project.
 
-5. **Waiting on REVLib:** write code that does all of this:
+5. **Not written yet:** write code that does all of this:
 
    - Runs one brushless motor on a SPARK MAX. The SPARK is on CAN port S0, and its ID is the one on your label.
    - When the program starts, resets the SPARK's settings and sets a 20 A current limit. This happens before the motor can run.
@@ -277,17 +282,17 @@ You can make the project now. The code itself has to wait for REVLib, REV's code
    - Stops the motor when you let go, and whenever the robot is disabled.
    - Sends four numbers to AdvantageScope: the power it asked for, the motor's speed, the volts the SPARK gives the motor, and its current. The volts aren't the battery's volts. It sends them even while the robot is disabled.
 
-6. **Waiting on REVLib:** check that the 20 A limit is in the code. Without it, the SPARK goes back to 80 A.
+6. **Not written yet:** check that the 20 A limit is in the code. Without it, the SPARK goes back to 80 A.
 
-7. **Waiting on REVLib:** build the code again.
+7. **Not written yet:** build the code again.
 
-8. **Waiting on REVLib:** ask the software mentor to read it before it goes on the Systemcore.
+8. **Not written yet:** ask the software mentor to read it before it goes on the Systemcore.
 
 </Steps>
 
 <SectionHeading name="Run it from the Driver Station" />
 
-**Waiting on REVLib:** this whole section needs the finished code.
+This whole section needs the finished code, which we haven't written yet.
 
 <Steps>
 
@@ -317,91 +322,90 @@ You can make the project now. The code itself has to wait for REVLib, REV's code
 
 12. Open the **File** menu again. Under **Connect to Robot**, click **NetworkTables**. Don't pick **Default**. It uses your last choice, which may be a different one from a lesson.
 
-13. On a Mac, if it asks about your local network, click **Allow**.
+13. Click the **Line Graph** tab. If there isn't one, click **+** at the top and pick **Line Graph**.
 
-14. Click the **Line Graph** tab. If there isn't one, click **+** at the top and pick **Line Graph**.
-
-15. In the list on the left, open **Telemetry**.
+14. In the list on the left, open **Telemetry**.
 
     **You should see:** the names of the numbers our code sends.
 
-16. Drag the motor's speed to **Left Axis**, below the graph.
+15. Drag the motor's speed to **Left Axis**, below the graph.
 
-17. Drag the power, the volts and the current to **Right Axis**.
+16. Drag the power, the volts and the current to **Right Axis**.
 
-18. In the Driver Station, click **Tele**.
+17. In the Driver Station, click **Tele**.
 
     **You should see:** the words "TeleOperated Disabled".
 
-19. Tell everyone nearby that you are about to run a motor. Check that they have safety glasses on, and no loose hair, sleeves or lanyards.
+18. Tell everyone nearby that you are about to run a motor. Check that they have safety glasses on, and no loose hair, sleeves or lanyards.
 
-20. Check again that nothing is on the shaft. If something is on it, turn off the main breaker first.
+19. Check again that nothing is on the shaft. If something is on it, turn off the main breaker and unplug the battery before you touch it.
 
-21. Keyboard person: put a finger over Enter.
+20. Keyboard person: put a finger over Enter.
 
     <Aside type="danger" title="The motor can start now">
     From the next step on, keep hands, hair and sleeves away. If the motor does anything you don't expect, press Enter first and talk about it after.
     </Aside>
 
-22. Keyboard person: click **Enable**.
+21. Keyboard person: click **Enable**.
 
     **You should see:** the words "TeleOperated Enabled". The motor doesn't move. If it does, press Enter.
 
-23. Gamepad person: hold **A** for about 3 seconds.
+22. Gamepad person: hold **A** for about 3 seconds.
 
     **You should see:** the motor turns, and the SPARK's light blinks green.
 
-24. Let go.
+23. Let go.
 
     **You should see:** the motor slows down and stops.
 
-25. Keyboard person: press Enter.
+24. Keyboard person: press Enter.
 
     **You should see:** the words "TeleOperated Disabled".
 
-26. Look at the graph.
+25. Look at the graph.
 
     **You should see:** the power jumps up when you pressed the button. The speed climbs, then goes flat. The current jumps for a moment, then stays low, because the shaft has no load. When you let go, the power drops at once, and the speed takes a little longer.
 
-27. Turn off the main breaker.
+26. Turn off the main breaker.
 
-28. Unplug the battery.
+27. Unplug the battery.
 
-29. Unplug the USB-C cable.
+28. Unplug the USB-C cable.
 
 </Steps>
 
 ## Done when
 
-**Before the game manual and REVLib are out:**
+**Today:**
 
 - The motor is on its mount, and the mount is clamped down.
 - The SPARK has the ID on its label and a 20 A limit.
-- The `bench-motor` project builds.
-
-**Once you have the game manual:**
-
 - The motor spun both ways from REV Hardware Client 2.
+- The `bench-motor` project builds.
+- The power is off and the battery is unplugged.
+
+**Once you have the 2027 game manual:**
+
 - REV Hardware Client 2 found the SPARK through the Systemcore, with the ID on its label.
 - The power is off and the battery is unplugged.
 
-**Once you have REVLib too:**
+**Once the code is written too:**
 
 - The motor runs only while you hold **A**.
 - You can point to the moment you pressed the button, and the moment you let go, on the graph.
 - You can say what each part does: our code, the Systemcore, the CAN wires and the SPARK.
 - The power is off and the battery is unplugged.
 
-If you are doing [Hold a set speed](/bench-exercises/hold-a-set-speed/) next, leave the rig wired and clamped.
+If you are doing [Hold a set speed](/bench-exercises/hold-a-set-speed/) next, leave the rig wired and clamped. If you aren't, do [Put the rig away](/bench-exercises/hold-a-set-speed/#put-the-rig-away).
 
 ## If it doesn't work
 
 - **The SPARK's light blinks red and yellow, or S0 shows 0.** Turn off the main breaker and unplug the battery. Check that the cable is in S0, yellow and green aren't swapped, every plug is pushed in, and **TERM** is **ON**.
 - **The Systemcore's STATUS light blinks red.** That means low voltage or a CAN problem. Try a charged battery, then check the CAN wires as above.
 - **REV Hardware Client 2 finds the PDH but not the SPARK.** Turn off the main breaker and unplug the battery. Check the small four-pin plug on the SPARK.
-- **`robot.local` isn't in the list.** Check that the dashboard loads. Then, under **Add by address**, type `172.26.0.1` on Windows or `172.27.0.1` on a Mac, and click **Connect**. If it says **RHC2 not installed**, click **Install**.
+- **`robot.local` isn't in the list.** Check that the dashboard loads. Then, under **Add by address**, type `172.26.0.1`, and click **Connect**. If it says **RHC2 not installed**, click **Install**.
 - **The SPARK won't run by USB any more.** REV says a SPARK MAX [locks out USB](https://docs.revrobotics.com/brushless/spark-max/troubleshooting) after it has been on a roboRIO's CAN wires. It may do the same after a Systemcore's. Turn off the main breaker, unplug the battery and USB, take off its CAN cable, then turn the power back on.
 - **The motor doesn't turn when you hold A.** Check that the Driver Station says "TeleOperated Enabled" and that its gamepad dot is green. Then check that the ID in the code matches the label.
-- **The numbers aren't in AdvantageScope.** Check that the Driver Station's Robot Code dot is green. Then connect again, and pick **NetworkTables**, not **Default** or **NetworkTables (AdvantageKit)**. On a Mac, [the gyro exercise](/bench-exercises/read-the-onboard-gyro/#if-it-doesnt-work) shows how to let AdvantageScope use your network.
+- **The numbers aren't in AdvantageScope.** Check that the Driver Station's Robot Code dot is green. Then connect again, and pick **NetworkTables**, not **Default** or **NetworkTables (AdvantageKit)**.
 - **Someone pressed the spacebar, and the robot won't enable.** That was the emergency stop. Check that the rig is safe. Then hold Esc and I together for one second.
 - **Still stuck?** Ask the software mentor. Say which section you are in and what you see.

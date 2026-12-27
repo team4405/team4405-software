@@ -25,6 +25,7 @@ If the request is unclear, ask one short question. A question from the person is
 | A section's test state | The data at the top of its page |
 | The menu | `sidebar` in `astro.config.mjs` |
 | An image | `src/assets/<page name>/` |
+| The motor mount to print | `public/models/neo-bench-mount.3mf` |
 | The snippet file in Lesson 3 | `src/assets/make-a-new-subsystem/subsystem.code-snippets` |
 | The open questions | The note on the page, and `docs/owner-questions.md` |
 | The note at the bottom of every page | `src/components/SiteFooter.astro` |

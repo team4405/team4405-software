@@ -49,8 +49,13 @@ Has to wait:
 
 ### Run a motor from our code
 
+Answer now:
+
+- **Build the rig:** is our spare NEO a V1.1? The mount was drawn for that one.
+
 Has to wait:
 
+- **Build the rig:** does the printed mount fit a real motor, and stay put when it's clamped? Nobody has printed it yet.
 - **Wire the CAN bus:** which cable do we use, and is S0 the port we want?
 - **Check that the Systemcore sees the SPARK:** does leaving REV's app there get in the way of our robot code?
 - **Write the code:** do the steps work as written in WPILib 2027's VS Code, on Windows? A student can try this now, with no robot.

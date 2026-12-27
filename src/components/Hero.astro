@@ -1,0 +1,10 @@
+---
+// Starlight's hero, with the team's opening titles around it on the home page. The "page
+// not found" page has a hero too, and gets the plain one.
+import Default from '@astrojs/starlight/components/Hero.astro';
+import HomeIntro from './HomeIntro.astro';
+
+const isHome = Astro.locals.starlightRoute.id === '';
+---
+
+{isHome ? <HomeIntro><Default /></HomeIntro> : <Default />}

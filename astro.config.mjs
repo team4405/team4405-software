@@ -18,6 +18,7 @@ export default defineConfig({
 			customCss: ['./src/styles/custom.css'],
 			components: {
 				Footer: './src/components/SiteFooter.astro',
+				Hero: './src/components/Hero.astro',
 				PageTitle: './src/components/PageTitle.astro',
 			},
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },

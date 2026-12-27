@@ -9,6 +9,7 @@ Short steps for each kind of change. Read [AGENTS.md](../AGENTS.md) first: its r
 - [Add an image](#add-an-image)
 - [Add a page](#add-a-page)
 - [Change the menu](#change-the-menu)
+- [Change the home page intro](#change-the-home-page-intro)
 - [Check and preview](#check-and-preview)
 - [Publish](#publish)
 - [When a check fails](#when-a-check-fails)
@@ -97,6 +98,17 @@ The menu is `sidebar` in `astro.config.mjs`. The author guide shows [what an ite
 - **Order:** move the item. `pnpm test` checks parts of the order, because students do some pages before others. If it fails, ask whether the new order is meant. If it is, change the test to match and say so.
 - **New page:** `pnpm check` doesn't notice a page that is missing from the menu, so look for it in the preview.
 - **File name:** changing a page's file name changes its address. Update the menu, every link to it and `test/site.test.mjs`. Links from other sites will break, so avoid it once the site is live.
+
+## Change the home page intro
+
+The intro plays once on each device, for someone who arrives from another site. To see it again, click **Play the intro** under the logo.
+
+- **Timing:** change the numbers in `src/home-intro/timeline.ts`. They are in seconds.
+- **One moment:** in the preview, add `?intro=` and a time to the address, such as `/?intro=4.2`. The intro stops there, so you can look at it closely.
+- **The code in it:** it comes from Lesson 3's snippet file, so it changes when the lesson does. Never put robot code or robot values in it.
+- **The logo:** if it changes, the ASCII gears in `src/home-intro/` and the measurements at the top of `film.ts` have to change too.
+
+**Don't make it flash.** More than three large flashes in a second can cause a seizure in some people. If you make the light brighter, faster or change more often, ask the software mentor to check it before it goes live.
 
 ## Check and preview
 

@@ -63,6 +63,26 @@ test('the home page links to the CAD site', () => {
 	assert.ok(home('main a[href="https://team4405-cad.netlify.app/"]').length > 0);
 });
 
+test('the home page intro starts closed, and has a button to skip it and a button to play it', () => {
+	const intro = home('#home-intro');
+	assert.equal(intro.attr('popover'), 'manual');
+	assert.equal(text(intro.find('button[type="button"]')), 'Skip intro');
+	assert.equal(text(home('main button#play-home-intro')), 'Play the intro');
+});
+
+test('the page is complete under the intro, with its logo, heading and buttons', () => {
+	for (const part of ['.hero > img[alt*="Team 4405"]', '.hero h1', '.hero a[href="/procedures/set-up-your-laptop/"]']) {
+		assert.ok(home(part).length > 0, part);
+		assert.equal(home(`#home-intro ${part}`).length, 0, part);
+	}
+});
+
+test('only the home page has the intro', async () => {
+	const files = (await readdir(dir, { recursive: true })).filter((file) => file.endsWith('.html'));
+	const pages = await Promise.all(files.map(async (file) => [file, await readPage(file)]));
+	assert.deepEqual(pages.filter(([, page]) => page('#home-intro').length > 0).map(([file]) => file), ['index.html']);
+});
+
 test('Learn Java links to all three courses, with Java Koans first', async () => {
 	const page = await readPage('learn-java/index.html');
 	const courses = ['github.com/jletroui/FrcJavaKoans', 'www.codecademy.com/learn/learn-java', 'codingbat.com/java'];

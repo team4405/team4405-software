@@ -1,0 +1,235 @@
+---
+// The team's opening titles, and the button that plays them again. It goes around the home
+// page's hero.
+//
+// The titles play once on each device, when someone arrives from another site. They never
+// play by themselves for people who ask for less motion, and any key, click or scroll ends
+// them. The page is complete without them: it is already there underneath.
+// The film itself is in src/home-intro/. Its timing is in src/home-intro/timeline.ts.
+---
+
+<div id="home-intro" popover="manual" data-pagefind-ignore>
+	<button type="button" class="skip">Skip intro</button>
+</div>
+<script is:inline>
+	// Runs before the page is drawn, so the page doesn't flash up first.
+	(() => {
+		const intro = document.getElementById('home-intro');
+		try {
+			const arrived = performance.getEntriesByType('navigation')[0]?.type === 'navigate' && !document.referrer.startsWith(location.origin);
+			const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+			if (!arrived || calm || location.hash || document.hidden || localStorage.getItem('home-intro-seen')) return;
+			intro.showPopover();
+			// If the film is slow to arrive, don't keep anyone waiting for it.
+			setTimeout(() => {
+				if (!('playing' in intro.dataset) && intro.matches(':popover-open')) intro.hidePopover();
+			}, 2500);
+		} catch {
+			// No storage or no popovers: show the page.
+		}
+	})();
+</script>
+
+<div class="frame">
+	<slot />
+	<button type="button" id="play-home-intro" data-pagefind-ignore>Play the intro</button>
+</div>
+
+<script>
+	import type { Film } from '../home-intro/film';
+	import { TIME } from '../home-intro/timeline';
+
+	const intro = document.querySelector<HTMLElement>('#home-intro')!;
+	const playButton = document.querySelector<HTMLButtonElement>('#play-home-intro')!;
+	const findLogo = () => [...document.querySelectorAll('.hero > img')].find((image) => image.getClientRects().length > 0);
+	let playing = false;
+
+	async function play() {
+		if (playing) return;
+		playing = true;
+		const canvas = document.createElement('canvas');
+		canvas.setAttribute('aria-hidden', 'true');
+		intro.prepend(canvas);
+		if (!intro.matches(':popover-open')) intro.showPopover();
+
+		const listeners = new AbortController();
+		let film: Film | undefined;
+		let frame = 0;
+		let over = false;
+		const end = () => {
+			if (over) return;
+			over = true;
+			listeners.abort();
+			cancelAnimationFrame(frame);
+			if (intro.matches(':popover-open')) intro.hidePopover();
+			film?.close();
+			canvas.remove();
+			delete intro.dataset.playing;
+			delete intro.dataset.skipped;
+			delete intro.dataset.landing;
+			playing = false;
+		};
+		const skip = () => {
+			if (!film) return end();
+			intro.dataset.skipped = '';
+			setTimeout(end, 250);
+		};
+		const options = { signal: listeners.signal, passive: true };
+		for (const name of ['pointerdown', 'wheel', 'touchmove']) addEventListener(name, skip, options);
+		addEventListener('keydown', (event) => event.repeat || skip(), options);
+		// The page gave up waiting for the film.
+		intro.addEventListener('toggle', (event) => (event as ToggleEvent).newState === 'closed' && end(), options);
+
+		try {
+			const { openFilm } = await import('../home-intro/film');
+			if (over) return;
+			film = openFilm(canvas, findLogo);
+		} catch (error) {
+			if (import.meta.env.DEV) console.error(error);
+		}
+		if (!film) {
+			playButton.remove();
+			return end();
+		}
+		const { draw, resize, simplify } = film;
+		addEventListener('resize', resize, options);
+
+		if (import.meta.env.DEV) {
+			// While you edit the film, stop it at one moment: /?intro=4.2
+			const at = new URLSearchParams(location.search).get('intro');
+			if (at) {
+				listeners.abort();
+				intro.dataset.playing = '';
+				Object.assign(window, { drawIntro: draw });
+				return draw(Number(at));
+			}
+		}
+
+		try {
+			localStorage.setItem('home-intro-seen', 'yes');
+		} catch {
+			// Someone who blocks storage only gets here with the button.
+		}
+		scrollTo({ top: 0, behavior: 'instant' });
+		let t = 0;
+		let before: number | undefined;
+		let frames = 0;
+		let spent = 0;
+		const step = (now: number) => {
+			const passed = before === undefined ? 0 : (now - before) / 1000;
+			before = now;
+			// After a stall, carry on from the same moment instead of jumping ahead.
+			t += Math.min(passed, 0.05);
+			if (t >= TIME.end) return end();
+			draw(t);
+			intro.dataset.playing = '';
+			if (t > TIME.glide) intro.dataset.landing = '';
+			// On a slow computer, draw fewer pixels. If that isn't enough, show the page.
+			if (passed > 0 && passed < 0.5) {
+				frames++;
+				spent += passed;
+			}
+			if (frames === 24) {
+				if (spent / frames > 0.055) return skip();
+				if (spent / frames > 0.022) simplify();
+				frames = spent = 0;
+			}
+			frame = requestAnimationFrame(step);
+		};
+		frame = requestAnimationFrame(step);
+	}
+
+	if ('WebGL2RenderingContext' in window && 'showPopover' in intro) {
+		playButton.classList.add('ready');
+		playButton.addEventListener('click', play);
+		if (intro.matches(':popover-open') || (import.meta.env.DEV && location.search.includes('intro='))) play();
+	}
+</script>
+
+<style>
+	#home-intro {
+		position: fixed;
+		inset: 0;
+		width: auto;
+		height: auto;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		background: #0b090e;
+		opacity: 1;
+	}
+	#home-intro[data-playing] {
+		background: none;
+	}
+	#home-intro[data-skipped] {
+		opacity: 0;
+		transition: opacity 0.22s ease-out;
+	}
+	/* The film draws the logo until it lands, so there are never two. */
+	#home-intro[data-playing]:not([data-skipped]) ~ .frame :global(.hero > img) {
+		visibility: hidden;
+	}
+	#home-intro :global(canvas) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.skip {
+		position: absolute;
+		inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
+		inset-inline-end: 1.25rem;
+		padding: 0.5rem 0.9rem;
+		border: 1px solid #ffffff59;
+		border-radius: 999rem;
+		background: #0b090ecc;
+		color: #d8d3dc;
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		cursor: pointer;
+		transition: opacity 0.2s;
+	}
+	#home-intro[data-landing] .skip {
+		opacity: 0;
+	}
+	.skip:hover {
+		border-color: #fff;
+		color: #fff;
+	}
+
+	/* Under the logo on a wide screen, and under the buttons on a phone. */
+	#play-home-intro {
+		display: block;
+		visibility: hidden;
+		margin-inline: auto;
+		padding: 0.375rem 0.75rem;
+		border: 0;
+		border-radius: 0.25rem;
+		background: none;
+		color: var(--sl-color-gray-3);
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	#play-home-intro.ready {
+		visibility: visible;
+	}
+	#play-home-intro:hover {
+		color: var(--sl-color-white);
+	}
+	@media (min-width: 50rem) {
+		.frame {
+			position: relative;
+		}
+		#play-home-intro {
+			position: absolute;
+			inset-block-end: calc(clamp(2.5rem, 1rem + 10vmin, 10rem) - 2.75rem);
+			inset-inline-end: calc(35.27% / 2);
+			transform: translateX(50%);
+		}
+	}
+</style>

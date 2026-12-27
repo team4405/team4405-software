@@ -53,11 +53,14 @@ Has to wait:
 
 - **Wire the CAN bus:** which cable do we use, and is S0 the port we want?
 - **Check that the Systemcore sees the SPARK:** does leaving REV's app there get in the way of our robot code?
+- **Write the code:** do the steps work as written in WPILib 2027's VS Code, on Windows? A student can try this now, with no robot.
+- **Run it from the Driver Station:** does the code run a real motor? We tried it only with REV's pretend SPARK, on a Mac.
 
 ### Hold a set speed
 
 Has to wait:
 
+- **Add speed control to the code:** does the code hold a real motor at a set speed, and stay at 6 volts or less? We tried it only with REV's pretend SPARK.
 - **Find the feedforward:** what are good first numbers for the bench motor? Someone has to try it.
 
 ## Lessons
@@ -130,5 +133,5 @@ On December 26, 2026, seven more AI reviews read the pages again, most of them f
 - **Swerve, the repeated "this waits" lines:** the student reviewer found them long. Students jump straight to a section from a link, so each one says it.
 - **Home page, the CAD site button:** the student reviewer found it distracting. The two sites are partners, so we kept it, but made the laptop page the main button.
 - **Make a new subsystem, checking the current limit on real hardware:** the lesson only runs in simulation. The motor controller page checks it.
-- **Things nobody can fill in yet:** the exact PDH terminals for the Systemcore, and how to reach the 2027 robot without a cable. Each has a question above. The code for the motor exercises isn't written yet, and the button that resets the heading depends on our 2027 code.
+- **Things nobody can fill in yet:** the exact PDH terminals for the Systemcore, and how to reach the 2027 robot without a cable. Each has a question above. The button that resets the heading depends on our 2027 code.
 - **40 A breakers on the 2027 robot:** we use 40 A for every SPARK. Check that number against the 2027 game manual when it comes out.
